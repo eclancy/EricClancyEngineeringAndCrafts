@@ -40,6 +40,79 @@ const IMAGE_TYPES = {
   'image/heif': '.heif',
 }
 
+// The type a picture is sent as is only the sender's word, so its first bytes decide what it is.
+// Anything that is not really a photo is turned away, rather than saved and emailed to Eric under
+// a photo's name. A real photo sent as the wrong type is filed as what it is: the DrawFight game
+// sends every picture it can't name from its extension as a PNG, so a phone's HEIC arrives as one.
+const PNG_START = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+const HEIF_BRANDS = {
+  heic: 'image/heic',
+  heix: 'image/heic',
+  heim: 'image/heic',
+  heis: 'image/heic',
+  hevc: 'image/heic',
+  hevx: 'image/heic',
+  hevm: 'image/heic',
+  hevs: 'image/heic',
+  mif1: 'image/heif',
+  msf1: 'image/heif',
+}
+
+function photoType(data) {
+  if (data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return 'image/jpeg'
+  if (data.subarray(0, 8).equals(PNG_START)) return 'image/png'
+  if (
+    data.toString('latin1', 0, 4) === 'RIFF' &&
+    data.toString('latin1', 8, 12) === 'WEBP'
+  )
+    return 'image/webp'
+  const brand = data.toString('latin1', 8, 12)
+  if (data.toString('latin1', 4, 8) === 'ftyp' && Object.hasOwn(HEIF_BRANDS, brand))
+    return HEIF_BRANDS[brand]
+  return null
+}
+
+// Never fill the server's disk: the site needs room to run and to deploy. Below this much free
+// space nothing more is taken in, and Eric is told, once a day while it lasts.
+const MIN_FREE_BYTES = Number(process.env.INTAKE_MIN_FREE_GB || 3) * 1024 ** 3
+const FULL_ALERT_MS = 24 * 60 * 60 * 1000
+let lastFullAlert = 0
+
+async function diskFull() {
+  const { bavail, bsize } = await fs.statfs(DATA)
+  const free = bavail * bsize
+  if (free >= MIN_FREE_BYTES) return false
+  if (Date.now() - lastFullAlert > FULL_ALERT_MS) {
+    lastFullAlert = Date.now()
+    tellFull(free).catch((err) => console.error(`disk-full email failed: ${err.message}`))
+  }
+  return true
+}
+
+async function tellFull(free) {
+  const gb = (free / 1024 ** 3).toFixed(1)
+  console.log(`only ${gb} GB free on the server: turning submissions away`)
+  if (!RESEND_API_KEY) return
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: MAIL_FROM,
+      to: [MAIL_TO],
+      subject: 'The ecec.dev server is nearly full: drawings are being turned away',
+      html:
+        `<p style="font-family:sans-serif">Only ${gb} GB is free on the ecec.dev server, so the ` +
+        `DrawFight form, the games' bug reports and DrawPets' feedback are turned away until ` +
+        `there is more than ${MIN_FREE_BYTES / 1024 ** 3} GB again. Submissions already saved ` +
+        `are in /var/lib/drawfight-submissions; <code>docker system df</code> shows what ` +
+        `else is taking the room. This email comes at most once a day while it lasts.</p>`,
+    }),
+  })
+}
+
 // The questions on the form, in order, with the headings the answers are filed under.
 const QUESTIONS = [
   ['name', 'Fighter name'],
@@ -139,8 +212,7 @@ function parse(req) {
       fields[name] = String(value).slice(0, MAX_FIELD_CHARS).trim()
     })
     bb.on('file', (name, stream, info) => {
-      const ext = IMAGE_TYPES[info.mimeType]
-      if (!ext) {
+      if (!Object.hasOwn(IMAGE_TYPES, info.mimeType)) {
         failed = failed || 'Only photos can be sent (JPG, PNG, WEBP or HEIC).'
         stream.resume()
         return
@@ -150,14 +222,15 @@ function parse(req) {
       stream.on('limit', () => {
         failed = failed || 'One of the photos is too big. Each one has to be under 12 MB.'
       })
-      stream.on('end', () =>
-        files.push({
-          ext,
-          mime: info.mimeType,
-          original: info.filename,
-          data: Buffer.concat(chunks),
-        }),
-      )
+      stream.on('end', () => {
+        const data = Buffer.concat(chunks)
+        const mime = photoType(data)
+        if (!mime) {
+          failed = failed || 'Only photos can be sent (JPG, PNG, WEBP or HEIC).'
+          return
+        }
+        files.push({ ext: IMAGE_TYPES[mime], mime, original: info.filename, data })
+      })
     })
     bb.on('filesLimit', () => {
       failed = failed || `Please send ${MAX_FILES} photos or fewer.`
@@ -396,6 +469,10 @@ async function handle(req, res) {
   if (rateLimited(ip))
     return send(res, 429, {
       error: 'That is a lot of fighters! Please wait a while before sending another.',
+    })
+  if (await diskFull())
+    return send(res, 503, {
+      error: 'We can’t take any more drawings right now. Please try again in a few days.',
     })
 
   let parsed

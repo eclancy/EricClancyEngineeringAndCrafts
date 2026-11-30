@@ -123,6 +123,12 @@ the `intake` container (`intake/server.js`, built by `docker compose` alongside 
 - Limits: 24 pictures (the page itself takes 8; the game sends more), 12 MB each (the page
   shrinks big photos first), 5 submissions an hour per address, and a hidden trap field for
   bots. Host nginx allows 60 MB request bodies, and the game keeps a submission under that.
+- Only real photos: each picture's first bytes must be a JPG, PNG, WEBP or HEIC, whatever type it
+  was sent as, and it is saved under the type it really is. Anything else is turned away, so
+  nothing but a photo is ever saved or emailed under a photo's name.
+- The disk is never filled: with less than 3 GB free on the droplet (`INTAKE_MIN_FREE_GB`),
+  everything posted here is turned away, and Eric gets an email about it once a day while it
+  lasts. Each deploy clears Docker's build cache older than a week, which had grown to 16 GB.
 
 ## 7. Game update emails (the sign-up on each game page)
 
