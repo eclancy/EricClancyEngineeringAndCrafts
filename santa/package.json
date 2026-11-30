@@ -1,0 +1,11 @@
+{
+  "name": "ecec-santa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Secret Santa sign-ups for ecec.dev/secretsanta2026, the draw, and the emails",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

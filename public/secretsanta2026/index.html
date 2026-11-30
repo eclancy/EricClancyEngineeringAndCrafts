@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nerds Secret Santa 2026</title>
+    <meta
+      name="description"
+      content="Sign up for the Nerds Secret Santa, and tell your Santa what you'd like."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#b3261e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nerds Secret Santa 2026" />
+    <meta
+      property="og:description"
+      content="Sign up by December 10. Gifts about $30, homemade welcome. Guess-Your-Santa at the New Year's party."
+    />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --paper: #f7f1e6;
+        --card: #fffdf8;
+        --ink: #2b2118;
+        --muted: #7a6c5d;
+        --line: #e6dccb;
+        --red: #b3261e;
+        --red-ink: #fff;
+        --green: #1f5c3f;
+        --field: #fff;
+        --focus: #e8a33d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #17130f;
+          --card: #211b16;
+          --ink: #f3ead9;
+          --muted: #b3a48f;
+          --line: #3a3027;
+          --red: #e5574c;
+          --red-ink: #1b0f0c;
+          --green: #6fc59a;
+          --field: #1a1511;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.55 Georgia,
+          'Iowan Old Style',
+          'Times New Roman',
+          serif;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 40px 16px 80px;
+      }
+      .eyebrow {
+        font:
+          700 12px/1 system-ui,
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: clamp(30px, 7vw, 44px);
+        line-height: 1.1;
+        margin: 0 0 14px;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      a {
+        color: var(--red);
+        text-underline-offset: 2px;
+      }
+      a.btn {
+        color: var(--red-ink);
+      }
+      .lede {
+        font-size: 19px;
+        color: var(--ink);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 10px;
+        margin: 24px 0 30px;
+        padding: 0;
+        list-style: none;
+      }
+      .facts li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .facts b {
+        display: block;
+        font:
+          700 12px system-ui,
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 4px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px 18px;
+        margin: 0 0 20px;
+      }
+      label.q {
+        display: block;
+        font-weight: 700;
+        font-size: 17px;
+        margin: 0 0 2px;
+      }
+      .hint {
+        display: block;
+        color: var(--muted);
+        font:
+          14px/1.45 system-ui,
+          'Segoe UI',
+          sans-serif;
+        margin: 0 0 8px;
+      }
+      .field {
+        margin: 0 0 22px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        font:
+          16px/1.45 system-ui,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--field);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+      input:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      ::placeholder {
+        color: var(--muted);
+        opacity: 0.75;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 520px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+      button,
+      .btn {
+        font:
+          700 16px system-ui,
+          'Segoe UI',
+          sans-serif;
+        background: var(--red);
+        color: var(--red-ink);
+        border: 0;
+        border-radius: 12px;
+        padding: 13px 20px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+      button.quiet {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      button[disabled] {
+        opacity: 0.55;
+        cursor: progress;
+      }
+      .error {
+        color: var(--red);
+        font:
+          600 15px system-ui,
+          'Segoe UI',
+          sans-serif;
+        margin: 12px 0 0;
+      }
+      .ok {
+        color: var(--green);
+        font:
+          600 15px system-ui,
+          'Segoe UI',
+          sans-serif;
+        margin: 12px 0 0;
+      }
+      .muted {
+        color: var(--muted);
+        font:
+          14px/1.5 system-ui,
+          'Segoe UI',
+          sans-serif;
+      }
+      .honey {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .section-label {
+        font:
+          700 13px system-ui,
+          'Segoe UI',
+          sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin: 0 0 12px;
+      }
+      .answer {
+        margin: 0 0 16px;
+      }
+      .answer .qlabel {
+        color: var(--muted);
+        font:
+          600 13px system-ui,
+          'Segoe UI',
+          sans-serif;
+        margin: 0 0 2px;
+      }
+      .answer .text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      ul.ideas {
+        padding-left: 20px;
+        margin: 0;
+      }
+      ul.ideas li {
+        margin: 0 0 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font:
+          14px/1.4 system-ui,
+          'Segoe UI',
+          sans-serif;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      td.email {
+        overflow-wrap: anywhere;
+        color: var(--muted);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .snow {
+        color: var(--green);
+        letter-spacing: 0.4em;
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+      footer {
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="app">
+      <p class="eyebrow">Loading…</p>
+    </main>
+    <noscript><p class="wrap">This sign-up needs JavaScript turned on.</p></noscript>
+
+    <script>
+      const API = '/api/santa'
+      const app = document.getElementById('app')
+      const STORE = 'santa2026-token'
+
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"']/g,
+          (c) =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        )
+
+      const remember = (t) => {
+        try {
+          t ? localStorage.setItem(STORE, t) : localStorage.removeItem(STORE)
+        } catch {}
+      }
+      const remembered = () => {
+        try {
+          return localStorage.getItem(STORE)
+        } catch {
+          return null
+        }
+      }
+
+      async function api(path, body) {
+        const res = await fetch(
+          API + path,
+          body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+              },
+        )
+        let data = {}
+        try {
+          data = await res.json()
+        } catch {}
+        if (res.status === 429)
+          throw new Error('Too many tries in a row. Wait a minute and try again.')
+        if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again?')
+        return data
+      }
+
+      const hashParam = (name) => new URLSearchParams(location.hash.slice(1)).get(name)
+
+      let state
+
+      function header(sub) {
+        const e = state.event
+        return `
+          <p class="eyebrow">New Year's Eve · Guess-Your-Santa</p>
+          <h1>${esc(e.title)}</h1>
+          <p class="snow" aria-hidden="true">✦ ❄ ✦ ❄ ✦</p>
+          ${sub || ''}`
+      }
+
+      function facts() {
+        const e = state.event
+        return `
+          <ul class="facts">
+            <li><b>Budget</b>About $30. Homemade gifts are welcome too.</li>
+            ${state.drawn ? "<li><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don't give it away!</li>" : `<li><b>Sign up by</b>${esc(e.signupsClose)}. Then names get drawn and you'll get an email.</li>`}
+            <li><b>Bring it</b>To the New Year's party, Dec 31, in a trash bag with your giftee's name on a sticky note.</li>
+          </ul>`
+      }
+
+      function questionFields(answers) {
+        return state.questions
+          .map((q) => {
+            const value = esc(answers?.[q.id] || '')
+            const input = q.short
+              ? `<input id="q-${q.id}" name="${q.id}" type="text" maxlength="1000" placeholder="${esc(q.example)}" value="${value}">`
+              : `<textarea id="q-${q.id}" name="${q.id}" maxlength="1000" placeholder="${esc(q.example)}">${value}</textarea>`
+            return `
+            <div class="field">
+              <label class="q" for="q-${q.id}">${esc(q.label)}</label>
+              <span class="hint">${esc(q.hint)}</span>
+              ${input}
+            </div>`
+          })
+          .join('')
+      }
+
+      const readAnswers = (form) =>
+        Object.fromEntries(state.questions.map((q) => [q.id, form.elements[q.id].value]))
+
+      // --- Sign up --------------------------------------------------------------------------------
+
+      function signupView() {
+        const back = remembered()
+        if (state.drawn) {
+          app.innerHTML = header(`
+            <p class="lede">Names have been drawn, so sign-ups are closed. Check your email to see who you're buying for.</p>
+            ${back ? `<p><a class="btn" href="#t=${esc(back)}">See who you have</a></p>` : ''}`)
+          return
+        }
+        app.innerHTML = header(`
+          <p class="lede">Sign up, tell your Santa a little about what you'd like, and when names are drawn you'll get an email with who you're buying for and what they said.</p>
+          ${back ? `<p class="muted">Already signed up on this device? <a href="#t=${esc(back)}">See or change your answers</a>.</p>` : ''}
+          ${facts()}
+          <form class="card" id="signup" novalidate>
+            <div class="row">
+              <div class="field">
+                <label class="q" for="name">Your name</label>
+                <span class="hint">The one your friends know you by.</span>
+                <input id="name" name="name" autocomplete="name" maxlength="60" required>
+              </div>
+              <div class="field">
+                <label class="q" for="email">Your email</label>
+                <span class="hint">Where your giftee's info gets sent.</span>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+              </div>
+            </div>
+            <div class="honey" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          </form>
+          <section class="card" aria-labelledby="qs">
+            <h2 id="qs">For your Santa</h2>
+            <p class="muted">All optional. Two or three good answers beat a lot of short ones, and you can change them later from the link in your email. Only your Santa ever sees them.</p>
+            <form id="answers" novalidate>${questionFields()}</form>
+            <button type="button" id="submit">Sign me up</button>
+            <p class="error" id="error" role="alert" hidden></p>
+          </section>
+          <p class="muted">${state.count ? `${state.count} ${state.count === 1 ? 'person has' : 'people have'} signed up so far.` : 'Be the first to sign up!'}</p>`)
+
+        const submit = document.getElementById('submit')
+        const error = document.getElementById('error')
+        submit.addEventListener('click', async () => {
+          const f = document.getElementById('signup')
+          error.hidden = true
+          const name = f.elements.name.value.trim()
+          const email = f.elements.email.value.trim()
+          if (!name) return showError(error, 'Please add your name.', f.elements.name)
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+            return showError(error, 'That email does not look right.', f.elements.email)
+          submit.disabled = true
+          submit.textContent = 'Signing you up…'
+          try {
+            const res = await api('/signup', {
+              name,
+              email,
+              website: f.elements.website.value,
+              answers: readAnswers(document.getElementById('answers')),
+            })
+            if (res.existing) {
+              app.innerHTML = header(`
+                <div class="card"><h2>You're already signed up</h2>
+                <p>We've emailed you your link again. Open it to see or change your answers.</p></div>`)
+            } else {
+              remember(res.token)
+              doneView(name, email, res.token)
+            }
+            scrollTo(0, 0)
+          } catch (err) {
+            submit.disabled = false
+            submit.textContent = 'Sign me up'
+            showError(error, err.message)
+          }
+        })
+      }
+
+      function showError(el, message, focus) {
+        el.textContent = message
+        el.hidden = false
+        focus?.focus()
+      }
+
+      function doneView(name, email, token) {
+        app.innerHTML = header(`
+          <div class="card">
+            <h2>You're in, ${esc(name)}! 🎁</h2>
+            <p>We sent a confirmation to <b>${esc(email)}</b>. It has a link to change your answers whenever you like. If it's not there in a few minutes, check spam.</p>
+            <p>Names get drawn after sign-ups close on ${esc(state.event.signupsClose)}, and then you'll get an email saying who you're buying for.</p>
+            <p><a class="btn" href="#t=${esc(token)}">See my answers</a></p>
+          </div>`)
+      }
+
+      // --- Your page (the link in your email) -----------------------------------------------------
+
+      async function meView(t) {
+        let me
+        try {
+          me = await api('/me?t=' + encodeURIComponent(t))
+        } catch (err) {
+          remember(null)
+          app.innerHTML = header(
+            `<div class="card"><p>${esc(err.message)}</p><p><a href="#">Back to the sign-up</a></p></div>`,
+          )
+          return
+        }
+        remember(t)
+        const giftee = me.giftee
+        app.innerHTML = header(`
+          ${
+            giftee
+              ? `
+            <p class="lede">${esc(me.name)}, you're the Secret Santa for</p>
+            <h2 style="font-size:34px;color:var(--red);margin:-6px 0 18px">${esc(giftee.name)}</h2>
+            ${facts()}
+            <section class="card">
+              <p class="section-label">What ${esc(giftee.name)} told their Santa</p>
+              ${gifteeAnswers(giftee)}
+            </section>
+            <section class="card">
+              <p class="section-label">Ideas to get you started</p>
+              <ul class="ideas">${IDEAS.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+            </section>
+            <h2 style="margin-top:34px">Your own answers</h2>
+            <p class="muted">Your Santa sees these, and always the latest, so add anything that comes to mind.</p>`
+              : `
+            <p class="lede">Hi ${esc(me.name)}! You're signed up. Here's what your Santa will see. Change anything, any time before the party.</p>
+            ${facts()}`
+          }
+          <section class="card">
+            <form id="me" novalidate>
+              <div class="field">
+                <label class="q" for="name">Your name</label>
+                <input id="name" name="name" maxlength="60" value="${esc(me.name)}">
+              </div>
+              ${questionFields(me.answers)}
+            </form>
+            <button type="button" id="save">Save my answers</button>
+            <p class="ok" id="saved" role="status" hidden>Saved. Your Santa will see this.</p>
+            <p class="error" id="error" role="alert" hidden></p>
+          </section>
+          <p class="muted">Signed up as ${esc(me.email)}.</p>
+          ${me.drawn ? '' : '<p><button type="button" class="quiet" id="leave">Take me out of the Secret Santa</button></p>'}`)
+
+        const save = document.getElementById('save')
+        const saved = document.getElementById('saved')
+        const error = document.getElementById('error')
+        save.addEventListener('click', async () => {
+          const f = document.getElementById('me')
+          saved.hidden = error.hidden = true
+          save.disabled = true
+          try {
+            await api('/me?t=' + encodeURIComponent(t), {
+              name: f.elements.name.value,
+              answers: readAnswers(f),
+            })
+            saved.hidden = false
+          } catch (err) {
+            showError(error, err.message)
+          }
+          save.disabled = false
+        })
+        document.getElementById('me').addEventListener('input', () => {
+          saved.hidden = true
+        })
+        document.getElementById('leave')?.addEventListener('click', async () => {
+          if (
+            !confirm(
+              'Take yourself out of the Secret Santa? Your answers will be deleted.',
+            )
+          )
+            return
+          try {
+            await api('/leave?t=' + encodeURIComponent(t), {})
+            remember(null)
+            app.innerHTML = header(
+              `<div class="card"><p>You're out, and your answers are deleted. Changed your mind? <a href="#">Sign up again</a>.</p></div>`,
+            )
+          } catch (err) {
+            showError(error, err.message)
+          }
+        })
+      }
+
+      // Kept in step with IDEAS in santa/server.js (the same list goes in the email).
+      const IDEAS = [
+        'Start from their "around $30" list or wishlist. Buying something they named is never a miss.',
+        'Upgrade something they use every day: their favorite snack in a fancy version, nicer socks, a good pen.',
+        'Something for what they are into right now: an accessory for their hobby, a book or game in a genre they named.',
+        'A small bundle beats one big thing: a few of their favorite treats, plus something with their favorite animal or character on it.',
+        'Gift cards are fine, and better with something small attached: a coffee card with their favorite candy.',
+        'Homemade is welcome: baked goods, a drawing or print, a mixtape playlist on a card, something knit, painted or 3D printed.',
+        'Still stuck? Ask someone who knows them, quietly. Do not give it away!',
+      ]
+
+      function gifteeAnswers(g) {
+        const rows = state.questions.filter((q) => g.answers[q.id])
+        if (!rows.length)
+          return `<p><em>${esc(g.name)} hasn't answered any questions yet, so the ideas below are your friends. Asking around quietly helps too.</em></p>`
+        return rows
+          .map(
+            (q) => `
+          <div class="answer"><p class="qlabel">${esc(q.label)}</p><div class="text">${linkify(g.answers[q.id])}</div></div>`,
+          )
+          .join('')
+      }
+
+      const linkify = (s) =>
+        esc(s).replace(
+          /https?:\/\/[^\s<]+/g,
+          (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`,
+        )
+
+      // --- Organizer ------------------------------------------------------------------------------
+
+      async function adminView(k) {
+        let data
+        try {
+          data = await api('/admin?k=' + encodeURIComponent(k))
+        } catch (err) {
+          app.innerHTML = header(`<div class="card"><p>${esc(err.message)}</p></div>`)
+          return
+        }
+        renderAdmin(k, data)
+      }
+
+      function renderAdmin(k, data, note) {
+        const people = data.people
+        const unopened = people.filter((p) => !p.opened).length
+        app.innerHTML = header(`
+          <p class="lede">Organizer page. It never shows anyone's answers or who has whom, so you can play too.</p>
+          ${note ? `<p class="ok" role="status">${esc(note)}</p>` : ''}
+          <section class="card">
+            <h2>${people.length} signed up</h2>
+            ${
+              data.drawn
+                ? `<p class="muted">Names were drawn ${new Date(data.drawnAt).toLocaleString()}. Everyone was emailed who they're buying for.</p>`
+                : `<p class="muted">${unopened ? `${unopened} ${unopened === 1 ? "hasn't" : "haven't"} opened the link in their confirmation email yet. A typo in an email means that person never hears who they have, so it's worth checking those addresses.` : 'Everyone has opened their confirmation email.'}</p>`
+            }
+            <div class="table-wrap"><table>
+              <thead><tr><th>Name</th><th>Email</th><th>Answers</th><th>${data.drawn ? 'Emailed' : 'Opened link'}</th><th></th></tr></thead>
+              <tbody>${people
+                .map(
+                  (p) => `
+                <tr>
+                  <td>${esc(p.name)}</td>
+                  <td class="email">${esc(p.email)}</td>
+                  <td>${p.answered}</td>
+                  <td>${data.drawn ? (p.emailed ? '✓' : '✗') : p.opened ? '✓' : '–'}</td>
+                  <td>
+                    ${data.drawn ? `<button class="quiet" data-resend="${esc(p.id)}">Email again</button>` : ''}
+                    <button class="quiet" data-remove="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button>
+                  </td>
+                </tr>`,
+                )
+                .join('')}</tbody>
+            </table></div>
+          </section>
+          ${
+            data.drawn
+              ? `
+            <p class="muted">Removing someone now gives their giftee to their Santa, who gets a new email. Nobody else is affected.</p>`
+              : `
+            <section class="card">
+              <h2>Draw names</h2>
+              <p>Puts everyone in one random circle (nobody gets themself, and no two people get each other) and emails each person their giftee with that person's answers. Sign-ups close when you do this, and it can't be undone.</p>
+              <button type="button" id="draw" ${people.length < 3 ? 'disabled' : ''}>Draw names and email everyone</button>
+              <p class="error" id="error" role="alert" hidden></p>
+            </section>`
+          }`)
+
+        const error = document.getElementById('error')
+        document.getElementById('draw')?.addEventListener('click', async (e) => {
+          if (
+            !confirm(
+              `Draw names for all ${people.length} people and email everyone now? This can't be undone.`,
+            )
+          )
+            return
+          e.target.disabled = true
+          e.target.textContent = 'Drawing and emailing…'
+          try {
+            const res = await api('/admin/draw?k=' + encodeURIComponent(k), {})
+            renderAdmin(
+              k,
+              res,
+              res.failed?.length
+                ? `Drawn. These emails failed, use "Email again": ${res.failed.join(', ')}`
+                : 'Drawn! Everyone has been emailed.',
+            )
+          } catch (err) {
+            e.target.disabled = false
+            e.target.textContent = 'Draw names and email everyone'
+            showError(error, err.message)
+          }
+        })
+        app.querySelectorAll('[data-resend]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            b.disabled = true
+            try {
+              renderAdmin(
+                k,
+                await api('/admin/resend?k=' + encodeURIComponent(k), {
+                  id: b.dataset.resend,
+                }),
+                'Sent again.',
+              )
+            } catch (err) {
+              alert(err.message)
+              b.disabled = false
+            }
+          }),
+        )
+        app.querySelectorAll('[data-remove]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            if (!confirm(`Remove ${b.dataset.name}?`)) return
+            b.disabled = true
+            try {
+              renderAdmin(
+                k,
+                await api('/admin/remove?k=' + encodeURIComponent(k), {
+                  id: b.dataset.remove,
+                }),
+                `Removed ${b.dataset.name}.`,
+              )
+            } catch (err) {
+              alert(err.message)
+              b.disabled = false
+            }
+          }),
+        )
+      }
+
+      function adminRequestView() {
+        app.innerHTML = header(`
+          <div class="card">
+            <h2>Organizer</h2>
+            <p>The organizer link goes only to Eric's email.</p>
+            <button type="button" id="send">Email me the organizer link</button>
+            <p class="ok" id="sent" hidden>Sent, if you're Eric. Check your email.</p>
+          </div>`)
+        document.getElementById('send').addEventListener('click', async (e) => {
+          e.target.disabled = true
+          try {
+            await api('/admin-link', {})
+          } catch {}
+          document.getElementById('sent').hidden = false
+        })
+      }
+
+      // --- Routing --------------------------------------------------------------------------------
+
+      async function route() {
+        if (!state) {
+          try {
+            state = await api('/state')
+          } catch {
+            app.innerHTML =
+              '<p class="eyebrow">Secret Santa</p><h1>Hmm, that didn\'t load.</h1><p>Try again in a minute.</p>'
+            return
+          }
+        }
+        const t = hashParam('t')
+        const admin = hashParam('admin')
+        if (t) return meView(t)
+        if (admin) return adminView(admin)
+        if (location.hash === '#organizer') return adminRequestView()
+        signupView()
+      }
+
+      addEventListener('hashchange', () => {
+        scrollTo(0, 0)
+        route()
+      })
+      route()
+    </script>
+  </body>
+</html>

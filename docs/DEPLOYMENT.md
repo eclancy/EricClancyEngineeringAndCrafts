@@ -233,3 +233,30 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
 - **Checking it:** `curl https://ecec.dev/api/play/health` gives `{"ok":true,"rooms":N}`.
 - **Locally:** `cd play && npm ci && node server.js`, then start DrawFight with
   `DRAWFIGHT_PLAY_URL=ws://127.0.0.1:3003/api/play/ws`.
+
+## 9. Secret Santa (ecec.dev/secretsanta2026)
+
+`public/secretsanta2026/index.html` talks to the `santa` container (`santa/server.js`) through
+`/api/santa/`.
+
+- **Signing up:** name, email and some optional answers for their Santa. Each person gets an
+  email with a link (`#t=<token>`) to see or change their answers. After the draw, the same link
+  shows who they're buying for and that person's latest answers. Signing up again with the same
+  email changes nothing; it emails that person's link again.
+- **Organizer:** open `ecec.dev/secretsanta2026/#organizer` and press the button. The organizer
+  link (`#admin=<key>`) goes only to `MAIL_TO`. The organizer page lists names and emails and
+  runs the draw. It never shows answers or who has whom, so the organizer can play too.
+- **The draw:** one random circle, so nobody gets themself and no two people get each other.
+  Everyone is emailed their giftee, with that person's answers and gift ideas. Sign-ups close
+  when the names are drawn. Removing someone after the draw gives their giftee to their Santa,
+  who gets a new email.
+- **Storage:** `/data/santa.json` in the named volume `santa-data`. It holds names, emails,
+  answers, tokens and the draw, with no IP addresses, and none of it goes to the logs. Tokens sit
+  after a `#`, so they never reach the server's logs either. Emails are sent with the intake's
+  `RESEND_API_KEY`, from `Secret Santa <santa@ecec.dev>` (`SANTA_MAIL_FROM`), and replies go to
+  `eric@ecec.dev`.
+- **Locally:** `DATA_DIR=<a scratch folder> node santa/server.js` and `npm run dev`, then open
+  `/secretsanta2026/index.html`. Without a key, emails (and the organizer link) print to the
+  terminal instead of sending.
+- **Next year:** copy the page to a new folder, and in `santa/server.js` change `EVENT`, `PAGE`
+  and the data file name (or delete `santa.json` once the party is over).

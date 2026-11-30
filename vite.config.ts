@@ -15,6 +15,8 @@ export default defineConfig({
     proxy: {
       '/api/updates': 'http://localhost:3002',
       '/api/draw': 'http://localhost:3000',
+      // Secret Santa: `DATA_DIR=<a scratch folder> node santa/server.js` (dry run without a key).
+      '/api/santa': 'http://localhost:3004',
     },
   },
 })

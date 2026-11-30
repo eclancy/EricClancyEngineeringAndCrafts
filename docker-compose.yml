@@ -9,6 +9,7 @@ services:
       - meet
       - play
       - updates
+      - santa
     ports:
       # Bound to localhost only — host Nginx + certbot reverse-proxies and terminates TLS.
       - '127.0.0.1:8080:80'
@@ -70,5 +71,24 @@ services:
       # deletes it), and it starts owned by the container's user, so the server needs no setup.
       - updates-data:/data
 
+  # Secret Santa (santa/server.js, ecec.dev/secretsanta2026): sign-ups with each person's answers,
+  # the draw, and the emails telling everyone who they're buying for. Only reachable through the web
+  # container's nginx (/api/santa/). Shares intake's secrets file for RESEND_API_KEY and MAIL_TO
+  # (where the organizer link goes).
+  santa:
+    build: ./santa
+    image: ecec-santa:latest
+    container_name: ecec-santa
+    restart: unless-stopped
+    environment:
+      PORT: 3004
+      DATA_DIR: /data
+    env_file:
+      - path: /etc/ecec/intake.env
+        required: false
+    volumes:
+      - santa-data:/data
+
 volumes:
   updates-data:
+  santa-data:
