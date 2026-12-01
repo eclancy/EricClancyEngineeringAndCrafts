@@ -18,6 +18,12 @@
     />
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap"
+    />
     <style>
       /* Christmas colors in every theme: a page like a card from the mail, never dark. */
       :root {
@@ -196,7 +202,7 @@
       }
       .facts {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-template-columns: 1fr;
         gap: 10px;
         margin: 24px 0 30px;
         padding: 0;
@@ -402,6 +408,297 @@
         font-size: clamp(34px, 9vw, 46px);
         color: var(--red);
         margin: -6px 0 18px;
+      }
+      /* --- Type: festive headings, a round friendly body, everything big enough to read easily. */
+      body,
+      input,
+      textarea,
+      button,
+      .btn,
+      .hint,
+      .muted,
+      .eyebrow,
+      .facts b,
+      .section-label,
+      .answer .qlabel,
+      .error,
+      .ok,
+      table {
+        font-family: Nunito, system-ui, 'Segoe UI', sans-serif;
+      }
+      body {
+        font-size: 19px;
+        line-height: 1.6;
+      }
+      h1,
+      h2,
+      .giftee {
+        font-family: 'Mountains of Christmas', Georgia, serif;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      h1 {
+        font-size: clamp(44px, 11vw, 64px);
+        line-height: 1;
+        color: var(--red);
+        text-shadow: 2px 2px 0 #f3d9a4;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: clamp(30px, 7vw, 36px);
+        line-height: 1.1;
+        color: var(--green);
+        margin: 0 0 10px;
+      }
+      .giftee {
+        font-size: clamp(48px, 13vw, 68px);
+        line-height: 1;
+        text-shadow: 2px 2px 0 #f3d9a4;
+      }
+      .eyebrow {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--green);
+      }
+      .lede {
+        font-size: 21px;
+        line-height: 1.55;
+      }
+      .muted,
+      .hint {
+        font-size: 16.5px;
+        line-height: 1.5;
+      }
+      .error,
+      .ok {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      a {
+        font-weight: 700;
+      }
+
+      /* The three facts, each with a picture. */
+      .facts li {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        column-gap: 14px;
+        align-items: start;
+      }
+      .facts li .icon {
+        grid-row: span 2;
+        margin: 2px 0 0;
+      }
+      .facts li {
+        font-size: 17px;
+        padding: 14px 16px 16px;
+        border: 2px solid var(--line);
+      }
+      .facts .icon {
+        display: block;
+        font-size: 30px;
+        line-height: 1;
+        margin: 0 0 6px;
+      }
+      .facts b {
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      /* Steps: "1 Who are you?", "2 Help your Santa". */
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 6px;
+      }
+      .step .num {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #fff;
+        font:
+          800 20px Nunito,
+          system-ui,
+          sans-serif;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+      }
+      .step h2 {
+        margin: 0;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        padding: 24px 20px;
+      }
+
+      /* Each question is its own little tag, with a picture. */
+      .qcard {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 4px 14px;
+        padding: 16px;
+        margin: 0 0 14px;
+        border-radius: 16px;
+        background: #fffaf1;
+        border: 2px dashed #ecd3a6;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .qcard > label,
+      .qcard > .hint,
+      .qcard > input,
+      .qcard > textarea {
+        grid-column: 2;
+      }
+      .qcard:focus-within {
+        border-style: solid;
+        border-color: var(--gold);
+        background: #fff;
+      }
+      .qcard.done {
+        border-style: solid;
+        border-color: #9fd3b0;
+        background: #f4fbf6;
+      }
+      .qcard .emoji {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        background: #fff;
+        border: 2px solid var(--line);
+      }
+      .qcard.done .emoji {
+        border-color: #9fd3b0;
+      }
+      @media (max-width: 520px) {
+        .qcard {
+          grid-template-columns: 1fr;
+          padding: 14px;
+        }
+        .qcard > label,
+        .qcard > .hint,
+        .qcard > input,
+        .qcard > textarea {
+          grid-column: 1;
+        }
+        .qcard .emoji {
+          grid-row: auto;
+          width: 42px;
+          height: 42px;
+          font-size: 22px;
+        }
+      }
+      label.q {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.3;
+        font-family: Nunito, system-ui, sans-serif;
+      }
+      .hint {
+        margin: 2px 0 10px;
+      }
+      .field {
+        margin: 0 0 18px;
+      }
+      input,
+      textarea {
+        font-size: 18px;
+        padding: 13px 14px;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+      }
+      textarea {
+        min-height: 116px;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: var(--gold);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(224, 165, 38, 0.25);
+      }
+
+      /* Buttons: big, round, and pressable. */
+      button,
+      .btn {
+        font-size: 19px;
+        font-weight: 800;
+        padding: 15px 26px;
+        border-radius: 999px;
+        box-shadow: 0 4px 0 #7d0a13;
+        transition: transform 0.08s;
+      }
+      button:active,
+      .btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #7d0a13;
+      }
+      button.quiet {
+        box-shadow: none;
+        font-size: 16px;
+        border: 2px solid var(--line);
+      }
+
+      /* The sign-up button stays in reach while scrolling through the questions. */
+      .submitbar {
+        position: sticky;
+        bottom: 12px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        margin: 22px -8px 0;
+        padding: 12px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px solid var(--line);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      }
+      .submitbar .progress {
+        flex: 1 1 180px;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: var(--green);
+      }
+      @media (max-width: 520px) {
+        .submitbar button {
+          flex: 1 1 100%;
+        }
+      }
+
+      .section-label {
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .answer .qlabel {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .answer .text {
+        font-size: 19px;
+      }
+      ul.ideas li {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      table {
+        font-size: 16px;
+      }
+      .celebrate {
+        font-size: 64px;
+        line-height: 1;
+        margin: 0 0 8px;
       }
     </style>
   </head>
@@ -903,9 +1200,9 @@
         const e = state.event
         return `
           <ul class="facts">
-            <li><b>Budget</b>About $30. Homemade gifts are welcome too.</li>
-            ${state.drawn ? "<li><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don't give it away!</li>" : `<li><b>Sign up by</b>${esc(e.signupsClose)}. Then names get drawn and you'll get an email.</li>`}
-            <li><b>Bring it</b>To the New Year's party, Dec 31, in a trash bag with your giftee's name on a sticky note.</li>
+            <li><span class="icon" aria-hidden="true">💰</span><b>Budget</b>About $30. Homemade gifts are welcome too!</li>
+            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don\'t give it away!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Then names get drawn and you'll get an email.</li>`}
+            <li><span class="icon" aria-hidden="true">🎉</span><b>Bring it</b>To the New Year's party, Dec 31, in a trash bag with your giftee's name on a sticky note.</li>
           </ul>`
       }
 
@@ -917,13 +1214,48 @@
               ? `<input id="q-${q.id}" name="${q.id}" type="text" maxlength="1000" placeholder="${esc(q.example)}" value="${value}">`
               : `<textarea id="q-${q.id}" name="${q.id}" maxlength="1000" placeholder="${esc(q.example)}">${value}</textarea>`
             return `
-            <div class="field">
+            <div class="qcard${value ? ' done' : ''}">
+              <span class="emoji" aria-hidden="true">${EMOJI[q.id] || '🎄'}</span>
               <label class="q" for="q-${q.id}">${esc(q.label)}</label>
               <span class="hint">${esc(q.hint)}</span>
               ${input}
             </div>`
           })
           .join('')
+      }
+
+      const EMOJI = {
+        into: '🎮',
+        wish: '🎁',
+        never: '✨',
+        treats: '🍪',
+        love: '🦊',
+        shops: '🛍️',
+        wishlist: '📝',
+        avoid: '🚫',
+        else: '💌',
+      }
+
+      // Marks each answered question green, and keeps a friendly count by the button.
+      function trackProgress(form, progress) {
+        const update = () => {
+          let n = 0
+          for (const q of state.questions) {
+            const filled = form.elements[q.id].value.trim() !== ''
+            form.elements[q.id].closest('.qcard').classList.toggle('done', filled)
+            if (filled) n++
+          }
+          const total = state.questions.length
+          if (progress)
+            progress.textContent =
+              n === 0
+                ? '🎄 Answer as many as you like'
+                : n < 3
+                  ? `🎄 ${n} of ${total} answered. A couple more helps!`
+                  : `🌟 ${n} of ${total} answered. Your Santa will love this!`
+        }
+        form.addEventListener('input', update)
+        update()
       }
 
       const readAnswers = (form) =>
@@ -944,31 +1276,40 @@
           ${back ? `<p class="muted">Already signed up on this device? <a href="#t=${esc(back)}">See or change your answers</a>.</p>` : ''}
           ${facts()}
           <form class="card" id="signup" novalidate>
+            <div class="step"><span class="num">1</span><h2>Who are you?</h2></div>
+            <p class="muted" style="margin:0 0 16px">So your Santa knows who they're shopping for, and we know where to send your giftee.</p>
             <div class="row">
               <div class="field">
                 <label class="q" for="name">Your name</label>
-                <span class="hint">The one your friends know you by.</span>
+                <span class="hint">What your friends call you.</span>
                 <input id="name" name="name" autocomplete="name" maxlength="60" required>
               </div>
               <div class="field">
                 <label class="q" for="email">Your email</label>
-                <span class="hint">Where your giftee's info gets sent.</span>
+                <span class="hint">Where your giftee gets sent.</span>
                 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
               </div>
             </div>
             <div class="honey" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
           </form>
           <section class="card" aria-labelledby="qs">
-            <h2 id="qs">For your Santa</h2>
-            <p class="muted">All optional. Two or three good answers beat a lot of short ones, and you can change them later from the link in your email. Only your Santa ever sees them.</p>
+            <div class="step"><span class="num">2</span><h2 id="qs">Help your Santa</h2></div>
+            <p class="muted" style="margin:0 0 18px">All optional! Two or three good answers beat a lot of short ones. Only your Santa ever sees them, and you can change them later from the link in your email.</p>
             <form id="answers" novalidate>${questionFields()}</form>
-            <button type="button" id="submit">Sign me up</button>
+            <div class="submitbar">
+              <span class="progress" id="progress" aria-live="polite"></span>
+              <button type="button" id="submit">🎅 Sign me up!</button>
+            </div>
             <p class="error" id="error" role="alert" hidden></p>
           </section>
           <p class="muted">${state.count ? `${state.count} ${state.count === 1 ? 'person has' : 'people have'} signed up so far.` : 'Be the first to sign up!'}</p>`)
 
         const submit = document.getElementById('submit')
         const error = document.getElementById('error')
+        trackProgress(
+          document.getElementById('answers'),
+          document.getElementById('progress'),
+        )
         submit.addEventListener('click', async () => {
           const f = document.getElementById('signup')
           error.hidden = true
@@ -997,7 +1338,7 @@
             scrollTo(0, 0)
           } catch (err) {
             submit.disabled = false
-            submit.textContent = 'Sign me up'
+            submit.textContent = '🎅 Sign me up!'
             showError(error, err.message)
           }
         })
@@ -1012,7 +1353,8 @@
       function doneView(name, email, token) {
         app.innerHTML = header(`
           <div class="card">
-            <h2>You're in, ${esc(name)}! 🎁</h2>
+            <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
+            <h2>You're in, ${esc(name)}!</h2>
             <p>We sent a confirmation to <b>${esc(email)}</b>. It has a link to change your answers whenever you like. If it's not there in a few minutes, check spam.</p>
             <p>Names get drawn after sign-ups close on ${esc(state.event.signupsClose)}, and then you'll get an email saying who you're buying for.</p>
             <p><a class="btn" href="#t=${esc(token)}">See my answers</a></p>
@@ -1088,6 +1430,7 @@
           }
           save.disabled = false
         })
+        trackProgress(document.getElementById('me'))
         document.getElementById('me').addEventListener('input', () => {
           saved.hidden = true
         })

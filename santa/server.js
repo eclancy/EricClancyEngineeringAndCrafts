@@ -53,18 +53,18 @@ const QUESTIONS = [
   {
     id: 'into',
     label: 'What are you into right now?',
-    hint: 'Hobbies, games, shows, books, music, fandoms: whatever you have been spending your time on lately.',
+    hint: "Hobbies, games, shows, books, music, fandoms: whatever you've been spending your time on lately.",
     example: 'Bouldering, rewatching The Expanse, trying to learn sourdough, Balatro',
   },
   {
     id: 'wish',
-    label: 'Name a few things you would be happy to get for around $30.',
+    label: "Name a few things you'd be happy to get for around $30.",
     hint: 'The more specific the better: a thing, a brand, a link. Your Santa can pick one or riff on it.',
     example: 'A nice notebook (dot grid!), a Lego set, any Brandon Sanderson hardcover',
   },
   {
     id: 'never',
-    label: 'What is something you would love but would never buy for yourself?',
+    label: "What's something you'd love but would never buy for yourself?",
     hint: 'A nicer version of something you use every day, a treat, a little splurge.',
     example: 'Fancy hot sauce, a really good pair of socks, a candle that costs too much',
   },
@@ -96,7 +96,7 @@ const QUESTIONS = [
   {
     id: 'avoid',
     label: 'Anything your Santa should avoid?',
-    hint: 'Allergies, things you do not like, stuff you already have too much of.',
+    hint: "Allergies, things you don't like, stuff you already have too much of.",
     example: 'Allergic to nuts, no more mugs please!',
   },
   {
