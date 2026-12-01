@@ -1636,7 +1636,7 @@
                 ? data.sending
                   ? 'Sending the emails now. This page updates as each one goes out.'
                   : `Names were drawn ${new Date(data.drawnAt).toLocaleString()}. A ✗ means that email didn't send; use "Email again".`
-                : "Check the emails for typos: a wrong address means that person never hears who they drew."
+                : 'Check the emails for typos: a wrong address means that person never hears who they drew.'
             }</p>
             <ul class="people">${people
               .map(

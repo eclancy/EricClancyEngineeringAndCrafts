@@ -319,9 +319,9 @@ function assignmentEmail(santa, giftee) {
       box(`What ${escape(giftee.name)} told their Santa`, answersBlock(giftee)),
       box(
         'Ideas to get you started',
-        `<ul style="margin:0 0 12px;padding-left:20px;font-size:17px;line-height:1.5">${IDEAS
-          .map((i) => `<li style="margin:0 0 8px">${escape(i)}</li>`)
-          .join('')}</ul>`,
+        `<ul style="margin:0 0 12px;padding-left:20px;font-size:17px;line-height:1.5">${IDEAS.map(
+          (i) => `<li style="margin:0 0 8px">${escape(i)}</li>`,
+        ).join('')}</ul>`,
       ),
       rulesBox(),
     ]),
@@ -414,9 +414,7 @@ const publicMe = (person) => {
   return {
     name: person.name,
     drawn: Boolean(db.drawnAt),
-    giftee: giftee
-      ? { name: giftee.name, answers: giftee.answers, ideas: IDEAS }
-      : null,
+    giftee: giftee ? { name: giftee.name, answers: giftee.answers, ideas: IDEAS } : null,
   }
 }
 
