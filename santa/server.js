@@ -44,6 +44,30 @@ const EVENT = {
   signupsClose: 'Sunday, December 6',
   drawDate: 'Monday, December 7',
   party: "the New Year's Eve party on December 31",
+  // The three dates on the page, each shown as a little calendar page.
+  dates: [
+    {
+      month: 'Dec',
+      day: 6,
+      weekday: 'Sun',
+      title: 'Sign-ups close',
+      text: 'Get your answers in.',
+    },
+    {
+      month: 'Dec',
+      day: 7,
+      weekday: 'Mon',
+      title: 'Names go out',
+      text: "We'll email you who you're buying for.",
+    },
+    {
+      month: 'Dec',
+      day: 31,
+      weekday: 'Thu',
+      title: 'Party time!',
+      text: 'Open your gift and guess your Santa.',
+    },
+  ],
 }
 
 // Every question is optional: two or three good answers help a Santa more than twenty short ones.
