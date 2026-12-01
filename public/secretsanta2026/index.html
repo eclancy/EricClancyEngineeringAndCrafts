@@ -795,9 +795,53 @@
             stroke-width="2"
           />
           <use href="#bauble-cap" x="225" y="47" />
-          <circle cx="225" cy="57" r="10" fill="url(#shine-blue)" />
+          <g stroke="#fff" stroke-width="0.9" stroke-linejoin="round">
+            <polygon
+              points="225,46 235,52 235,64 225,70 215,64 215,52"
+              fill="url(#shine-blue)"
+            />
+            <polygon points="225,51 232,62 218,62" fill="none" />
+            <path
+              d="M225,46 V51 M235,52 L232,62 M235,64 L232,62 M225,70 L232,62 M225,70 L218,62 M215,64 L218,62 M215,52 L218,62 M215,52 L225,51 M235,52 L225,51"
+              fill="none"
+            />
+            <text
+              x="225"
+              y="60.5"
+              text-anchor="middle"
+              font-family="Nunito, sans-serif"
+              font-size="6"
+              font-weight="800"
+              fill="#fff"
+              stroke="none"
+            >
+              20
+            </text>
+          </g>
           <use href="#bauble-cap" x="375" y="47" />
-          <circle cx="375" cy="57" r="10" fill="url(#shine-blue)" />
+          <g stroke="#fff" stroke-width="0.9" stroke-linejoin="round">
+            <polygon
+              points="375,46 385,52 385,64 375,70 365,64 365,52"
+              fill="url(#shine-blue)"
+            />
+            <polygon points="375,51 382,62 368,62" fill="none" />
+            <path
+              d="M375,46 V51 M385,52 L382,62 M385,64 L382,62 M375,70 L382,62 M375,70 L368,62 M365,64 L368,62 M365,52 L368,62 M365,52 L375,51 M385,52 L375,51"
+              fill="none"
+            />
+            <text
+              x="375"
+              y="60.5"
+              text-anchor="middle"
+              font-family="Nunito, sans-serif"
+              font-size="6"
+              font-weight="800"
+              fill="#fff"
+              stroke="none"
+            >
+              20
+            </text>
+          </g>
           <use href="#bauble-cap" x="450" y="63" />
           <circle cx="450" cy="76" r="13" fill="url(#shine-red)" />
           <path
@@ -1069,35 +1113,92 @@
           </g>
         </g>
 
-        <!-- a small gold present -->
-        <g transform="translate(478 120)">
+        <!-- a stack of books with a gold bow, for the readers -->
+        <g stroke-width="1.5" stroke-linejoin="round">
           <rect
-            x="0"
-            y="10"
-            width="44"
-            height="32"
-            rx="3"
-            fill="#e0a526"
-            stroke="#9a6a0a"
-            stroke-width="2"
-          />
-          <rect
-            x="-3"
-            y="4"
-            width="50"
-            height="10"
+            x="462"
+            y="134"
+            width="76"
+            height="18"
             rx="2"
-            fill="#efb93a"
-            stroke="#9a6a0a"
-            stroke-width="2"
+            fill="#2f5d8a"
+            stroke="#1b3a5a"
           />
-          <rect x="18" y="4" width="8" height="38" fill="#146b3a" />
-          <path
-            d="M22,4 C12,-8 2,0 10,4 Z M22,4 C32,-8 42,0 34,4 Z"
-            fill="#146b3a"
+          <rect x="532" y="136" width="4" height="14" fill="#fdf6e3" />
+          <path d="M470,134 V152 M528,134 V152" stroke="#e8b23a" />
+          <rect
+            x="470"
+            y="118"
+            width="62"
+            height="16"
+            rx="2"
+            fill="#8b2635"
+            stroke="#5a1520"
+          />
+          <rect x="472" y="120" width="4" height="12" fill="#fdf6e3" />
+          <path d="M486,126 H516" stroke="#e8b23a" stroke-width="2" />
+          <rect
+            x="466"
+            y="104"
+            width="68"
+            height="14"
+            rx="2"
+            fill="#2e7d4f"
             stroke="#0b3d22"
+          />
+          <rect x="528" y="106" width="4" height="10" fill="#fdf6e3" />
+          <path d="M474,104 V118 M520,104 V118" stroke="#e8b23a" />
+          <path
+            d="M500,104 C490,90 478,98 486,104 Z M500,104 C510,90 522,98 514,104 Z"
+            fill="#e8b23a"
+            stroke="#9a6a0a"
+          />
+          <circle cx="500" cy="103" r="3" fill="#f2c94c" stroke="#9a6a0a" />
+        </g>
+
+        <!-- a ball of yarn with knitting needles, for the crafters -->
+        <g>
+          <path
+            d="M184,152 C194,156 190,166 204,164"
+            fill="none"
+            stroke="#c1121f"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="158"
+            y1="116"
+            x2="182"
+            y2="152"
+            stroke="#b07a3a"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <line
+            x1="190"
+            y1="118"
+            x2="164"
+            y2="152"
+            stroke="#b07a3a"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <circle cx="158" cy="116" r="3.5" fill="#e8b23a" />
+          <circle cx="190" cy="118" r="3.5" fill="#e8b23a" />
+          <circle
+            cx="173"
+            cy="144"
+            r="16"
+            fill="#d0121f"
+            stroke="#7a0610"
             stroke-width="1.5"
           />
+          <g fill="none" stroke="#ff6b6b" stroke-width="1.6" stroke-linecap="round">
+            <path d="M160,136 C168,146 172,152 170,159" />
+            <path d="M166,130 C176,140 182,148 184,154" />
+            <path d="M158,148 C166,142 178,138 188,140" />
+            <path d="M162,154 C170,150 180,148 186,149" />
+          </g>
         </g>
 
         <!-- a candy cane leaning on it -->
@@ -1230,7 +1331,8 @@
         never: '✨',
         treats: '🍪',
         love: '🦊',
-        shops: '🛍️',
+        read: '📚',
+        make: '🎨',
         wishlist: '📝',
         avoid: '🚫',
         else: '💌',
@@ -1389,7 +1491,7 @@
             </section>
             <section class="card">
               <p class="section-label">Ideas to get you started</p>
-              <ul class="ideas">${IDEAS.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+              <ul class="ideas">${state.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
             </section>
             <h2 style="margin-top:34px">Your own answers</h2>
             <p class="muted">Your Santa sees these, and always the latest, so add anything that comes to mind.</p>`
@@ -1452,17 +1554,6 @@
           }
         })
       }
-
-      // Kept in step with IDEAS in santa/server.js (the same list goes in the email).
-      const IDEAS = [
-        'Start from their "around $30" list or wishlist. Buying something they named is never a miss.',
-        'Upgrade something they use every day: their favorite snack in a fancy version, nicer socks, a good pen.',
-        'Something for what they are into right now: an accessory for their hobby, a book or game in a genre they named.',
-        'A small bundle beats one big thing: a few of their favorite treats, plus something with their favorite animal or character on it.',
-        'Gift cards are fine, and better with something small attached: a coffee card with their favorite candy.',
-        'Homemade is welcome: baked goods, a drawing or print, a mixtape playlist on a card, something knit, painted or 3D printed.',
-        'Still stuck? Ask someone who knows them, quietly. Do not give it away!',
-      ]
 
       function gifteeAnswers(g) {
         const rows = state.questions.filter((q) => g.answers[q.id])
