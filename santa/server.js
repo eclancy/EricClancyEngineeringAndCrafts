@@ -5,7 +5,7 @@
 //
 //   GET  /api/santa/state               the event, its questions, and whether the draw has happened
 //   POST /api/santa/signup              { name, email, answers, website: '' } -> a confirmation email
-//   GET  /api/santa/me?t=…              after the draw, who you're buying for (the page keeps this
+//   GET  /api/santa/me?t=…              after the draw, who you drew (the page keeps this
 //                                       device's sign-up, so it can link here)
 //   POST /api/santa/admin-link          emails Eric (MAIL_TO) the organizer's link
 //   GET  /api/santa/admin?k=…           who's signed up (never answers or who has whom)
@@ -59,7 +59,7 @@ const EVENT = {
       day: 7,
       weekday: 'Mon',
       title: 'Names go out',
-      text: "We'll email you who you're buying for.",
+      text: "We'll email you who you drew.",
     },
     {
       month: 'Dec',
@@ -267,11 +267,11 @@ const rulesBox = () =>
     'The gift',
     p(`&#128176; <b>About $30.</b> Homemade gifts are welcome too!`) +
       p(
-        `&#127873; Bring it to ${escape(EVENT.party)}, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, then everyone guesses who their Santa was.`,
+        `&#127873; Bring it to ${escape(EVENT.party)}, labeled with the name of who it's for. We'll hide the gifts as people arrive, then everyone guesses who their Santa was.`,
       ),
   )
 const rules = () =>
-  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
+  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of who it's for. We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
 const FOOTER_TEXT = 'Questions? Message Eric or Erin on Discord.'
 
 const answered = (person) => QUESTIONS.filter((q) => person.answers[q.id])
@@ -292,7 +292,7 @@ function answersBlock(person) {
 }
 
 function signupEmail(person) {
-  const when = `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you're buying for, with their answers and some gift ideas.`
+  const when = `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you drew, with their answers and some gift ideas.`
   return {
     from: MAIL_FROM,
     to: [person.email],
