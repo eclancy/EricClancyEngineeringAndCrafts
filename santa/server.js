@@ -56,7 +56,7 @@ const QUESTIONS = [
     label: 'What are you into right now?',
     hint: "Hobbies, games, shows, fandoms: anything you're enjoying lately.",
     example:
-      "Baldur's Gate 3, rewatching Doctor Who, learning to bind books, your latest D&D campaign",
+      "Baldur's Gate 3, rewatching Doctor Who, learning to bind books, my latest D&D campaign",
   },
   {
     id: 'day',
