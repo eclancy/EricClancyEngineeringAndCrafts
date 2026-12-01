@@ -7,8 +7,5 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.15.0"
   }
 }

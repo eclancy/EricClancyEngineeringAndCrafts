@@ -246,12 +246,6 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
 - **Organizer:** open `ecec.dev/secretsanta2026/#organizer` and press the button. The organizer
   link (`#admin=<key>`) goes only to `MAIL_TO`. The organizer page lists names and emails and
   runs the draw. It never shows answers or who has whom, so the organizer can play too.
-- **Gift ideas:** with `ANTHROPIC_API_KEY` in `/etc/ecec/intake.env`, each person's answers get
-  four gift ideas written by Claude (`claude-opus-5-5`), once, soon after they sign up, and at the
-  draw for anyone still without them. Only the answers are sent, never a name or email. The emails
-  show them between two fixed ideas; without the key, or if a request fails, they show general
-  ideas instead. To add the key: `ssh root@<droplet-ip>`, add `ANTHROPIC_API_KEY=...` to
-  `/etc/ecec/intake.env`, then `cd /opt/ecec-hub && docker compose up -d --force-recreate santa`.
 - **The draw:** one random circle, so nobody gets themself and no two people get each other.
   The organizer page answers at once, and the emails go out in the background (the page shows
   each one as it's sent). Everyone is emailed who they drew, with that person's answers and gift
