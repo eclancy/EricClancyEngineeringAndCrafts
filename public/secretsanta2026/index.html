@@ -19,30 +19,22 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
+      /* Christmas colors in every theme: a page like a card from the mail, never dark. */
       :root {
-        --paper: #f7f1e6;
-        --card: #fffdf8;
-        --ink: #2b2118;
-        --muted: #7a6c5d;
-        --line: #e6dccb;
-        --red: #b3261e;
+        color-scheme: light;
+        --pine: #0e4d2c;
+        --pine-deep: #093820;
+        --paper: #fff8ec;
+        --card: #ffffff;
+        --ink: #2b1d14;
+        --muted: #6f5f4f;
+        --line: #efd9b4;
+        --red: #c1121f;
         --red-ink: #fff;
-        --green: #1f5c3f;
-        --field: #fff;
-        --focus: #e8a33d;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #17130f;
-          --card: #211b16;
-          --ink: #f3ead9;
-          --muted: #b3a48f;
-          --line: #3a3027;
-          --red: #e5574c;
-          --red-ink: #1b0f0c;
-          --green: #6fc59a;
-          --field: #1a1511;
-        }
+        --green: #146b3a;
+        --gold: #e0a526;
+        --field: #fffdf8;
+        --focus: #e0a526;
       }
       * {
         box-sizing: border-box;
@@ -52,7 +44,23 @@
       }
       body {
         margin: 0;
-        background: var(--paper);
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(
+              circle at 20% 10%,
+              rgba(255, 255, 255, 0.07) 0 2px,
+              transparent 3px
+            )
+            0 0 / 46px 46px,
+          radial-gradient(
+              circle at 70% 60%,
+              rgba(255, 255, 255, 0.05) 0 1.5px,
+              transparent 2.5px
+            )
+            0 0 / 31px 31px,
+          linear-gradient(180deg, var(--pine) 0%, var(--pine-deep) 100%);
+        background-attachment: fixed;
         color: var(--ink);
         font:
           17px/1.55 Georgia,
@@ -60,10 +68,97 @@
           'Times New Roman',
           serif;
       }
-      .wrap {
-        max-width: 640px;
+      .scene {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
         margin: 0 auto;
-        padding: 40px 16px 80px;
+        padding: 8px 16px 0;
+      }
+      .garland {
+        display: block;
+        width: 100%;
+        height: auto;
+        position: relative;
+        z-index: 2;
+        margin: 0 0 -34px;
+        filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+      }
+      /* The candy-cane frame around the page. */
+      .sheet {
+        position: relative;
+        padding: 10px;
+        border-radius: 24px;
+        background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #fff 14px 28px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .holly {
+        position: absolute;
+        width: 74px;
+        height: auto;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .holly.left {
+        left: -18px;
+        bottom: -22px;
+        transform: rotate(-20deg);
+      }
+      .holly.right {
+        right: -18px;
+        bottom: -22px;
+        transform: scaleX(-1) rotate(-20deg);
+      }
+      .wrap {
+        background: var(--paper);
+        border-radius: 15px;
+        padding: 48px 22px 40px;
+        min-height: 300px;
+      }
+      @media (max-width: 520px) {
+        .wrap {
+          padding: 40px 14px 32px;
+        }
+        .sheet {
+          padding: 7px;
+        }
+      }
+      .ground {
+        display: block;
+        width: calc(100% + 32px);
+        height: auto;
+        margin: -6px -16px 0;
+      }
+      .divider {
+        display: block;
+        width: 120px;
+        height: auto;
+        margin: 2px 0 18px;
+      }
+      .flakes {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .flakes span {
+        position: absolute;
+        top: -24px;
+        color: #fff;
+        opacity: 0.8;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translate(var(--drift), 110vh) rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flakes span {
+          animation: none;
+          top: var(--rest);
+        }
       }
       .eyebrow {
         font:
@@ -101,7 +196,7 @@
       }
       .facts {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 10px;
         margin: 24px 0 30px;
         padding: 0;
@@ -300,24 +395,449 @@
       .table-wrap {
         overflow-x: auto;
       }
-      .snow {
-        color: var(--green);
-        letter-spacing: 0.4em;
-        font-size: 14px;
-        margin: 0 0 18px;
+      .card {
+        box-shadow: 0 2px 0 var(--line);
       }
-      footer {
-        margin-top: 40px;
+      .giftee {
+        font-size: clamp(34px, 9vw, 46px);
+        color: var(--red);
+        margin: -6px 0 18px;
       }
     </style>
   </head>
   <body>
-    <main class="wrap" id="app">
-      <p class="eyebrow">Loading…</p>
-    </main>
-    <noscript><p class="wrap">This sign-up needs JavaScript turned on.</p></noscript>
+    <div class="flakes" id="flakes" aria-hidden="true"></div>
+
+    <div class="scene">
+      <!-- A garland across the top: two swags of pine, baubles, and a bow where they meet. -->
+      <svg class="garland" viewBox="0 0 600 96" aria-hidden="true">
+        <defs>
+          <radialGradient id="shine-red" cx="35%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#ff6b6b" />
+            <stop offset="0.45" stop-color="#d0121f" />
+            <stop offset="1" stop-color="#7a0610" />
+          </radialGradient>
+          <radialGradient id="shine-gold" cx="35%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#fff1b8" />
+            <stop offset="0.45" stop-color="#e8b23a" />
+            <stop offset="1" stop-color="#9a6a0a" />
+          </radialGradient>
+          <radialGradient id="shine-blue" cx="35%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#d9f1ff" />
+            <stop offset="0.45" stop-color="#4aa3df" />
+            <stop offset="1" stop-color="#1b4f80" />
+          </radialGradient>
+          <g id="bauble-cap">
+            <rect
+              x="-4"
+              y="-3"
+              width="8"
+              height="5"
+              rx="1"
+              fill="#c9c9c9"
+              stroke="#8a8a8a"
+              stroke-width="0.8"
+            />
+          </g>
+        </defs>
+        <!-- strings the baubles hang from -->
+        <g stroke="#e9d9a8" stroke-width="1.2">
+          <line x1="75" y1="30" x2="75" y2="46" />
+          <line x1="150" y1="38" x2="150" y2="62" />
+          <line x1="225" y1="30" x2="225" y2="46" />
+          <line x1="375" y1="30" x2="375" y2="46" />
+          <line x1="450" y1="38" x2="450" y2="62" />
+          <line x1="525" y1="30" x2="525" y2="46" />
+        </g>
+        <!-- the pine: a dark swag, a lighter one, and short needles along it -->
+        <path
+          d="M-10,6 Q150,74 300,8 Q450,74 610,6"
+          fill="none"
+          stroke="#0b3d22"
+          stroke-width="20"
+          stroke-linecap="round"
+        />
+        <path
+          d="M-10,6 Q150,74 300,8 Q450,74 610,6"
+          fill="none"
+          stroke="#1d7a43"
+          stroke-width="13"
+          stroke-linecap="round"
+          stroke-dasharray="3 4"
+        />
+        <path
+          d="M-10,3 Q150,70 300,4 Q450,70 610,3"
+          fill="none"
+          stroke="#2e9a57"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-dasharray="2 6"
+        />
+        <!-- small lights along the garland -->
+        <g>
+          <circle cx="30" cy="16" r="3.2" fill="#ffd54a" />
+          <circle cx="110" cy="35" r="3.2" fill="#ff5a5f" />
+          <circle cx="190" cy="35" r="3.2" fill="#7fd1ff" />
+          <circle cx="255" cy="22" r="3.2" fill="#ffd54a" />
+          <circle cx="345" cy="22" r="3.2" fill="#ff5a5f" />
+          <circle cx="410" cy="35" r="3.2" fill="#ffd54a" />
+          <circle cx="490" cy="35" r="3.2" fill="#7fd1ff" />
+          <circle cx="570" cy="16" r="3.2" fill="#ff5a5f" />
+        </g>
+        <!-- baubles -->
+        <g>
+          <use href="#bauble-cap" x="75" y="47" />
+          <circle cx="75" cy="57" r="10" fill="url(#shine-gold)" />
+          <use href="#bauble-cap" x="150" y="63" />
+          <circle cx="150" cy="76" r="13" fill="url(#shine-red)" />
+          <path
+            d="M139,76 Q150,70 161,76"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity="0.55"
+            stroke-width="2"
+          />
+          <use href="#bauble-cap" x="225" y="47" />
+          <circle cx="225" cy="57" r="10" fill="url(#shine-blue)" />
+          <use href="#bauble-cap" x="375" y="47" />
+          <circle cx="375" cy="57" r="10" fill="url(#shine-blue)" />
+          <use href="#bauble-cap" x="450" y="63" />
+          <circle cx="450" cy="76" r="13" fill="url(#shine-red)" />
+          <path
+            d="M439,76 Q450,70 461,76"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity="0.55"
+            stroke-width="2"
+          />
+          <use href="#bauble-cap" x="525" y="47" />
+          <circle cx="525" cy="57" r="10" fill="url(#shine-gold)" />
+        </g>
+        <!-- the bow in the middle -->
+        <g transform="translate(300 10)">
+          <path d="M-3,4 L-14,34 L-6,30 L-2,38 Z" fill="#a50e1a" />
+          <path d="M3,4 L14,34 L6,30 L2,38 Z" fill="#a50e1a" />
+          <path
+            d="M0,0 C-10,-16 -30,-12 -24,2 C-20,10 -8,6 0,0 Z"
+            fill="#d0121f"
+            stroke="#8a0a14"
+            stroke-width="1.2"
+          />
+          <path
+            d="M0,0 C10,-16 30,-12 24,2 C20,10 8,6 0,0 Z"
+            fill="#d0121f"
+            stroke="#8a0a14"
+            stroke-width="1.2"
+          />
+          <circle r="5.5" fill="#e0242f" stroke="#8a0a14" stroke-width="1.2" />
+        </g>
+      </svg>
+
+      <div class="sheet">
+        <main class="wrap" id="app">
+          <p class="eyebrow">Loading…</p>
+        </main>
+        <noscript><p class="wrap">This sign-up needs JavaScript turned on.</p></noscript>
+        <!-- holly at the two bottom corners of the frame -->
+        <svg class="holly left" viewBox="0 0 80 60" aria-hidden="true">
+          <use href="#holly-sprig" />
+        </svg>
+        <svg class="holly right" viewBox="0 0 80 60" aria-hidden="true">
+          <use href="#holly-sprig" />
+        </svg>
+      </div>
+
+      <!-- At the bottom, in the snow: a tree, presents, and one gift in a trash bag with a
+           sticky note, the way they come to the party. -->
+      <svg class="ground" viewBox="0 0 600 190" aria-hidden="true">
+        <defs>
+          <g id="holly-sprig">
+            <path
+              d="M40,30 C30,14 14,16 4,10 C10,18 6,24 12,28 C8,32 12,38 20,36 C22,42 30,42 32,36 C36,38 40,34 40,30 Z"
+              fill="#1d7a43"
+              stroke="#0b3d22"
+              stroke-width="1.5"
+            />
+            <path
+              d="M40,30 C14,30 6,30 4,10"
+              fill="none"
+              stroke="#0b3d22"
+              stroke-width="1"
+            />
+            <path
+              d="M40,30 C50,14 66,16 76,10 C70,18 74,24 68,28 C72,32 68,38 60,36 C58,42 50,42 48,36 C44,38 40,34 40,30 Z"
+              fill="#146b3a"
+              stroke="#0b3d22"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="36"
+              cy="34"
+              r="6"
+              fill="#d0121f"
+              stroke="#7a0610"
+              stroke-width="1"
+            />
+            <circle
+              cx="45"
+              cy="36"
+              r="6"
+              fill="#e0242f"
+              stroke="#7a0610"
+              stroke-width="1"
+            />
+            <circle
+              cx="40"
+              cy="27"
+              r="6"
+              fill="#c1121f"
+              stroke="#7a0610"
+              stroke-width="1"
+            />
+            <circle cx="38" cy="25" r="1.6" fill="#fff" opacity="0.7" />
+          </g>
+        </defs>
+        <!-- snow drifts -->
+        <path
+          d="M0,160 C60,140 120,150 180,146 C260,140 320,156 400,148 C470,140 540,150 600,144 L600,190 L0,190 Z"
+          fill="#f4f8ff"
+        />
+        <path
+          d="M0,172 C80,160 160,170 240,166 C330,160 420,174 600,164 L600,190 L0,190 Z"
+          fill="#dfe9f7"
+        />
+
+        <!-- the tree -->
+        <g transform="translate(92 0)">
+          <rect x="-9" y="138" width="18" height="18" fill="#6b3f1f" />
+          <path
+            d="M0,58 L-44,112 L-26,110 L-56,148 L56,148 L26,110 L44,112 Z"
+            fill="#146b3a"
+            stroke="#0b3d22"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M0,30 L-34,76 L-18,74 L-44,108 L44,108 L18,74 L34,76 Z"
+            fill="#1d7a43"
+            stroke="#0b3d22"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M-38,104 Q0,88 34,74"
+            fill="none"
+            stroke="#f2d27a"
+            stroke-width="2.5"
+          />
+          <path
+            d="M-48,142 Q0,124 44,110"
+            fill="none"
+            stroke="#f2d27a"
+            stroke-width="2.5"
+          />
+          <circle cx="-14" cy="96" r="5" fill="#d0121f" />
+          <circle cx="16" cy="84" r="5" fill="#4aa3df" />
+          <circle cx="-24" cy="130" r="5" fill="#e8b23a" />
+          <circle cx="8" cy="122" r="5" fill="#d0121f" />
+          <circle cx="32" cy="136" r="5" fill="#4aa3df" />
+          <circle cx="-2" cy="62" r="4" fill="#e8b23a" />
+          <path
+            d="M0,10 L5.9,22 L19,23.8 L9.5,33 L11.8,46 L0,39.8 L-11.8,46 L-9.5,33 L-19,23.8 L-5.9,22 Z"
+            fill="#ffd54a"
+            stroke="#b8860b"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <!-- a red present with a gold ribbon -->
+        <g transform="translate(200 104)">
+          <rect
+            x="0"
+            y="12"
+            width="62"
+            height="46"
+            rx="3"
+            fill="#c1121f"
+            stroke="#7a0610"
+            stroke-width="2"
+          />
+          <rect
+            x="-4"
+            y="4"
+            width="70"
+            height="12"
+            rx="2"
+            fill="#d0121f"
+            stroke="#7a0610"
+            stroke-width="2"
+          />
+          <rect x="26" y="4" width="10" height="54" fill="#e8b23a" />
+          <path
+            d="M31,4 C18,-12 6,0 16,4 Z M31,4 C44,-12 56,0 46,4 Z"
+            fill="#e8b23a"
+            stroke="#9a6a0a"
+            stroke-width="1.5"
+          />
+        </g>
+
+        <!-- a tall green present with a red ribbon -->
+        <g transform="translate(278 76)">
+          <rect
+            x="0"
+            y="14"
+            width="48"
+            height="72"
+            rx="3"
+            fill="#146b3a"
+            stroke="#0b3d22"
+            stroke-width="2"
+          />
+          <rect
+            x="-4"
+            y="6"
+            width="56"
+            height="12"
+            rx="2"
+            fill="#1d7a43"
+            stroke="#0b3d22"
+            stroke-width="2"
+          />
+          <rect x="19" y="6" width="10" height="80" fill="#d0121f" />
+          <g fill="#fff" opacity="0.55">
+            <circle cx="9" cy="34" r="2" />
+            <circle cx="38" cy="48" r="2" />
+            <circle cx="10" cy="64" r="2" />
+            <circle cx="39" cy="76" r="2" />
+          </g>
+          <path
+            d="M24,6 C10,-12 -2,2 10,6 Z M24,6 C38,-12 50,2 38,6 Z"
+            fill="#d0121f"
+            stroke="#7a0610"
+            stroke-width="1.5"
+          />
+        </g>
+
+        <!-- the trash bag, tied with a bow, with the giftee's name on a sticky note -->
+        <g transform="translate(372 74)">
+          <path
+            d="M44,22 C10,26 -2,60 4,84 C8,96 80,98 86,84 C92,60 78,26 44,22 Z"
+            fill="#26262b"
+            stroke="#0d0d10"
+            stroke-width="2"
+          />
+          <path
+            d="M20,44 C28,54 26,70 18,82 M60,40 C70,56 70,72 66,86 M42,40 C44,56 44,72 40,90"
+            fill="none"
+            stroke="#45454d"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M36,22 L32,4 C40,10 48,10 56,4 L52,22 Z"
+            fill="#26262b"
+            stroke="#0d0d10"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M44,20 C32,8 22,16 30,22 Z M44,20 C56,8 66,16 58,22 Z"
+            fill="#d0121f"
+            stroke="#7a0610"
+            stroke-width="1.5"
+          />
+          <circle cx="44" cy="20" r="3.5" fill="#e0242f" />
+          <g transform="rotate(-8 44 62)">
+            <rect
+              x="28"
+              y="48"
+              width="32"
+              height="30"
+              fill="#ffe66d"
+              stroke="#d4b83a"
+              stroke-width="1"
+            />
+            <text
+              x="44"
+              y="70"
+              text-anchor="middle"
+              font-family="'Comic Sans MS', 'Segoe Print', cursive"
+              font-size="20"
+              font-weight="700"
+              fill="#2b1d14"
+            >
+              ?
+            </text>
+          </g>
+        </g>
+
+        <!-- a small gold present -->
+        <g transform="translate(478 120)">
+          <rect
+            x="0"
+            y="10"
+            width="44"
+            height="32"
+            rx="3"
+            fill="#e0a526"
+            stroke="#9a6a0a"
+            stroke-width="2"
+          />
+          <rect
+            x="-3"
+            y="4"
+            width="50"
+            height="10"
+            rx="2"
+            fill="#efb93a"
+            stroke="#9a6a0a"
+            stroke-width="2"
+          />
+          <rect x="18" y="4" width="8" height="38" fill="#146b3a" />
+          <path
+            d="M22,4 C12,-8 2,0 10,4 Z M22,4 C32,-8 42,0 34,4 Z"
+            fill="#146b3a"
+            stroke="#0b3d22"
+            stroke-width="1.5"
+          />
+        </g>
+
+        <!-- a candy cane leaning on it -->
+        <g transform="translate(540 92) rotate(12)">
+          <path
+            d="M8,64 L8,14 C8,0 30,0 30,14"
+            fill="none"
+            stroke="#fff"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            d="M8,64 L8,14 C8,0 30,0 30,14"
+            fill="none"
+            stroke="#d0121f"
+            stroke-width="9"
+            stroke-linecap="round"
+            stroke-dasharray="6 7"
+          />
+        </g>
+      </svg>
+    </div>
 
     <script>
+      // Snow falling behind the page. With reduced motion, it stays put, scattered down the page.
+      const flakes = document.getElementById('flakes')
+      for (let i = 0; i < 34; i++) {
+        const f = document.createElement('span')
+        f.textContent = i % 3 ? '•' : '❄'
+        const size = i % 3 ? 4 + Math.random() * 6 : 10 + Math.random() * 10
+        f.style.cssText =
+          `left:${Math.random() * 100}vw;font-size:${size}px;opacity:${0.45 + Math.random() * 0.5};` +
+          `animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s;` +
+          `--drift:${Math.random() * 80 - 40}px;--rest:${Math.random() * 100}vh`
+        flakes.append(f)
+      }
+
       const API = '/api/santa'
       const app = document.getElementById('app')
       const STORE = 'santa2026-token'
@@ -372,7 +892,10 @@
         return `
           <p class="eyebrow">New Year's Eve · Guess-Your-Santa</p>
           <h1>${esc(e.title)}</h1>
-          <p class="snow" aria-hidden="true">✦ ❄ ✦ ❄ ✦</p>
+          <svg class="divider" viewBox="0 0 120 24" aria-hidden="true">
+            <path d="M2,12 H44 M76,12 H118" stroke="#e0a526" stroke-width="2" stroke-linecap="round" />
+            <g transform="translate(60 12) scale(0.42) translate(-40 -28)"><use href="#holly-sprig" /></g>
+          </svg>
           ${sub || ''}`
       }
 
@@ -516,7 +1039,7 @@
             giftee
               ? `
             <p class="lede">${esc(me.name)}, you're the Secret Santa for</p>
-            <h2 style="font-size:34px;color:var(--red);margin:-6px 0 18px">${esc(giftee.name)}</h2>
+            <h2 class="giftee">${esc(giftee.name)}</h2>
             ${facts()}
             <section class="card">
               <p class="section-label">What ${esc(giftee.name)} told their Santa</p>
