@@ -262,7 +262,7 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
   answers, tokens and the draw, with no IP addresses, and none of it goes to the logs. Tokens sit
   after a `#`, so they never reach the server's logs either. Emails are sent with the intake's
   `RESEND_API_KEY`, from `Secret Santa <santa@ecec.dev>` (`SANTA_MAIL_FROM`). The emails ask
-  people to message Eric on Discord; replies still reach `eric@ecec.dev`. They use two images
+  people to message Eric or Erin on Discord; replies still reach `eric@ecec.dev`. They use two images
   from the page, `public/secretsanta2026/email-garland.png` and `email-ground.png`, rendered
   from its garland and ground drawings.
 - **Locally:** `DATA_DIR=<a scratch folder> node santa/server.js` and `npm run dev`, then open

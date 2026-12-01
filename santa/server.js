@@ -253,7 +253,7 @@ function html(preheader, blocks) {
 ${blocks.join('\n')}
 </div></td></tr>
 <tr><td style="padding-top:6px"><img src="${ART}/email-ground.png?v=1" width="560" alt="" style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>
-<tr><td style="background:${C.snow};padding:2px 16px 20px;text-align:center;font-family:${SANS};font-size:16px;font-weight:800;color:${C.pine}">Questions? Message Eric on Discord. &#127876;</td></tr>
+<tr><td style="background:${C.snow};padding:2px 16px 20px;text-align:center;font-family:${SANS};font-size:16px;font-weight:800;color:${C.pine}">Questions? Message Eric or Erin on Discord. &#127876;</td></tr>
 </table></td></tr></table></body></html>`
 }
 
@@ -276,7 +276,7 @@ const rulesBox = () =>
   )
 const rules = () =>
   `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
-const FOOTER_TEXT = 'Questions? Message Eric on Discord.'
+const FOOTER_TEXT = 'Questions? Message Eric or Erin on Discord.'
 
 const answered = (person) => QUESTIONS.filter((q) => person.answers[q.id])
 
