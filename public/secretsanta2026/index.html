@@ -1336,8 +1336,8 @@
         return `
           <ul class="facts">
             <li><span class="icon" aria-hidden="true">💰</span><b>Budget</b>About $30. Homemade gifts are welcome too!</li>
-            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>They open your gift and guess who their Santa was. Keep it secret!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Eric draws names ${esc(e.drawDate)}, and we'll email you who you're buying for.</li>`}
-            <li><span class="icon" aria-hidden="true">🎉</span><b>Bring your gift</b>To the New Year's Eve party, Dec 31, labeled with the name of the person you're buying for (not yours). We'll hide the gifts as people arrive, then everyone guesses who their Santa was.</li>
+            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>They open your gift and guess who their Santa was. Keep it secret!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. On ${esc(e.drawDate)}, we'll email you who you're buying for.</li>`}
+            <li><span class="icon" aria-hidden="true">🎉</span><b>Bring your gift</b>To the New Year's Eve party, Dec 31, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, then everyone guesses who their Santa was.</li>
           </ul>`
       }
 
@@ -1488,7 +1488,7 @@
             <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
             <h2>You're in, ${esc(name)}!</h2>
             <p>Check <b>${esc(email)}</b> for a confirmation with a link to edit your answers. If it's not there in a few minutes, check spam.</p>
-            <p>Sign-ups close ${esc(state.event.signupsClose)}. On ${esc(state.event.drawDate)}, names get drawn and you'll get an email saying who you're buying for.</p>
+            <p>Sign-ups close ${esc(state.event.signupsClose)}. On ${esc(state.event.drawDate)}, we'll email you who you're buying for.</p>
             <p><a class="btn" href="#t=${esc(token)}">See or edit my answers</a></p>
           </div>`)
       }

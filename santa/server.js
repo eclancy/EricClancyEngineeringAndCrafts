@@ -208,7 +208,7 @@ ${button ? `<p style="margin:24px 0"><a href="${button.href}" style="background:
 const p = (s) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.5">${s}</p>`
 
 const rules = () =>
-  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for (not yours). We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
+  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
 
 const answered = (person) => QUESTIONS.filter((q) => person.answers[q.id])
 
@@ -238,14 +238,14 @@ function signupEmail(person) {
       `You're in, ${escape(person.name)}!`,
       [
         p(
-          `Sign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.`,
+          `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you're buying for, with their answers and some gift ideas.`,
         ),
         p('Want to change your answers? Use the button below, any time.'),
         p(escape(rules())),
       ],
       { href: link, label: 'See or edit my answers' },
     ),
-    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.\n\nSee or edit your answers: ${link}\n\n${rules()}`,
+    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you're buying for, with their answers and some gift ideas.\n\nSee or edit your answers: ${link}\n\n${rules()}`,
   }
 }
 
@@ -473,7 +473,7 @@ async function handle(req, res) {
     if (db.drawnAt)
       return reply(res, 409, {
         error:
-          'Names have already been drawn. Reply to your Secret Santa email so Eric can help.',
+          'Names have already been drawn. Reply to your Secret Santa email so we can help.',
       })
     db.people = db.people.filter((x) => x !== person)
     await save()
