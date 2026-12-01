@@ -251,7 +251,7 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
   draw for anyone still without them. Only the answers are sent, never a name or email. The emails
   show them between two fixed ideas; without the key, or if a request fails, they show general
   ideas instead. To add the key: `ssh root@<droplet-ip>`, add `ANTHROPIC_API_KEY=...` to
-  `/etc/ecec/intake.env`, then `cd /opt/ecec-hub && docker compose up -d santa`.
+  `/etc/ecec/intake.env`, then `cd /opt/ecec-hub && docker compose up -d --force-recreate santa`.
 - **The draw:** one random circle, so nobody gets themself and no two people get each other.
   The organizer page answers at once, and the emails go out in the background (the page shows
   each one as it's sent). Everyone is emailed who they drew, with that person's answers and gift
