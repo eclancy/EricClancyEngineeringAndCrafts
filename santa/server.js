@@ -43,27 +43,27 @@ const EVENT = {
   budget: 'about $30',
   signupsClose: 'Sunday, December 6',
   drawDate: 'Monday, December 7',
-  party: "the New Year's party on December 31st",
+  party: "the New Year's Eve party on December 31",
 }
 
 // Every question is optional: two or three good answers help a Santa more than twenty short ones.
-// Open-ended on purpose, each with examples, and aimed at gifts rather than at getting to know
-// someone: what they'd like for about $30, the thing they'd never buy themself, and what to avoid.
-// `id`s are stored with the answers, so change the wording freely but keep the ids.
+// Open-ended on purpose, each with an example, so a Santa comes up with the gift from what they
+// learn rather than shopping from a list. `id`s are stored with the answers, so change the
+// wording freely but keep the ids.
 const QUESTIONS = [
   {
     id: 'into',
     label: 'What are you into right now?',
-    hint: "Hobbies, games, shows, fandoms: whatever you've been spending your time on lately.",
+    hint: "Hobbies, games, shows, fandoms: anything you're enjoying lately.",
     example:
       "Baldur's Gate 3, rewatching Doctor Who, learning to bind books, your latest D&D campaign",
   },
   {
-    id: 'wish',
-    label: "Name a few things you'd be happy to get for around $30.",
-    hint: 'The more specific the better: a thing, a brand, a link. Your Santa can pick one or riff on it.',
+    id: 'day',
+    label: 'What does a perfect day off look like for you?',
+    hint: "Where you'd go, what you'd eat, what you'd do. Your Santa can find ideas in it.",
     example:
-      'A dot grid notebook, a Lego Botanicals set, nice gel pens, any Brandon Sanderson hardcover',
+      'Sleep in, coffee from the good café, a long walk, then painting minis with a fantasy audiobook on',
   },
   {
     id: 'never',
@@ -81,8 +81,8 @@ const QUESTIONS = [
   },
   {
     id: 'make',
-    label: 'Do you make things? What would you love supplies for?',
-    hint: "Art, crafts, cosplay, minis, baking, anything. Supplies you're running low on, or something you've wanted to try.",
+    label: 'Do you make things? What supplies would you love?',
+    hint: "Art, crafts, cosplay, minis, baking. What needs restocking, or something you'd like to try.",
     example: 'I crochet (worsted weight, warm colors) and want to try linocut printing',
   },
   {
@@ -100,8 +100,8 @@ const QUESTIONS = [
   {
     id: 'wishlist',
     label: 'Got a wishlist, or a store you love?',
-    hint: 'Paste a link or two (Steam, Amazon, Goodreads, Etsy), or name a shop.',
-    example: 'https://store.steampowered.com/wishlist/… or the local game store',
+    hint: 'Paste a link (Steam, Amazon, Goodreads, Etsy), or name a shop.',
+    example: 'My Steam wishlist link, or the local game store',
     short: true,
   },
   {
@@ -113,20 +113,21 @@ const QUESTIONS = [
   {
     id: 'else',
     label: 'Anything else your Santa should know?',
-    hint: 'Sizes, your pets, an inside joke, your hero.',
+    hint: 'Clothing sizes, pets, inside jokes: anything that helps.',
     example: 'I wear a medium. My cat is named Pancake.',
   },
 ]
 
-// Shown to each Santa with their giftee's answers: people often do not know their giftee well.
+// Shown to each Santa with the answers of the person they're buying for: people often don't know
+// them well.
 const IDEAS = [
-  'Start from their "around $30" list or wishlist. Buying something they named is never a miss.',
-  'A book they will love: a new one by an author they named, the next in their series, or a nice edition of a favorite. Tuck in a bookmark.',
-  'Supplies for what they make: good paper, paints, pens, yarn in colors they like, or a starter kit for the craft they want to try.',
-  'Upgrade something they use every day: their favorite snack in a fancy version, nicer socks, a good pen.',
-  'A small bundle beats one big thing: a few of their favorite treats, plus something with their favorite animal or character on it.',
-  'Homemade is welcome: baked goods, a drawing or print, a zine, something knit, painted or 3D printed.',
-  'Still stuck? Ask someone who knows them, quietly. Do not give it away!',
+  'Start with something they named, or something from their wishlist.',
+  'A book by an author they love, the next in their series, or a favorite in a nice edition.',
+  "Supplies for what they make, or a small kit for something they'd like to try.",
+  'A little everyday upgrade: a good pen, nice socks, a fancy version of a favorite treat.',
+  'A few favorite treats, plus something small with an animal or character they love.',
+  'Make something: baked goods, art, a zine, something knitted or 3D printed.',
+  'Stuck? Quietly ask someone who knows them. Keep it secret!',
 ]
 
 const MAX = { name: 60, email: 200, answer: 1000, people: 80 }
@@ -207,7 +208,7 @@ ${button ? `<p style="margin:24px 0"><a href="${button.href}" style="background:
 const p = (s) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.5">${s}</p>`
 
 const rules = () =>
-  `Budget: ${EVENT.budget}. Homemade gifts are welcome too. Bring your gift to ${EVENT.party} in a trash bag, with your giftee's name on a sticky note. We hand the gifts out anonymously and everyone tries to guess who their Santa was.`
+  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for (not yours). We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
 
 const answered = (person) => QUESTIONS.filter((q) => person.answers[q.id])
 
@@ -215,7 +216,7 @@ function answersBlock(person) {
   const rows = answered(person)
   if (!rows.length)
     return p(
-      `<em>${escape(person.name)} didn't answer any questions, so the ideas below are your friends. Asking around quietly helps too.</em>`,
+      `<em>${escape(person.name)} hasn't added answers yet. Try the gift ideas below, or quietly ask someone who knows them.</em>`,
     )
   return rows
     .map(
@@ -237,16 +238,14 @@ function signupEmail(person) {
       `You're in, ${escape(person.name)}!`,
       [
         p(
-          `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, names get drawn and you'll get an email saying who you're buying for, with their answers.`,
+          `Sign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.`,
         ),
-        p(
-          'Thought of something else your Santa should know? The button below opens your answers so you can change them, any time.',
-        ),
+        p('Want to change your answers? Use the button below, any time.'),
         p(escape(rules())),
       ],
-      { href: link, label: 'See or change your answers' },
+      { href: link, label: 'See or edit my answers' },
     ),
-    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, names get drawn and you'll get an email saying who you're buying for, with their answers.\n\nSee or change your answers: ${link}\n\n${rules()}`,
+    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.\n\nSee or edit your answers: ${link}\n\n${rules()}`,
   }
 }
 
@@ -257,9 +256,9 @@ function assignmentEmail(santa, giftee) {
     from: MAIL_FROM,
     to: [santa.email],
     reply_to: REPLY_TO,
-    subject: `Your Secret Santa giftee is ${giftee.name}`,
+    subject: `You're buying for ${giftee.name}!`,
     html: html(
-      `${escape(santa.name)}, you're the Secret Santa for <span style="color:${RED}">${escape(giftee.name)}</span>`,
+      `${escape(santa.name)}, you're buying for <span style="color:${RED}">${escape(giftee.name)}</span>!`,
       [
         p(escape(rules())),
         `<div style="background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:18px 18px 4px;margin:20px 0">
@@ -268,19 +267,20 @@ ${answersBlock(giftee)}</div>`,
         `<p style="margin:0 0 10px;font:700 13px system-ui,Segoe UI,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${RED}">Ideas to get you started</p>
 <ul style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.5">${ideas}</ul>`,
         p(
-          `If ${escape(giftee.name)} adds to their answers later, the button below always shows the latest.`,
+          `${escape(giftee.name)} can still add to their answers. The button below always shows the latest.`,
         ),
       ],
-      { href: link, label: `See ${escape(giftee.name)}'s answers` },
+      { href: link, label: `See ${escape(giftee.name)}'s latest answers` },
     ),
     text:
-      `${santa.name}, you're the Secret Santa for ${giftee.name}!\n\n${rules()}\n\n` +
+      `${santa.name}, you're buying for ${giftee.name}!\n\n${rules()}\n\n` +
       `What ${giftee.name} told their Santa:\n\n` +
       (answered(giftee)
         .map((q) => `${q.label}\n${giftee.answers[q.id]}\n`)
-        .join('\n') || '(no answers)\n') +
+        .join('\n') ||
+        `${giftee.name} hasn't added answers yet. Try the gift ideas below.\n`) +
       `\nIdeas to get you started:\n${IDEAS.map((i) => `- ${i}`).join('\n')}\n\n` +
-      `The latest answers are always here: ${link}`,
+      `Their latest answers: ${link}`,
   }
 }
 
@@ -294,7 +294,7 @@ function adminEmail() {
       'Your organizer link',
       [
         p(
-          "This page shows who has signed up and runs the draw. It never shows anyone's answers or who has whom, so you can play too. Keep the link to yourself.",
+          'Use this page to check sign-ups and draw names. Answers and matches stay hidden, so you can play too. Keep this link private.',
         ),
       ],
       { href: link, label: 'Open the organizer page' },
@@ -411,7 +411,7 @@ async function handle(req, res) {
     const email = clean(body.email, MAX.email).toLowerCase()
     if (!name) return reply(res, 400, { error: 'Please add your name.' })
     if (!EMAIL.test(email))
-      return reply(res, 400, { error: 'That email does not look right.' })
+      return reply(res, 400, { error: 'Please check your email address.' })
     const existing = db.people.find((person) => person.email === email)
     if (existing) {
       // Never overwrite from here (anyone can type anyone's email): send them their own link.
@@ -439,7 +439,10 @@ async function handle(req, res) {
 
   if (route === 'GET /api/santa/me') {
     const person = byToken(t)
-    if (!person) return reply(res, 404, { error: 'That link is not one we know.' })
+    if (!person)
+      return reply(res, 404, {
+        error: "That link doesn't work. Try the link in your Secret Santa email.",
+      })
     if (!person.opened) {
       person.opened = new Date().toISOString()
       await save()
@@ -449,7 +452,10 @@ async function handle(req, res) {
 
   if (route === 'POST /api/santa/me') {
     const person = byToken(t)
-    if (!person) return reply(res, 404, { error: 'That link is not one we know.' })
+    if (!person)
+      return reply(res, 404, {
+        error: "That link doesn't work. Try the link in your Secret Santa email.",
+      })
     const body = await readJson(req)
     const name = clean(body.name, MAX.name)
     if (name) person.name = name
@@ -460,11 +466,14 @@ async function handle(req, res) {
 
   if (route === 'POST /api/santa/leave') {
     const person = byToken(t)
-    if (!person) return reply(res, 404, { error: 'That link is not one we know.' })
+    if (!person)
+      return reply(res, 404, {
+        error: "That link doesn't work. Try the link in your Secret Santa email.",
+      })
     if (db.drawnAt)
       return reply(res, 409, {
         error:
-          'Names have already been drawn. Reply to your email and Eric will sort it out.',
+          'Names have already been drawn. Reply to your Secret Santa email so Eric can help.',
       })
     db.people = db.people.filter((x) => x !== person)
     await save()
@@ -512,7 +521,8 @@ async function handle(req, res) {
 
     if (route === 'POST /api/santa/admin/resend') {
       const santa = byId((await readJson(req)).id)
-      if (!santa || !db.drawnAt) return reply(res, 404, { error: 'Nobody to email.' })
+      if (!santa || !db.drawnAt)
+        return reply(res, 404, { error: "Couldn't resend that email." })
       await send([assignmentEmail(santa, byId(santa.giftee))])
       santa.emailed = new Date().toISOString()
       await save()
@@ -521,10 +531,12 @@ async function handle(req, res) {
 
     if (route === 'POST /api/santa/admin/remove') {
       const person = byId((await readJson(req)).id)
-      if (!person) return reply(res, 404, { error: 'Nobody by that id.' })
+      if (!person) return reply(res, 404, { error: "That person isn't on the list." })
       if (db.drawnAt) {
         if (db.people.length <= 3)
-          return reply(res, 400, { error: 'The circle needs at least 3 people.' })
+          return reply(res, 400, {
+            error: 'Removing someone would leave fewer than 3 people.',
+          })
         // Their Santa takes over their giftee, so the circle stays whole, and gets a new email.
         const santa = db.people.find((x) => x.giftee === person.id)
         santa.giftee = person.giftee
