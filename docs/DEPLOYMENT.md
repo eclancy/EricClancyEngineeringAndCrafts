@@ -246,15 +246,25 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
 - **Organizer:** open `ecec.dev/secretsanta2026/#organizer` and press the button. The organizer
   link (`#admin=<key>`) goes only to `MAIL_TO`. The organizer page lists names and emails and
   runs the draw. It never shows answers or who has whom, so the organizer can play too.
+- **Gift ideas:** with `ANTHROPIC_API_KEY` in `/etc/ecec/intake.env`, each person's answers get
+  four gift ideas written by Claude (`claude-opus-5-5`), once, soon after they sign up, and at the
+  draw for anyone still without them. Only the answers are sent, never a name or email. The emails
+  show them between two fixed ideas; without the key, or if a request fails, they show general
+  ideas instead. To add the key: `ssh root@<droplet-ip>`, add `ANTHROPIC_API_KEY=...` to
+  `/etc/ecec/intake.env`, then `cd /opt/ecec-hub && docker compose up -d --force-recreate santa`.
 - **The draw:** one random circle, so nobody gets themself and no two people get each other.
-  Everyone is emailed who they're buying for, with that person's answers and gift ideas. Sign-ups close
+  The organizer page answers at once, and the emails go out in the background (the page shows
+  each one as it's sent). Everyone is emailed who they drew, with that person's answers and gift
+  ideas. Sign-ups close
   when the names are drawn. Removing someone after the draw gives their giftee to their Santa,
   who gets a new email.
 - **Storage:** `/data/santa.json` in the named volume `santa-data`. It holds names, emails,
   answers, tokens and the draw, with no IP addresses, and none of it goes to the logs. Tokens sit
   after a `#`, so they never reach the server's logs either. Emails are sent with the intake's
-  `RESEND_API_KEY`, from `Secret Santa <santa@ecec.dev>` (`SANTA_MAIL_FROM`), and replies go to
-  `eric@ecec.dev`.
+  `RESEND_API_KEY`, from `Secret Santa <santa@ecec.dev>` (`SANTA_MAIL_FROM`). The emails ask
+  people to message Eric or Erin on Discord; replies still reach `eric@ecec.dev`. They use two images
+  from the page, `public/secretsanta2026/email-garland.png` and `email-ground.png`, rendered
+  from its garland and ground drawings.
 - **Locally:** `DATA_DIR=<a scratch folder> node santa/server.js` and `npm run dev`, then open
   `/secretsanta2026/index.html`. Without a key, emails (and the organizer link) print to the
   terminal instead of sending.

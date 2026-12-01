@@ -1567,7 +1567,7 @@
           return
         }
         app.innerHTML = header(`
-          <p class="lede">${esc(me.name)}, you're buying for</p>
+          <p class="lede">${esc(me.name)}, you drew</p>
           <p class="giftee">${esc(g.name)}</p>
           <section class="card">
             <p class="section-label">What ${esc(g.name)} told their Santa</p>
@@ -1575,7 +1575,7 @@
           </section>
           <section class="card">
             <p class="section-label">Ideas to get you started</p>
-            <ul class="ideas">${state.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+            <ul class="ideas">${g.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
           </section>
           ${facts()}`)
       }
@@ -1613,6 +1613,19 @@
 
       function renderAdmin(k, data, note) {
         const people = data.people
+        // While the emails go out, check again every few seconds (only while this page is open).
+        if (data.sending)
+          setTimeout(async () => {
+            if (hashParam('admin') !== k) return
+            try {
+              const fresh = await api('/admin?k=' + encodeURIComponent(k))
+              renderAdmin(
+                k,
+                fresh,
+                fresh.sending ? note : 'Done! The emails have gone out.',
+              )
+            } catch {}
+          }, 4000)
         app.innerHTML = header(`
           <p class="lede">Check sign-ups and draw names here. Answers and matches stay hidden, so you can play too.</p>
           ${note ? `<p class="ok" role="status">${esc(note)}</p>` : ''}
@@ -1620,7 +1633,9 @@
             <h2>${people.length} signed up</h2>
             <p class="muted">${
               data.drawn
-                ? `Names were drawn ${new Date(data.drawnAt).toLocaleString()}. A ✗ means that email didn't send.`
+                ? data.sending
+                  ? 'Sending the emails now. This page updates as each one goes out.'
+                  : `Names were drawn ${new Date(data.drawnAt).toLocaleString()}. A ✗ means that email didn't send; use "Email again".`
                 : "Check the emails for typos: a wrong address means that person never hears who they're buying for."
             }</p>
             <ul class="people">${people
@@ -1629,7 +1644,7 @@
               <li class="person">
                 <span class="who">${esc(p.name)}</span>
                 <span class="email">${esc(p.email)}</span>
-                <span class="meta">${p.answered} ${p.answered === 1 ? 'answer' : 'answers'}${data.drawn ? (p.emailed ? ' · emailed ✓' : ' · not emailed ✗') : ''}</span>
+                <span class="meta">${p.answered} ${p.answered === 1 ? 'answer' : 'answers'}${data.drawn ? (p.emailed ? ' · emailed ✓' : data.sending ? ' · sending…' : ' · not emailed ✗') : ''}</span>
                 <span class="actions">
                   ${data.drawn ? `<button class="quiet" data-resend="${esc(p.id)}">Email again</button>` : ''}
                   <button class="quiet" data-remove="${esc(p.id)}" data-name="${esc(p.name)}">Remove</button>
@@ -1662,13 +1677,7 @@
           e.target.textContent = 'Drawing and emailing…'
           try {
             const res = await api('/admin/draw?k=' + encodeURIComponent(k), {})
-            renderAdmin(
-              k,
-              res,
-              res.failed?.length
-                ? `Names drawn. These emails didn't send: ${res.failed.join(', ')}. Use "Email again" to retry.`
-                : 'Drawn! Everyone has been emailed.',
-            )
+            renderAdmin(k, res, 'Names drawn! The emails are going out now.')
           } catch (err) {
             e.target.disabled = false
             e.target.textContent = 'Draw names and email everyone'
