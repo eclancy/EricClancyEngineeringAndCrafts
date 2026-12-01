@@ -14,7 +14,7 @@
     <meta property="og:title" content="Nerds Secret Santa 2026" />
     <meta
       property="og:description"
-      content="Sign up by December 10. Gifts about $30, homemade welcome. Guess-Your-Santa at the New Year's party."
+      content="Sign up by Sunday, December 6. Gifts about $30, homemade welcome. Guess-Your-Santa at the New Year's party."
     />
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -527,6 +527,9 @@
           sans-serif;
         box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
       }
+      .step + .row {
+        margin-top: 18px;
+      }
       .step h2 {
         margin: 0;
       }
@@ -888,8 +891,7 @@
         </svg>
       </div>
 
-      <!-- At the bottom, in the snow: a tree, presents, and one gift in a trash bag with a
-           sticky note, the way they come to the party. -->
+      <!-- At the bottom, in the snow: a tree, presents, yarn and books. -->
       <svg class="ground" viewBox="0 0 600 190" aria-hidden="true">
         <defs>
           <g id="holly-sprig">
@@ -1060,53 +1062,85 @@
           />
         </g>
 
-        <!-- the trash bag, tied with a bow, with the giftee's name on a sticky note -->
-        <g transform="translate(372 74)">
-          <path
-            d="M44,22 C10,26 -2,60 4,84 C8,96 80,98 86,84 C92,60 78,26 44,22 Z"
-            fill="#26262b"
-            stroke="#0d0d10"
-            stroke-width="2"
-          />
-          <path
-            d="M20,44 C28,54 26,70 18,82 M60,40 C70,56 70,72 66,86 M42,40 C44,56 44,72 40,90"
-            fill="none"
-            stroke="#45454d"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M36,22 L32,4 C40,10 48,10 56,4 L52,22 Z"
-            fill="#26262b"
-            stroke="#0d0d10"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M44,20 C32,8 22,16 30,22 Z M44,20 C56,8 66,16 58,22 Z"
-            fill="#d0121f"
+        <!-- a striped present with a "?" gift tag: who's it from? -->
+        <g transform="translate(374 72)">
+          <defs>
+            <pattern
+              id="candy-stripes"
+              width="12"
+              height="12"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect width="12" height="12" fill="#fdf6e3" />
+              <rect width="5" height="12" fill="#c1121f" />
+            </pattern>
+          </defs>
+          <rect
+            x="0"
+            y="40"
+            width="82"
+            height="40"
+            rx="3"
+            fill="url(#candy-stripes)"
             stroke="#7a0610"
+            stroke-width="2"
+          />
+          <rect
+            x="-4"
+            y="31"
+            width="90"
+            height="13"
+            rx="2"
+            fill="url(#candy-stripes)"
+            stroke="#7a0610"
+            stroke-width="2"
+          />
+          <rect x="36" y="31" width="10" height="49" fill="#146b3a" />
+          <path
+            d="M41,31 C26,12 10,26 26,31 Z M41,31 C56,12 72,26 56,31 Z"
+            fill="#146b3a"
+            stroke="#0b3d22"
             stroke-width="1.5"
           />
-          <circle cx="44" cy="20" r="3.5" fill="#e0242f" />
-          <g transform="rotate(-8 44 62)">
-            <rect
-              x="28"
-              y="48"
-              width="32"
-              height="30"
-              fill="#ffe66d"
-              stroke="#d4b83a"
-              stroke-width="1"
+          <circle
+            cx="41"
+            cy="30"
+            r="4"
+            fill="#1d7a43"
+            stroke="#0b3d22"
+            stroke-width="1.5"
+          />
+          <path
+            d="M41,32 C30,40 22,46 20,54"
+            fill="none"
+            stroke="#e0a526"
+            stroke-width="1.5"
+          />
+          <g transform="rotate(-14 20 64)">
+            <path
+              d="M10,56 L16,50 L34,50 L34,76 L16,76 L10,70 Z"
+              fill="#fff8ec"
+              stroke="#9a6a0a"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="15"
+              cy="63"
+              r="2"
+              fill="none"
+              stroke="#9a6a0a"
+              stroke-width="1.2"
             />
             <text
-              x="44"
+              x="25"
               y="70"
               text-anchor="middle"
-              font-family="'Comic Sans MS', 'Segoe Print', cursive"
-              font-size="20"
-              font-weight="700"
-              fill="#2b1d14"
+              font-family="Nunito, sans-serif"
+              font-size="17"
+              font-weight="800"
+              fill="#c1121f"
             >
               ?
             </text>
@@ -1302,8 +1336,8 @@
         return `
           <ul class="facts">
             <li><span class="icon" aria-hidden="true">💰</span><b>Budget</b>About $30. Homemade gifts are welcome too!</li>
-            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don\'t give it away!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Then names get drawn and you'll get an email.</li>`}
-            <li><span class="icon" aria-hidden="true">🎉</span><b>Bring it</b>To the New Year's party, Dec 31, in a trash bag with your giftee's name on a sticky note.</li>
+            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>They open your gift and guess who their Santa was. Keep it secret!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Eric draws names ${esc(e.drawDate)}, and we'll email you who you're buying for.</li>`}
+            <li><span class="icon" aria-hidden="true">🎉</span><b>Bring your gift</b>To the New Year's Eve party, Dec 31, labeled with the name of the person you're buying for (not yours). We'll hide the gifts as people arrive, then everyone guesses who their Santa was.</li>
           </ul>`
       }
 
@@ -1327,7 +1361,7 @@
 
       const EMOJI = {
         into: '🎮',
-        wish: '🎁',
+        day: '☕',
         never: '✨',
         treats: '🍪',
         love: '🦊',
@@ -1353,8 +1387,8 @@
               n === 0
                 ? '🎄 Answer as many as you like'
                 : n < 3
-                  ? `🎄 ${n} of ${total} answered. A couple more helps!`
-                  : `🌟 ${n} of ${total} answered. Your Santa will love this!`
+                  ? `🎄 ${n} answered. Stop whenever you like!`
+                  : `🌟 ${n} answered. Thanks, your Santa will love this!`
         }
         form.addEventListener('input', update)
         update()
@@ -1369,26 +1403,22 @@
         const back = remembered()
         if (state.drawn) {
           app.innerHTML = header(`
-            <p class="lede">Names have been drawn, so sign-ups are closed. Check your email to see who you're buying for.</p>
-            ${back ? `<p><a class="btn" href="#t=${esc(back)}">See who you have</a></p>` : ''}`)
+            <p class="lede">Sign-ups are closed. Already signed up? Check your email to see who you're buying for.</p>
+            ${back ? `<p><a class="btn" href="#t=${esc(back)}">See who I'm buying for</a></p>` : ''}`)
           return
         }
         app.innerHTML = header(`
-          <p class="lede">Sign up, tell your Santa a little about what you'd like, and when names are drawn you'll get an email with who you're buying for and what they said.</p>
           ${back ? `<p class="muted">Already signed up on this device? <a href="#t=${esc(back)}">See or change your answers</a>.</p>` : ''}
           ${facts()}
           <form class="card" id="signup" novalidate>
             <div class="step"><span class="num">1</span><h2>Who are you?</h2></div>
-            <p class="muted" style="margin:0 0 16px">So your Santa knows who they're shopping for, and we know where to send your giftee.</p>
             <div class="row">
               <div class="field">
                 <label class="q" for="name">Your name</label>
-                <span class="hint">What your friends call you.</span>
                 <input id="name" name="name" autocomplete="name" maxlength="60" required>
               </div>
               <div class="field">
                 <label class="q" for="email">Your email</label>
-                <span class="hint">Where your giftee gets sent.</span>
                 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
               </div>
             </div>
@@ -1396,7 +1426,7 @@
           </form>
           <section class="card" aria-labelledby="qs">
             <div class="step"><span class="num">2</span><h2 id="qs">Help your Santa</h2></div>
-            <p class="muted" style="margin:0 0 18px">All optional! Two or three good answers beat a lot of short ones. Only your Santa ever sees them, and you can change them later from the link in your email.</p>
+            <p class="muted" style="margin:0 0 18px">All optional! A few good answers help your Santa pick something you'll love. Only your Santa sees them, and you can edit them later from the link in your email.</p>
             <form id="answers" novalidate>${questionFields()}</form>
             <div class="submitbar">
               <span class="progress" id="progress" aria-live="polite"></span>
@@ -1419,7 +1449,7 @@
           const email = f.elements.email.value.trim()
           if (!name) return showError(error, 'Please add your name.', f.elements.name)
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-            return showError(error, 'That email does not look right.', f.elements.email)
+            return showError(error, 'Please check your email address.', f.elements.email)
           submit.disabled = true
           submit.textContent = 'Signing you up…'
           try {
@@ -1432,7 +1462,7 @@
             if (res.existing) {
               app.innerHTML = header(`
                 <div class="card"><h2>You're already signed up</h2>
-                <p>We've emailed you your link again. Open it to see or change your answers.</p></div>`)
+                <p>We've emailed you your link again. Open it to edit your answers. (Anything you just typed here wasn't saved.)</p></div>`)
             } else {
               remember(res.token)
               doneView(name, email, res.token)
@@ -1457,9 +1487,9 @@
           <div class="card">
             <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
             <h2>You're in, ${esc(name)}!</h2>
-            <p>We sent a confirmation to <b>${esc(email)}</b>. It has a link to change your answers whenever you like. If it's not there in a few minutes, check spam.</p>
-            <p>Names get drawn after sign-ups close on ${esc(state.event.signupsClose)}, and then you'll get an email saying who you're buying for.</p>
-            <p><a class="btn" href="#t=${esc(token)}">See my answers</a></p>
+            <p>Check <b>${esc(email)}</b> for a confirmation with a link to edit your answers. If it's not there in a few minutes, check spam.</p>
+            <p>Sign-ups close ${esc(state.event.signupsClose)}. On ${esc(state.event.drawDate)}, names get drawn and you'll get an email saying who you're buying for.</p>
+            <p><a class="btn" href="#t=${esc(token)}">See or edit my answers</a></p>
           </div>`)
       }
 
@@ -1494,9 +1524,9 @@
               <ul class="ideas">${state.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
             </section>
             <h2 style="margin-top:34px">Your own answers</h2>
-            <p class="muted">Your Santa sees these, and always the latest, so add anything that comes to mind.</p>`
+            <p class="muted">Your Santa can check this page for updates. Hit "Save my answers" when you're done.</p>`
               : `
-            <p class="lede">Hi ${esc(me.name)}! You're signed up. Here's what your Santa will see. Change anything, any time before the party.</p>
+            <p class="lede">Hi ${esc(me.name)}! You're signed up. Edit your answers below, then hit "Save my answers".</p>
             ${facts()}`
           }
           <section class="card">
@@ -1558,7 +1588,7 @@
       function gifteeAnswers(g) {
         const rows = state.questions.filter((q) => g.answers[q.id])
         if (!rows.length)
-          return `<p><em>${esc(g.name)} hasn't answered any questions yet, so the ideas below are your friends. Asking around quietly helps too.</em></p>`
+          return `<p><em>${esc(g.name)} hasn't added answers yet. Try the gift ideas below, or quietly ask someone who knows them.</em></p>`
         return rows
           .map(
             (q) => `
@@ -1590,14 +1620,14 @@
         const people = data.people
         const unopened = people.filter((p) => !p.opened).length
         app.innerHTML = header(`
-          <p class="lede">Organizer page. It never shows anyone's answers or who has whom, so you can play too.</p>
+          <p class="lede">Check sign-ups and draw names here. Answers and matches stay hidden, so you can play too.</p>
           ${note ? `<p class="ok" role="status">${esc(note)}</p>` : ''}
           <section class="card">
             <h2>${people.length} signed up</h2>
             ${
               data.drawn
-                ? `<p class="muted">Names were drawn ${new Date(data.drawnAt).toLocaleString()}. Everyone was emailed who they're buying for.</p>`
-                : `<p class="muted">${unopened ? `${unopened} ${unopened === 1 ? "hasn't" : "haven't"} opened the link in their confirmation email yet. A typo in an email means that person never hears who they have, so it's worth checking those addresses.` : 'Everyone has opened their confirmation email.'}</p>`
+                ? `<p class="muted">Names were drawn ${new Date(data.drawnAt).toLocaleString()}. Check the "Emailed" column for any email that didn't send.</p>`
+                : `<p class="muted">${unopened ? `${unopened} ${unopened === 1 ? "hasn't" : "haven't"} opened their sign-up link yet. Check that their email addresses are right, or they'll never hear who they're buying for.` : 'Everyone has opened their sign-up link.'}</p>`
             }
             <div class="table-wrap"><table>
               <thead><tr><th>Name</th><th>Email</th><th>Answers</th><th>${data.drawn ? 'Emailed' : 'Opened link'}</th><th></th></tr></thead>
@@ -1621,11 +1651,11 @@
           ${
             data.drawn
               ? `
-            <p class="muted">Removing someone now gives their giftee to their Santa, who gets a new email. Nobody else is affected.</p>`
+            <p class="muted">If someone drops out, their Santa buys for the person they were buying for instead, and gets a new email. Everyone else keeps their match.</p>`
               : `
             <section class="card">
               <h2>Draw names</h2>
-              <p>Puts everyone in one random circle (nobody gets themself, and no two people get each other) and emails each person their giftee with that person's answers. Sign-ups close when you do this, and it can't be undone.</p>
+              <p>Randomly gives everyone someone to buy for, then emails each person that name, their answers and gift ideas. Nobody gets themself, and no two people get each other. This closes sign-ups and can't be undone.</p>
               <button type="button" id="draw" ${people.length < 3 ? 'disabled' : ''}>Draw names and email everyone</button>
               <p class="error" id="error" role="alert" hidden></p>
             </section>`
@@ -1647,7 +1677,7 @@
               k,
               res,
               res.failed?.length
-                ? `Drawn. These emails failed, use "Email again": ${res.failed.join(', ')}`
+                ? `Names drawn. These emails didn't send: ${res.failed.join(', ')}. Use "Email again" to retry.`
                 : 'Drawn! Everyone has been emailed.',
             )
           } catch (err) {
@@ -1698,8 +1728,8 @@
           <div class="card">
             <h2>Organizer</h2>
             <p>The organizer link goes only to Eric's email.</p>
-            <button type="button" id="send">Email me the organizer link</button>
-            <p class="ok" id="sent" hidden>Sent, if you're Eric. Check your email.</p>
+            <button type="button" id="send">Email Eric the organizer link</button>
+            <p class="ok" id="sent" hidden>Sent! Check Eric's inbox.</p>
           </div>`)
         document.getElementById('send').addEventListener('click', async (e) => {
           e.target.disabled = true
