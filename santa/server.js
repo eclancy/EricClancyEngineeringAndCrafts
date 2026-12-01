@@ -4,10 +4,9 @@
 // they're buying for, with that person's answers and some ideas to get them started.
 //
 //   GET  /api/santa/state               the event, its questions, and whether the draw has happened
-//   POST /api/santa/signup              { name, email, answers, website: '' } -> emails a link
-//   GET  /api/santa/me?t=…              your sign-up (and, after the draw, who you're buying for)
-//   POST /api/santa/me?t=…              { name, answers } -> saves changes
-//   POST /api/santa/leave?t=…           takes you out (before the draw)
+//   POST /api/santa/signup              { name, email, answers, website: '' } -> a confirmation email
+//   GET  /api/santa/me?t=…              after the draw, who you're buying for (the page keeps this
+//                                       device's sign-up, so it can link here)
 //   POST /api/santa/admin-link          emails Eric (MAIL_TO) the organizer's link
 //   GET  /api/santa/admin?k=…           who's signed up (never answers or who has whom)
 //   POST /api/santa/admin/draw?k=…      the draw: pairs everyone and emails them all
@@ -15,7 +14,8 @@
 //   POST /api/santa/admin/remove?k=…    { id } -> takes someone out; after the draw, their Santa
 //                                       gets their giftee instead, so the circle stays whole
 //
-// The organizer page never shows who has whom or anyone's answers, so the organizer can play too.
+// Answers can't be changed after signing up. The organizer page never shows who has whom or
+// anyone's answers, so the organizer can play too.
 //
 // Everything lives in /data/santa.json (a Docker named volume, see docker-compose.yml). No IP
 // addresses, and emails and answers never go to the logs. Only reachable through the web
@@ -44,6 +44,30 @@ const EVENT = {
   signupsClose: 'Sunday, December 6',
   drawDate: 'Monday, December 7',
   party: "the New Year's Eve party on December 31",
+  // The three dates on the page, each shown as a little calendar page.
+  dates: [
+    {
+      month: 'Dec',
+      day: 6,
+      weekday: 'Sun',
+      title: 'Sign-ups close',
+      text: 'Get your answers in.',
+    },
+    {
+      month: 'Dec',
+      day: 7,
+      weekday: 'Mon',
+      title: 'Names go out',
+      text: "We'll email you who you're buying for.",
+    },
+    {
+      month: 'Dec',
+      day: 31,
+      weekday: 'Thu',
+      title: 'Party time!',
+      text: 'Open your gift and guess your Santa.',
+    },
+  ],
 }
 
 // Every question is optional: two or three good answers help a Santa more than twenty short ones.
@@ -70,7 +94,7 @@ const QUESTIONS = [
     label: "What's something you'd love but would never buy for yourself?",
     hint: 'A nicer version of something you use every day, a treat, a little splurge.',
     example:
-      'Artist-grade watercolors, a fancy fountain pen ink, a special edition of a favorite book',
+      'Artist-grade watercolors, a really nice fountain pen, a special edition of a favorite book',
   },
   {
     id: 'read',
@@ -208,7 +232,7 @@ ${button ? `<p style="margin:24px 0"><a href="${button.href}" style="background:
 const p = (s) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.5">${s}</p>`
 
 const rules = () =>
-  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for (not yours). We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
+  `Aim for ${EVENT.budget}. Homemade gifts are welcome! Bring your gift to ${EVENT.party}, labeled with the name of the person you're buying for. We'll hide the gifts as people arrive, hand them out anonymously, then everyone guesses who their Santa was.`
 
 const answered = (person) => QUESTIONS.filter((q) => person.answers[q.id])
 
@@ -216,7 +240,7 @@ function answersBlock(person) {
   const rows = answered(person)
   if (!rows.length)
     return p(
-      `<em>${escape(person.name)} hasn't added answers yet. Try the gift ideas below, or quietly ask someone who knows them.</em>`,
+      `<em>${escape(person.name)} didn't answer the questions. Try the gift ideas below, or quietly ask someone who knows them.</em>`,
     )
   return rows
     .map(
@@ -228,29 +252,22 @@ function answersBlock(person) {
 }
 
 function signupEmail(person) {
-  const link = `${PAGE}#t=${person.token}`
   return {
     from: MAIL_FROM,
     to: [person.email],
     reply_to: REPLY_TO,
     subject: `You're in: ${EVENT.title}`,
-    html: html(
-      `You're in, ${escape(person.name)}!`,
-      [
-        p(
-          `Sign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.`,
-        ),
-        p('Want to change your answers? Use the button below, any time.'),
-        p(escape(rules())),
-      ],
-      { href: link, label: 'See or edit my answers' },
-    ),
-    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. Eric draws names ${EVENT.drawDate}, and you'll get a second email saying who you're buying for, with their answers and some gift ideas.\n\nSee or edit your answers: ${link}\n\n${rules()}`,
+    html: html(`You're in, ${escape(person.name)}!`, [
+      p(
+        `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you're buying for, with their answers and some gift ideas.`,
+      ),
+      p(escape(rules())),
+    ]),
+    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you're buying for, with their answers and some gift ideas.\n\n${rules()}`,
   }
 }
 
 function assignmentEmail(santa, giftee) {
-  const link = `${PAGE}#t=${santa.token}`
   const ideas = IDEAS.map((i) => `<li style="margin:0 0 8px">${escape(i)}</li>`).join('')
   return {
     from: MAIL_FROM,
@@ -266,11 +283,7 @@ function assignmentEmail(santa, giftee) {
 ${answersBlock(giftee)}</div>`,
         `<p style="margin:0 0 10px;font:700 13px system-ui,Segoe UI,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${RED}">Ideas to get you started</p>
 <ul style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.5">${ideas}</ul>`,
-        p(
-          `${escape(giftee.name)} can still add to their answers. The button below always shows the latest.`,
-        ),
       ],
-      { href: link, label: `See ${escape(giftee.name)}'s latest answers` },
     ),
     text:
       `${santa.name}, you're buying for ${giftee.name}!\n\n${rules()}\n\n` +
@@ -278,9 +291,8 @@ ${answersBlock(giftee)}</div>`,
       (answered(giftee)
         .map((q) => `${q.label}\n${giftee.answers[q.id]}\n`)
         .join('\n') ||
-        `${giftee.name} hasn't added answers yet. Try the gift ideas below.\n`) +
-      `\nIdeas to get you started:\n${IDEAS.map((i) => `- ${i}`).join('\n')}\n\n` +
-      `Their latest answers: ${link}`,
+        `${giftee.name} didn't answer the questions. Try the gift ideas below.\n`) +
+      `\nIdeas to get you started:\n${IDEAS.map((i) => `- ${i}`).join('\n')}\n`,
   }
 }
 
@@ -362,8 +374,6 @@ const publicMe = (person) => {
   const giftee = db.drawnAt && person.giftee ? byId(person.giftee) : null
   return {
     name: person.name,
-    email: person.email,
-    answers: person.answers,
     drawn: Boolean(db.drawnAt),
     giftee: giftee ? { name: giftee.name, answers: giftee.answers } : null,
   }
@@ -376,7 +386,6 @@ const adminView = () => ({
     id: person.id,
     name: person.name,
     email: person.email,
-    opened: Boolean(person.opened),
     answered: answered(person).length,
     joined: person.joined,
     emailed: person.emailed || null,
@@ -413,11 +422,8 @@ async function handle(req, res) {
     if (!EMAIL.test(email))
       return reply(res, 400, { error: 'Please check your email address.' })
     const existing = db.people.find((person) => person.email === email)
-    if (existing) {
-      // Never overwrite from here (anyone can type anyone's email): send them their own link.
-      await send([signupEmail(existing)])
-      return reply(res, 200, { ok: true, existing: true })
-    }
+    // Answers can't be changed, so signing up again with the same email changes nothing.
+    if (existing) return reply(res, 200, { ok: true, existing: true })
     if (db.people.length >= MAX.people)
       return reply(res, 409, { error: 'The list is full.' })
     const person = {
@@ -441,43 +447,9 @@ async function handle(req, res) {
     const person = byToken(t)
     if (!person)
       return reply(res, 404, {
-        error: "That link doesn't work. Try the link in your Secret Santa email.",
+        error: "We couldn't find your sign-up.",
       })
-    if (!person.opened) {
-      person.opened = new Date().toISOString()
-      await save()
-    }
     return reply(res, 200, publicMe(person))
-  }
-
-  if (route === 'POST /api/santa/me') {
-    const person = byToken(t)
-    if (!person)
-      return reply(res, 404, {
-        error: "That link doesn't work. Try the link in your Secret Santa email.",
-      })
-    const body = await readJson(req)
-    const name = clean(body.name, MAX.name)
-    if (name) person.name = name
-    person.answers = cleanAnswers(body.answers)
-    await save()
-    return reply(res, 200, publicMe(person))
-  }
-
-  if (route === 'POST /api/santa/leave') {
-    const person = byToken(t)
-    if (!person)
-      return reply(res, 404, {
-        error: "That link doesn't work. Try the link in your Secret Santa email.",
-      })
-    if (db.drawnAt)
-      return reply(res, 409, {
-        error:
-          'Names have already been drawn. Reply to your Secret Santa email so Eric can help.',
-      })
-    db.people = db.people.filter((x) => x !== person)
-    await save()
-    return reply(res, 200, { ok: true })
   }
 
   if (route === 'POST /api/santa/admin-link') {

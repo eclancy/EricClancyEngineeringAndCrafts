@@ -239,15 +239,15 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
 `public/secretsanta2026/index.html` talks to the `santa` container (`santa/server.js`) through
 `/api/santa/`.
 
-- **Signing up:** name, email and some optional answers for their Santa. Each person gets an
-  email with a link (`#t=<token>`) to see or change their answers. After the draw, the same link
-  shows who they're buying for and that person's latest answers. Signing up again with the same
-  email changes nothing; it emails that person's link again.
+- **Signing up:** name, email and some optional answers for their Santa, then a confirmation
+  email. Answers can't be changed afterward, and signing up again with the same email changes
+  nothing and sends nothing. The page remembers this device's sign-up, so after the draw it can
+  show "See who I'm buying for" (`#t=<token>`); emails carry no personal links.
 - **Organizer:** open `ecec.dev/secretsanta2026/#organizer` and press the button. The organizer
   link (`#admin=<key>`) goes only to `MAIL_TO`. The organizer page lists names and emails and
   runs the draw. It never shows answers or who has whom, so the organizer can play too.
 - **The draw:** one random circle, so nobody gets themself and no two people get each other.
-  Everyone is emailed their giftee, with that person's answers and gift ideas. Sign-ups close
+  Everyone is emailed who they're buying for, with that person's answers and gift ideas. Sign-ups close
   when the names are drawn. Removing someone after the draw gives their giftee to their Santa,
   who gets a new email.
 - **Storage:** `/data/santa.json` in the named volume `santa-data`. It holds names, emails,
