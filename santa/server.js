@@ -53,51 +53,61 @@ const QUESTIONS = [
   {
     id: 'into',
     label: 'What are you into right now?',
-    hint: 'Hobbies, games, shows, books, music, fandoms: whatever you have been spending your time on lately.',
-    example: 'Bouldering, rewatching The Expanse, trying to learn sourdough, Balatro',
+    hint: "Hobbies, games, shows, fandoms: whatever you've been spending your time on lately.",
+    example:
+      "Baldur's Gate 3, rewatching Doctor Who, learning to bind books, our D&D campaign",
   },
   {
     id: 'wish',
-    label: 'Name a few things you would be happy to get for around $30.',
+    label: "Name a few things you'd be happy to get for around $30.",
     hint: 'The more specific the better: a thing, a brand, a link. Your Santa can pick one or riff on it.',
-    example: 'A nice notebook (dot grid!), a Lego set, any Brandon Sanderson hardcover',
+    example:
+      'A dot grid notebook, a Lego Botanicals set, nice gel pens, any Brandon Sanderson hardcover',
   },
   {
     id: 'never',
-    label: 'What is something you would love but would never buy for yourself?',
+    label: "What's something you'd love but would never buy for yourself?",
     hint: 'A nicer version of something you use every day, a treat, a little splurge.',
-    example: 'Fancy hot sauce, a really good pair of socks, a candle that costs too much',
+    example:
+      'Artist-grade watercolors, a fancy fountain pen ink, a special edition of a favorite book',
+  },
+  {
+    id: 'read',
+    label: 'What do you love to read?',
+    hint: "Genres, authors, a series you're partway through. Paper, ebook or audiobook?",
+    example:
+      'Cozy fantasy and sci-fi, anything by Becky Chambers, halfway through Discworld. Paperbacks please!',
+  },
+  {
+    id: 'make',
+    label: 'Do you make things? What would you love supplies for?',
+    hint: "Art, crafts, cosplay, minis, baking, anything. Supplies you're running low on, or something you've wanted to try.",
+    example: 'I crochet (worsted weight, warm colors) and want to try linocut printing',
   },
   {
     id: 'treats',
     label: 'Favorite snacks, treats or drinks?',
     hint: 'Sweet or savory, coffee or tea, a candy, a restaurant you love.',
-    example: 'Sour gummies, cold brew, anything matcha, Thai food',
+    example: 'Sour gummies, chai, anything matcha, Thai food',
   },
   {
     id: 'love',
     label: 'Anything you collect, or an animal, character or style you love?',
     hint: 'Handy for small gifts and homemade ones.',
-    example: 'Frogs, anything Studio Ghibli, mid-century modern, enamel pins',
-  },
-  {
-    id: 'shops',
-    label: 'Where do you like to shop?',
-    hint: 'Stores, websites or local spots. Handy if your Santa goes for a gift card.',
-    example: 'Target, the local game store, Uniqlo, Etsy',
+    example: 'Frogs, anything Studio Ghibli, enamel pins, cottagecore, moths',
   },
   {
     id: 'wishlist',
-    label: 'Got a wishlist? (Steam, Amazon, anything)',
-    hint: 'Paste a link or two.',
-    example: 'https://store.steampowered.com/wishlist/…',
+    label: 'Got a wishlist, or a store you love?',
+    hint: 'Paste a link or two (Steam, Amazon, Goodreads, Etsy), or name a shop.',
+    example: 'https://store.steampowered.com/wishlist/… or the local game store',
     short: true,
   },
   {
     id: 'avoid',
     label: 'Anything your Santa should avoid?',
-    hint: 'Allergies, things you do not like, stuff you already have too much of.',
-    example: 'Allergic to nuts, no more mugs please!',
+    hint: "Allergies, things you don't like, stuff you already have too much of.",
+    example: 'Allergic to nuts, no more mugs please, I already own every Pratchett',
   },
   {
     id: 'else',
@@ -110,11 +120,11 @@ const QUESTIONS = [
 // Shown to each Santa with their giftee's answers: people often do not know their giftee well.
 const IDEAS = [
   'Start from their "around $30" list or wishlist. Buying something they named is never a miss.',
+  'A book they will love: a new one by an author they named, the next in their series, or a nice edition of a favorite. Tuck in a bookmark.',
+  'Supplies for what they make: good paper, paints, pens, yarn in colors they like, or a starter kit for the craft they want to try.',
   'Upgrade something they use every day: their favorite snack in a fancy version, nicer socks, a good pen.',
-  'Something for what they are into right now: an accessory for their hobby, a book or game in a genre they named.',
   'A small bundle beats one big thing: a few of their favorite treats, plus something with their favorite animal or character on it.',
-  'Gift cards are fine, and better with something small attached: a coffee card with their favorite candy.',
-  'Homemade is welcome: baked goods, a drawing or print, a mixtape playlist on a card, something knit, painted or 3D printed.',
+  'Homemade is welcome: baked goods, a drawing or print, a zine, something knit, painted or 3D printed.',
   'Still stuck? Ask someone who knows them, quietly. Do not give it away!',
 ]
 
@@ -384,6 +394,7 @@ async function handle(req, res) {
     return reply(res, 200, {
       event: EVENT,
       questions: QUESTIONS,
+      ideas: IDEAS,
       drawn: Boolean(db.drawnAt),
       count: db.people.length,
     })
