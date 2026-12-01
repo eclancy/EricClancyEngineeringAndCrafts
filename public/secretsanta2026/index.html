@@ -550,7 +550,7 @@
         color: var(--green);
       }
 
-      /* --- The page for the person you're buying for --------------------------------------------- */
+      /* --- The page for the person you drew ----------------------------------------------------- */
       .answer {
         margin: 0 0 16px;
       }
@@ -1300,7 +1300,7 @@
 
       const API = '/api/santa'
       const app = document.getElementById('app')
-      // This device's sign-up, so after the draw the closed page can link to "who I'm buying for".
+      // This device's sign-up, so after the draw the closed page can link to "who I drew".
       const STORE = 'santa2026-token'
 
       const esc = (s) =>
@@ -1388,7 +1388,7 @@
           ${dates()}
           <ul class="facts">
             <li><span class="icon" aria-hidden="true">💰</span><b>Budget</b>About $30. Homemade gifts are welcome too!</li>
-            <li><span class="icon" aria-hidden="true">🎁</span><b>Bring your gift</b>Label it with the name of the person you're buying for. We'll hide the gifts as people arrive, then everyone guesses who their Santa was.</li>
+            <li><span class="icon" aria-hidden="true">🎁</span><b>Bring your gift</b>Label it with the name of who it's for. We'll hide the gifts as people arrive, then everyone guesses who their Santa was.</li>
           </ul>`
       }
 
@@ -1456,7 +1456,7 @@
       }
 
       const whenEmailed = () =>
-        `On ${esc(state.event.drawDate)}, we'll email you who you're buying for.`
+        `On ${esc(state.event.drawDate)}, we'll email you who you drew.`
 
       // --- Sign up --------------------------------------------------------------------------------
 
@@ -1464,8 +1464,8 @@
         if (state.drawn) {
           const mine = remembered()
           app.innerHTML = header(`
-            <p class="lede">Sign-ups are closed. Already signed up? Check your email to see who you're buying for.</p>
-            ${mine ? `<p style="margin-bottom:24px"><a class="btn" href="#t=${esc(mine)}">See who I'm buying for</a></p>` : ''}
+            <p class="lede">Sign-ups are closed. Already signed up? Check your email to see who you drew.</p>
+            ${mine ? `<p style="margin-bottom:24px"><a class="btn" href="#t=${esc(mine)}">See who I drew</a></p>` : ''}
             ${facts()}`)
           return
         }
@@ -1545,7 +1545,7 @@
         })
       }
 
-      // --- Who you're buying for (after the draw, from this device's sign-up) ---------------------
+      // --- Who you drew (after the draw, from this device's sign-up) -----------------------------
 
       async function meView(t) {
         let me
@@ -1636,7 +1636,7 @@
                 ? data.sending
                   ? 'Sending the emails now. This page updates as each one goes out.'
                   : `Names were drawn ${new Date(data.drawnAt).toLocaleString()}. A ✗ means that email didn't send; use "Email again".`
-                : "Check the emails for typos: a wrong address means that person never hears who they're buying for."
+                : 'Check the emails for typos: a wrong address means that person never hears who they drew.'
             }</p>
             <ul class="people">${people
               .map(
@@ -1655,7 +1655,7 @@
           </section>
           ${
             data.drawn
-              ? `<p class="muted">If someone drops out, their Santa buys for the person they were buying for instead, and gets a new email. Everyone else keeps their match.</p>`
+              ? `<p class="muted">If someone drops out, their Santa takes over the person they drew, and gets a new email. Everyone else keeps their match.</p>`
               : `
             <section class="card">
               <h2>Draw names</h2>

@@ -74,7 +74,7 @@ services:
   # Secret Santa (santa/server.js, ecec.dev/secretsanta2026): sign-ups with each person's answers,
   # the draw, and the emails telling everyone who they're buying for. Only reachable through the web
   # container's nginx (/api/santa/). Shares intake's secrets file for RESEND_API_KEY and MAIL_TO
-  # (where the organizer link goes), and ANTHROPIC_API_KEY for the gift ideas, if it's set there.
+  # (where the organizer link goes).
   santa:
     build: ./santa
     image: ecec-santa:latest
