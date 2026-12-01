@@ -41,7 +41,8 @@ const REPLY_TO = process.env.SANTA_REPLY_TO || 'eric@ecec.dev'
 const EVENT = {
   title: 'Nerds Secret Santa 2026',
   budget: 'about $30',
-  signupsClose: 'December 10',
+  signupsClose: 'Sunday, December 6',
+  drawDate: 'Monday, December 7',
   party: "the New Year's party on December 31st",
 }
 
@@ -236,7 +237,7 @@ function signupEmail(person) {
       `You're in, ${escape(person.name)}!`,
       [
         p(
-          `Names get drawn after sign-ups close on ${EVENT.signupsClose}. Then you'll get an email saying who you're buying for, with their answers.`,
+          `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, names get drawn and you'll get an email saying who you're buying for, with their answers.`,
         ),
         p(
           'Thought of something else your Santa should know? The button below opens your answers so you can change them, any time.',
@@ -245,7 +246,7 @@ function signupEmail(person) {
       ],
       { href: link, label: 'See or change your answers' },
     ),
-    text: `You're in, ${person.name}!\n\nNames get drawn after sign-ups close on ${EVENT.signupsClose}. Then you'll get an email saying who you're buying for, with their answers.\n\nSee or change your answers: ${link}\n\n${rules()}`,
+    text: `You're in, ${person.name}!\n\nSign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, names get drawn and you'll get an email saying who you're buying for, with their answers.\n\nSee or change your answers: ${link}\n\n${rules()}`,
   }
 }
 

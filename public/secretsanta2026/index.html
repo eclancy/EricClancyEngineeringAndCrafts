@@ -14,7 +14,7 @@
     <meta property="og:title" content="Nerds Secret Santa 2026" />
     <meta
       property="og:description"
-      content="Sign up by December 10. Gifts about $30, homemade welcome. Guess-Your-Santa at the New Year's party."
+      content="Sign up by Sunday, December 6. Gifts about $30, homemade welcome. Guess-Your-Santa at the New Year's party."
     />
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -1302,7 +1302,7 @@
         return `
           <ul class="facts">
             <li><span class="icon" aria-hidden="true">💰</span><b>Budget</b>About $30. Homemade gifts are welcome too!</li>
-            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don\'t give it away!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Then names get drawn and you'll get an email.</li>`}
+            ${state.drawn ? '<li><span class="icon" aria-hidden="true">🤫</span><b>Then</b>Your giftee opens your gift and tries to guess who their Santa was. Don\'t give it away!</li>' : `<li><span class="icon" aria-hidden="true">📅</span><b>Sign up by</b>${esc(e.signupsClose)}. Names get drawn ${esc(e.drawDate)}, and you'll get an email saying who you're buying for.</li>`}
             <li><span class="icon" aria-hidden="true">🎉</span><b>Bring it</b>To the New Year's party, Dec 31, in a trash bag with your giftee's name on a sticky note.</li>
           </ul>`
       }
@@ -1458,7 +1458,7 @@
             <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
             <h2>You're in, ${esc(name)}!</h2>
             <p>We sent a confirmation to <b>${esc(email)}</b>. It has a link to change your answers whenever you like. If it's not there in a few minutes, check spam.</p>
-            <p>Names get drawn after sign-ups close on ${esc(state.event.signupsClose)}, and then you'll get an email saying who you're buying for.</p>
+            <p>Sign-ups close ${esc(state.event.signupsClose)}. On ${esc(state.event.drawDate)}, names get drawn and you'll get an email saying who you're buying for.</p>
             <p><a class="btn" href="#t=${esc(token)}">See my answers</a></p>
           </div>`)
       }
