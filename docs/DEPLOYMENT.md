@@ -240,9 +240,10 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
 `/api/santa/`.
 
 - **Signing up:** name, email and some optional answers for their Santa, then a confirmation
-  email. Answers can't be changed afterward, and signing up again with the same email changes
-  nothing and sends nothing. The page remembers this device's sign-up, so after the draw it can
-  show "See who I drew" (`#t=<token>`); emails carry no personal links.
+  email with the person's own link (`#t=<token>`) to see or change their answers until names are
+  drawn; after that they're final. Signing up again with the same email changes nothing and
+  just emails that link again (at most once every two minutes). The page remembers this
+  device's sign-up, so it opens those answers before the draw and shows "See who I drew" after.
 - **Organizer:** open `ecec.dev/secretsanta2026/#organizer` and press the button. The organizer
   link (`#admin=<key>`) goes only to `MAIL_TO`. The organizer page lists names and emails and
   runs the draw. It never shows answers or who has whom, so the organizer can play too.

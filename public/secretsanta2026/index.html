@@ -1300,7 +1300,8 @@
 
       const API = '/api/santa'
       const app = document.getElementById('app')
-      // This device's sign-up, so after the draw the closed page can link to "who I drew".
+      // This device's sign-up: before the draw the page opens it to change answers, and after the
+      // draw the closed page links to "who I drew".
       const STORE = 'santa2026-token'
 
       const esc = (s) =>
@@ -1457,6 +1458,8 @@
 
       const whenEmailed = () =>
         `On ${esc(state.event.drawDate)}, we'll email you who you drew.`
+      const untilDraw = () =>
+        `You can change your answers until names are drawn on ${esc(state.event.drawDate)}.`
 
       // --- Sign up --------------------------------------------------------------------------------
 
@@ -1487,7 +1490,7 @@
           </form>
           <section class="card" aria-labelledby="qs">
             <div class="step"><span class="num">2</span><h2 id="qs">Help your Santa</h2></div>
-            <p class="muted">All optional! A few good answers help your Santa pick something you'll love. Only your Santa sees them.</p>
+            <p class="muted">All optional! A few good answers help your Santa pick something you'll love. Only your Santa sees them, and you can change them until names are drawn.</p>
             <form id="answers" novalidate>${questionFields()}</form>
             <div class="submitbar">
               <span class="progress" id="progress" aria-live="polite"></span>
@@ -1524,7 +1527,8 @@
               app.innerHTML = header(`
                 <div class="card">
                   <h2>You're already signed up!</h2>
-                  <p>That email is already on the list. ${whenEmailed()}</p>
+                  <p>That email is already on the list, so we've emailed <b>${esc(email)}</b> a link to see or change your answers. If it's not there in a few minutes, check spam.</p>
+                  <p>${whenEmailed()}</p>
                 </div>`)
             } else {
               remember(res.token)
@@ -1533,7 +1537,8 @@
                   <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
                   <h2>You're in, ${esc(name)}!</h2>
                   <p>We sent a confirmation to <b>${esc(email)}</b>. If it's not there in a few minutes, check spam.</p>
-                  <p>${whenEmailed()}</p>
+                  <p>${whenEmailed()} Until then, you can change your answers anytime.</p>
+                  <p><a class="btn" href="#t=${esc(res.token)}">See or change my answers</a></p>
                 </div>`)
             }
             scrollTo(0, 0)
@@ -1545,7 +1550,7 @@
         })
       }
 
-      // --- Who you drew (after the draw, from this device's sign-up) -----------------------------
+      // --- Your sign-up: change your answers before the draw, see who you drew after it ----------
 
       async function meView(t) {
         let me
@@ -1559,6 +1564,7 @@
           return
         }
         remember(t)
+        if (!me.drawn) return editView(t, me)
         const g = me.giftee
         if (!g) {
           app.innerHTML = header(`
@@ -1578,6 +1584,64 @@
             <ul class="ideas">${g.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
           </section>
           ${facts()}`)
+      }
+
+      function editView(t, me) {
+        app.innerHTML = header(`
+          <p class="lede">Hi <span id="hi">${esc(me.name)}</span>! You're signed up. ${untilDraw()}</p>
+          <form class="card" id="signup" novalidate>
+            <label class="q" for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="60" required>
+          </form>
+          <section class="card" aria-labelledby="qs">
+            <h2 id="qs">Your answers</h2>
+            <p class="muted">All optional! Only your Santa sees them.</p>
+            <form id="answers" novalidate>${questionFields()}</form>
+            <div class="submitbar">
+              <span class="progress" id="progress" aria-live="polite"></span>
+              <button type="button" id="save">💾 Save changes</button>
+            </div>
+            <p class="error" id="error" role="alert" hidden></p>
+          </section>
+          ${facts()}
+          <p class="muted"><a href="#new">Not ${esc(me.name)}? Sign up someone else</a></p>`)
+
+        const f = document.getElementById('signup')
+        const answers = document.getElementById('answers')
+        f.elements.name.value = me.name
+        for (const q of state.questions)
+          answers.elements[q.id].value = me.answers?.[q.id] || ''
+        trackProgress(answers, document.getElementById('progress'))
+
+        const save = document.getElementById('save')
+        const error = document.getElementById('error')
+        let reset
+        const changed = () => {
+          clearTimeout(reset)
+          save.textContent = '💾 Save changes'
+        }
+        f.addEventListener('input', changed)
+        answers.addEventListener('input', changed)
+        save.addEventListener('click', async () => {
+          error.hidden = true
+          const name = f.elements.name.value.trim()
+          if (!name) return showError(error, 'Please add your name.', f.elements.name)
+          save.disabled = true
+          save.textContent = 'Saving…'
+          try {
+            const res = await api('/me?t=' + encodeURIComponent(t), {
+              name,
+              answers: readAnswers(answers),
+            })
+            document.getElementById('hi').textContent = res.name
+            save.textContent = '✓ Saved!'
+            reset = setTimeout(() => (save.textContent = '💾 Save changes'), 4000)
+          } catch (err) {
+            save.textContent = '💾 Save changes'
+            showError(error, err.message)
+          }
+          save.disabled = false
+        })
       }
 
       function gifteeAnswers(g) {
@@ -1755,6 +1819,10 @@
         if (t) return meView(t)
         if (admin) return adminView(admin)
         if (location.hash === '#organizer') return adminRequestView()
+        // Signed up on this device and names not drawn yet: open their answers to change.
+        // #new is the sign-up form anyway, for someone else on the same device.
+        const mine = remembered()
+        if (mine && !state.drawn && location.hash !== '#new') return meView(mine)
         signupView()
       }
 

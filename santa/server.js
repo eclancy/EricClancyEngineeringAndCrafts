@@ -5,8 +5,11 @@
 //
 //   GET  /api/santa/state               the event, its questions, and whether the draw has happened
 //   POST /api/santa/signup              { name, email, answers, website: '' } -> a confirmation email
-//   GET  /api/santa/me?t=…              after the draw, who you drew (the page keeps this
-//                                       device's sign-up, so it can link here)
+//                                       with a link to change your answers. Signing up again with
+//                                       the same email changes nothing and just emails that link.
+//   GET  /api/santa/me?t=…              your name and answers, and after the draw, who you drew
+//                                       (the page keeps this device's sign-up, so it can open it)
+//   POST /api/santa/me?t=…              { name, answers } -> saves changes, until names are drawn
 //   POST /api/santa/admin-link          emails Eric (MAIL_TO) the organizer's link
 //   GET  /api/santa/admin?k=…           who's signed up (never answers or who has whom)
 //   POST /api/santa/admin/draw?k=…      the draw: pairs everyone, then emails them all in the
@@ -15,8 +18,8 @@
 //   POST /api/santa/admin/remove?k=…    { id } -> takes someone out; after the draw, their Santa
 //                                       gets their giftee instead, so the circle stays whole
 //
-// Answers can't be changed after signing up. The organizer page never shows who has whom or
-// anyone's answers, so the organizer can play too.
+// Answers can be changed until names are drawn, then they're final. The organizer page never shows
+// who has whom or anyone's answers, so the organizer can play too.
 //
 // Everything lives in /data/santa.json (a Docker named volume, see docker-compose.yml). No IP
 // addresses, and emails and answers never go to the logs. Only reachable through the web
@@ -291,6 +294,14 @@ function answersBlock(person) {
     .join('\n')
 }
 
+const button = (href, label) =>
+  `<p style="margin:6px 0 22px"><a href="${href}" style="background:${C.red};color:#ffffff;text-decoration:none;padding:14px 24px;border-radius:999px;font-family:${SANS};font-size:17px;font-weight:800;display:inline-block">${label}</a></p>`
+
+// Each person's own link: the page opens their answers to change, until names are drawn. The
+// token sits after a #, so it never reaches the server's logs.
+const editLink = (person) => `${PAGE}#t=${person.token}`
+const UNTIL = `You can change your answers until names are drawn on ${EVENT.drawDate}.`
+
 function signupEmail(person) {
   const when = `Sign-ups close ${EVENT.signupsClose}. On ${EVENT.drawDate}, we'll email you who you drew, with their answers and some gift ideas.`
   return {
@@ -301,9 +312,31 @@ function signupEmail(person) {
     html: html(when, [
       big(`You're in, ${escape(person.name)}!`),
       p(escape(when)),
+      p(escape(UNTIL)),
+      button(editLink(person), 'See or change my answers'),
       rulesBox(),
     ]),
-    text: `You're in, ${person.name}!\n\n${when}\n\n${rules()}\n\n${FOOTER_TEXT}`,
+    text: `You're in, ${person.name}!\n\n${when}\n\n${UNTIL}\nSee or change your answers: ${editLink(person)}\n\n${rules()}\n\n${FOOTER_TEXT}`,
+  }
+}
+
+// For someone who signs up again with an email that's already on the list.
+function linkEmail(person) {
+  const intro = `Here's your link to see or change your Secret Santa answers. It works until names are drawn on ${EVENT.drawDate}.`
+  return {
+    from: MAIL_FROM,
+    to: [person.email],
+    reply_to: REPLY_TO,
+    subject: `Your answers: ${EVENT.title}`,
+    html: html(intro, [
+      big(`Hi ${escape(person.name)}!`),
+      p(escape(intro)),
+      button(editLink(person), 'See or change my answers'),
+      p(
+        `<span style="color:${C.muted};font-size:15px">Didn't ask for this? You can ignore it. Nothing has changed.</span>`,
+      ),
+    ]),
+    text: `Hi ${person.name}!\n\n${intro}\n\n${editLink(person)}\n\nDidn't ask for this? You can ignore it. Nothing has changed.\n\n${FOOTER_TEXT}`,
   }
 }
 
@@ -348,7 +381,7 @@ function adminEmail() {
       p(
         'Use this page to check sign-ups and draw names. Answers and matches stay hidden, so you can play too. Keep this link private.',
       ),
-      `<p style="margin:22px 0 6px"><a href="${link}" style="background:${C.red};color:#ffffff;text-decoration:none;padding:14px 24px;border-radius:999px;font-family:${SANS};font-size:17px;font-weight:800;display:inline-block">Open the organizer page</a></p>`,
+      button(link, 'Open the organizer page'),
     ]),
     text: `Your organizer link (keep it to yourself): ${link}`,
   }
@@ -413,6 +446,7 @@ const publicMe = (person) => {
   const giftee = db.drawnAt && person.giftee ? byId(person.giftee) : null
   return {
     name: person.name,
+    answers: person.answers,
     drawn: Boolean(db.drawnAt),
     giftee: giftee ? { name: giftee.name, answers: giftee.answers, ideas: IDEAS } : null,
   }
@@ -450,6 +484,7 @@ const adminView = () => ({
 })
 
 let lastAdminLink = 0
+const lastLink = new Map() // person id -> when their link was last emailed
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://x')
@@ -478,8 +513,17 @@ async function handle(req, res) {
     if (!EMAIL.test(email))
       return reply(res, 400, { error: 'Please check your email address.' })
     const existing = db.people.find((person) => person.email === email)
-    // Answers can't be changed, so signing up again with the same email changes nothing.
-    if (existing) return reply(res, 200, { ok: true, existing: true })
+    if (existing) {
+      // Never overwrite from here (anyone can type anyone's email). Email them their own link
+      // instead, at most once every two minutes so nobody can flood an inbox.
+      if (Date.now() - (lastLink.get(existing.id) || 0) > 120_000) {
+        lastLink.set(existing.id, Date.now())
+        await send([linkEmail(existing)]).catch((err) =>
+          console.error('link email failed', err.message),
+        )
+      }
+      return reply(res, 200, { ok: true, existing: true })
+    }
     if (db.people.length >= MAX.people)
       return reply(res, 409, { error: 'The list is full.' })
     const person = {
@@ -505,6 +549,26 @@ async function handle(req, res) {
       return reply(res, 404, {
         error: "We couldn't find your sign-up.",
       })
+    return reply(res, 200, publicMe(person))
+  }
+
+  if (route === 'POST /api/santa/me') {
+    const person = byToken(t)
+    if (!person)
+      return reply(res, 404, {
+        error: "We couldn't find your sign-up.",
+      })
+    const body = await readJson(req)
+    if (db.drawnAt)
+      return reply(res, 409, {
+        error: 'Names have already been drawn, so answers are final now.',
+      })
+    const name = clean(body.name, MAX.name)
+    if (name) person.name = name
+    person.answers = cleanAnswers(body.answers)
+    person.changed = new Date().toISOString()
+    await save()
+    console.log('answers changed')
     return reply(res, 200, publicMe(person))
   }
 
