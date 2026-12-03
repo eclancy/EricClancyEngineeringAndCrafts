@@ -550,6 +550,33 @@
         color: var(--green);
       }
 
+      /* "You're signed up": a green banner nobody can miss. */
+      .signed {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 16px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        background: #e6f4ea;
+        border: 2px solid var(--green);
+        color: var(--green);
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+      .signed .tick {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        font-size: 21px;
+      }
+
       /* --- The page for the person you drew ----------------------------------------------------- */
       .answer {
         margin: 0 0 16px;
@@ -1347,6 +1374,29 @@
 
       const hashParam = (name) => new URLSearchParams(location.hash.slice(1)).get(name)
 
+      // Pressing Enter (or Go on a phone) in a form's only single-line box makes the browser send
+      // that form itself and reload the page, wiping everything. Forms here are only ever sent by
+      // their buttons.
+      app.addEventListener('submit', (e) => {
+        e.preventDefault()
+        document.activeElement?.blur()
+      })
+
+      // An older copy of this page did reload like that, leaving the answers in the address. Put
+      // them back in the sign-up form, once, and take them out of the address.
+      let rescued = new URLSearchParams(location.search)
+      if (location.search)
+        history.replaceState(null, '', location.pathname + location.hash)
+      function rescuedAnswers() {
+        const back = {}
+        for (const q of state.questions) {
+          const value = rescued?.get(q.id)?.trim()
+          if (value) back[q.id] = value
+        }
+        rescued = null
+        return Object.keys(back).length ? back : null
+      }
+
       let state
 
       function header(sub) {
@@ -1410,7 +1460,7 @@
         return state.questions
           .map((q) => {
             const input = q.short
-              ? `<input id="q-${q.id}" name="${q.id}" type="text" maxlength="1000" placeholder="${esc(q.example)}">`
+              ? `<input id="q-${q.id}" name="${q.id}" type="text" maxlength="1000" enterkeyhint="done" placeholder="${esc(q.example)}">`
               : `<textarea id="q-${q.id}" name="${q.id}" maxlength="1000" placeholder="${esc(q.example)}"></textarea>`
             return `
             <div class="qcard">
@@ -1460,6 +1510,8 @@
         `On ${esc(state.event.drawDate)}, we'll email you who you drew.`
       const untilDraw = () =>
         `You can change your answers until names are drawn on ${esc(state.event.drawDate)}.`
+      const signedBanner = (text) =>
+        `<p class="signed" role="status"><span class="tick" aria-hidden="true">✓</span><span>${text}</span></p>`
 
       // --- Sign up --------------------------------------------------------------------------------
 
@@ -1472,8 +1524,10 @@
             ${facts()}`)
           return
         }
+        const back = rescuedAnswers()
         app.innerHTML = header(`
           ${facts()}
+          ${back ? `<p class="error" role="alert" style="margin:0 0 16px">The page reloaded before your sign-up went through, so you're not signed up yet. We put your answers back below: add your name and email, then press Sign me up!</p>` : ''}
           <form class="card" id="signup" novalidate>
             <div class="step"><span class="num">1</span><h2>Who are you?</h2></div>
             <div class="fields">
@@ -1502,6 +1556,9 @@
 
         const submit = document.getElementById('submit')
         const error = document.getElementById('error')
+        if (back)
+          for (const [id, value] of Object.entries(back))
+            document.getElementById('answers').elements[id].value = value
         trackProgress(
           document.getElementById('answers'),
           document.getElementById('progress'),
@@ -1517,29 +1574,35 @@
           submit.disabled = true
           submit.textContent = 'Signing you up…'
           try {
+            const answers = readAnswers(document.getElementById('answers'))
             const res = await api('/signup', {
               name,
               email,
               website: f.elements.website.value,
-              answers: readAnswers(document.getElementById('answers')),
+              answers,
             })
             if (res.existing) {
               app.innerHTML = header(`
+                ${signedBanner("You're already signed up!")}
                 <div class="card">
-                  <h2>You're already signed up!</h2>
                   <p>That email is already on the list, so we've emailed <b>${esc(email)}</b> a link to see or change your answers. If it's not there in a few minutes, check spam.</p>
                   <p>${whenEmailed()}</p>
                 </div>`)
             } else {
               remember(res.token)
               app.innerHTML = header(`
+                ${signedBanner("You're signed up!")}
                 <div class="card">
                   <p class="celebrate" aria-hidden="true">🎁🎄🎅</p>
                   <h2>You're in, ${esc(name)}!</h2>
-                  <p>We sent a confirmation to <b>${esc(email)}</b>. If it's not there in a few minutes, check spam.</p>
+                  <p>Your answers are saved, and we sent a confirmation to <b>${esc(email)}</b>. If it's not there in a few minutes, check spam.</p>
                   <p>${whenEmailed()} Until then, you can change your answers anytime.</p>
                   <p><a class="btn" href="#t=${esc(res.token)}">See or change my answers</a></p>
-                </div>`)
+                </div>
+                <section class="card">
+                  <p class="section-label">What your Santa will see</p>
+                  ${answerRows(answers) || '<p><em>No answers yet. You can add some anytime before names are drawn.</em></p>'}
+                </section>`)
             }
             scrollTo(0, 0)
           } catch (err) {
@@ -1588,7 +1651,8 @@
 
       function editView(t, me) {
         app.innerHTML = header(`
-          <p class="lede">Hi <span id="hi">${esc(me.name)}</span>! You're signed up. ${untilDraw()}</p>
+          ${signedBanner(`You're signed up, <span id="hi">${esc(me.name)}</span>!`)}
+          <p class="lede">${untilDraw()}</p>
           <form class="card" id="signup" novalidate>
             <label class="q" for="name">Your name</label>
             <input id="name" name="name" autocomplete="name" maxlength="60" required>
@@ -1644,17 +1708,19 @@
         })
       }
 
-      function gifteeAnswers(g) {
-        const rows = state.questions.filter((q) => g.answers[q.id])
-        if (!rows.length)
-          return `<p><em>${esc(g.name)} didn't answer the questions. Try the gift ideas below, or quietly ask someone who knows them.</em></p>`
-        return rows
+      // Each answered question with its answer; empty if none were answered.
+      const answerRows = (answers) =>
+        state.questions
+          .filter((q) => answers[q.id]?.trim())
           .map(
             (q) => `
-          <div class="answer"><p class="qlabel">${esc(q.label)}</p><div class="text">${linkify(g.answers[q.id])}</div></div>`,
+          <div class="answer"><p class="qlabel">${esc(q.label)}</p><div class="text">${linkify(answers[q.id].trim())}</div></div>`,
           )
           .join('')
-      }
+
+      const gifteeAnswers = (g) =>
+        answerRows(g.answers) ||
+        `<p><em>${esc(g.name)} didn't answer the questions. Try the gift ideas below, or quietly ask someone who knows them.</em></p>`
 
       const linkify = (s) =>
         esc(s).replace(
