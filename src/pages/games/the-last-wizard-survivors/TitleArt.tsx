@@ -86,7 +86,7 @@ export function TitleArt() {
     const el = canvas.current
     const ctx = el?.getContext('2d')
     if (!el || !ctx) return
-    const base = `/games/the-last-wizard-survivors/title/${layout}/`
+    const base = `/games/the-last-wizard-survivors/v2/title/${layout}/`
     const frames = (name: string, n: number) =>
       Promise.all(Array.from({ length: n }, (_, i) => load(`${base}${name}-${i}.png`)))
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

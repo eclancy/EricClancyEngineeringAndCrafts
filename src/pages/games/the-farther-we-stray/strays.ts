@@ -1,5 +1,5 @@
 // Written by the game: `--webkit --drawnbeasts` (scripts/SpriteLab/WebKit.cs in eclancy/TheFartherWeStray), then
-// copied here with the strip PNGs in public/games/the-farther-we-stray/. A stray of every form, as the
+// copied here with the strip PNGs in public/games/the-farther-we-stray/v2/. A stray of every form, as the
 // battle panel describes it; re-export rather than edit by hand.
 
 export interface Chip {

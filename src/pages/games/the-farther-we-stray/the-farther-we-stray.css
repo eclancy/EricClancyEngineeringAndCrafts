@@ -19,7 +19,7 @@
   --deco: 'Limelight', 'Georgia', serif;
   --body: 'Lexend', 'Segoe UI', system-ui, sans-serif;
   --pixel: 'Pixelify Sans', ui-monospace, monospace;
-  --art: '/games/the-farther-we-stray/';
+  --art: '/games/the-farther-we-stray/v2/';
 
   position: relative;
   min-height: 100vh;
@@ -108,7 +108,8 @@
 
 .tfws-panel {
   border: 18px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/panel.png') 18 fill / 18px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/panel.png') 18 fill / 18px
+    stretch;
   image-rendering: pixelated;
 }
 
@@ -120,7 +121,7 @@
   min-height: 52px;
   padding: 0 10px;
   border: 18px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/button.png') 18 fill / 18px
+  border-image: url('/games/the-farther-we-stray/v2/frames/button.png') 18 fill / 18px
     stretch;
   image-rendering: pixelated;
   background: none;
@@ -135,27 +136,27 @@
   user-select: none;
 }
 .tfws-btn:hover {
-  border-image-source: url('/games/the-farther-we-stray/frames/button-hover.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-hover.png');
   color: #fff !important;
 }
 .tfws-btn:active {
-  border-image-source: url('/games/the-farther-we-stray/frames/button-pressed.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-pressed.png');
   color: #ffd6ec !important;
 }
 .tfws-root .tfws-btn:focus-visible {
   outline: none;
-  border-image-source: url('/games/the-farther-we-stray/frames/button-focus.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-focus.png');
 }
 .tfws-btn--gold {
-  border-image-source: url('/games/the-farther-we-stray/frames/button-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-gold.png');
   color: var(--gold-hi) !important;
 }
 .tfws-btn--gold:hover {
   filter: brightness(1.12);
-  border-image-source: url('/games/the-farther-we-stray/frames/button-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-gold.png');
 }
 .tfws-btn--cyan {
-  border-image-source: url('/games/the-farther-we-stray/frames/button-cyan.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/button-cyan.png');
 }
 .tfws-btn--big {
   min-height: 60px;
@@ -166,14 +167,15 @@
   min-height: 40px;
   padding: 0 6px;
   border-width: 12px;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 12px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/small.png') 12 fill / 12px
+    stretch;
   font-size: 0.95rem;
 }
 .tfws-btn--small:hover {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-hover.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-hover.png');
 }
 .tfws-btn--small.tfws-btn--gold {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-gold.png');
 }
 .tfws-btn:disabled {
   opacity: 0.45;
@@ -199,7 +201,7 @@
   flex: none;
   width: calc(var(--gc) * var(--g) * 1px);
   height: calc(var(--gc) * var(--g) * 1px);
-  background: url('/games/the-farther-we-stray/glyphs.png') no-repeat;
+  background: url('/games/the-farther-we-stray/v2/glyphs.png') no-repeat;
   background-size: calc(var(--gn) * var(--gc) * var(--g) * 1px) auto;
   background-position: calc(var(--gx) * var(--gc) * var(--g) * -1px)
     calc(var(--gy) * var(--gc) * var(--g) * -1px);
@@ -225,7 +227,7 @@
   height: calc(33 * var(--s, 3) * 1px);
   margin-left: calc(-24 * var(--s, 3) * 1px);
   margin-top: calc(-12 * var(--s, 3) * 1px);
-  background: url('/games/the-farther-we-stray/tile.png') no-repeat 0 0 / 100% 100%;
+  background: url('/games/the-farther-we-stray/v2/tile.png') no-repeat 0 0 / 100% 100%;
   image-rendering: pixelated;
 }
 
@@ -433,7 +435,8 @@
   display: flex;
   flex-direction: column;
   border: 18px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/panel.png') 18 fill / 18px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/panel.png') 18 fill / 18px
+    stretch;
   image-rendering: pixelated;
   background:
     radial-gradient(
@@ -446,7 +449,7 @@
 }
 .tfws-stage.is-caught {
   --ring: var(--cyan);
-  border-image-source: url('/games/the-farther-we-stray/frames/panel-cyan.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/panel-cyan.png');
   background:
     radial-gradient(
       ellipse 55% 40% at 50% 78%,
@@ -597,7 +600,7 @@
   position: relative;
   min-height: 76px;
   border: 12px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small-cyan.png') 12 fill / 12px
+  border-image: url('/games/the-farther-we-stray/v2/frames/small-cyan.png') 12 fill / 12px
     stretch;
   image-rendering: pixelated;
 }
@@ -605,13 +608,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-image-source: url('/games/the-farther-we-stray/frames/small.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small.png');
   color: var(--faint);
   font-family: var(--pixel);
   opacity: 0.6;
 }
 .tfws-slot.is-shown {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-gold.png');
 }
 .tfws-slot__pick {
   display: flex;
@@ -666,19 +669,20 @@
   padding: 0;
   overflow: hidden;
   border: 12px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 12px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/small.png') 12 fill / 12px
+    stretch;
   image-rendering: pixelated;
   background: none;
   cursor: pointer;
 }
 .tfws-thumb:hover {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-hover.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-hover.png');
 }
 .tfws-thumb.is-caught {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-cyan.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-cyan.png');
 }
 .tfws-thumb.is-shown {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-gold.png');
 }
 .tfws-thumb .tfws-sprite {
   flex: none;
@@ -696,7 +700,8 @@
 }
 .tfws-clip .tfws-panel {
   border-width: 12px;
-  border-image: url('/games/the-farther-we-stray/frames/panel.png') 18 fill / 12px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/panel.png') 18 fill / 12px
+    stretch;
 }
 .tfws-clip__video {
   display: block;
@@ -761,7 +766,8 @@
   width: 70px;
   height: 70px;
   border: 12px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 12px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/small.png') 12 fill / 12px
+    stretch;
   image-rendering: pixelated;
   box-shadow: 0 0 22px color-mix(in srgb, var(--tier) 35%, transparent);
 }
@@ -839,13 +845,14 @@
   width: 100%;
   padding: 0;
   border: 12px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 12px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/small.png') 12 fill / 12px
+    stretch;
   image-rendering: pixelated;
   background: none;
   cursor: zoom-in;
 }
 .tfws-shot:hover {
-  border-image-source: url('/games/the-farther-we-stray/frames/small-gold.png');
+  border-image-source: url('/games/the-farther-we-stray/v2/frames/small-gold.png');
 }
 .tfws-shots li:first-child {
   grid-column: span 2;
@@ -903,7 +910,8 @@
   margin: 2px 2px 2px 0;
   padding: 0 2px;
   border: 8px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 8px stretch;
+  border-image: url('/games/the-farther-we-stray/v2/frames/small.png') 12 fill / 8px
+    stretch;
   image-rendering: pixelated;
   color: var(--ink);
   font-family: var(--pixel);

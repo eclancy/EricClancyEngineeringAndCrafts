@@ -27,6 +27,10 @@ projects change.
 - Game pages follow each repo's own rules on what may be said in public (for example The
   Last Wizard: Survivors keeps to the campaign road, and The Farther We Stray is listed as
   "The Farther We Stray: Tactics").
+- Browsers keep images from `public/` for 30 days without asking again (`nginx.conf`). When
+  you replace a game page's art, give it a new address too: move the folder on, as with
+  `public/games/<id>/v2/`, and change the path in that page's code. Otherwise returning
+  visitors get the old pictures with the new page.
 - After editing, run `npm run lint` and `npm run build` to confirm the site still
   compiles, then summarize exactly what changed.
 - Open changes as a normal diff for review — do not commit or push automatically.

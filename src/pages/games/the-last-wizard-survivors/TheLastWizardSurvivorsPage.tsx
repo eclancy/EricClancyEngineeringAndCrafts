@@ -11,7 +11,7 @@ import { Grimoire } from './Grimoire'
 import { gameSeo } from '../../../data/seo'
 import './the-last-wizard-survivors.css'
 
-const CLIPS = '/games/the-last-wizard-survivors/clips/'
+const CLIPS = '/games/the-last-wizard-survivors/v2/clips/'
 
 const clips = [
   {
@@ -297,7 +297,7 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
 
       <footer className="tohm-footer">
         <img
-          src="/games/the-last-wizard-survivors/art/divider.png"
+          src="/games/the-last-wizard-survivors/v2/art/divider.png"
           alt=""
           width={96}
           height={24}

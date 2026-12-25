@@ -1,6 +1,6 @@
 // The game's forty-two spells, as its SpellData resources describe them (v0.25.2), some shortened to
 // fit the page. The fused ones, made from two of these in a run, are left for the player to find.
-// Icons are the game's own, copied to public/games/the-last-wizard-survivors/spells/<id>.png.
+// Icons are the game's own, copied to public/games/the-last-wizard-survivors/v2/spells/<id>.png.
 
 export type Element =
   | 'Fire'
@@ -298,4 +298,5 @@ export const spells: Spell[] = [
 
 export const spellById = (id: string) => spells.find((s) => s.id === id)!
 
-export const iconSrc = (id: string) => `/games/the-last-wizard-survivors/spells/${id}.png`
+export const iconSrc = (id: string) =>
+  `/games/the-last-wizard-survivors/v2/spells/${id}.png`

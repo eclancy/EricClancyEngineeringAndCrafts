@@ -9,7 +9,7 @@ import {
   type Stray,
 } from './strays'
 
-export const ART = '/games/the-farther-we-stray/'
+export const ART = '/games/the-farther-we-stray/v2/'
 
 const reduced = () =>
   typeof window !== 'undefined' &&

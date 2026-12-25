@@ -16,7 +16,7 @@ const POOL = [
   'scorching_ray',
 ]
 const XP_STEPS = [3, 6, 10, 15, 21, 28]
-const ART = '/games/the-last-wizard-survivors/sprites/'
+const ART = '/games/the-last-wizard-survivors/v2/sprites/'
 
 type Phase = 'ready' | 'playing' | 'levelup' | 'paused' | 'won' | 'lost'
 type Kind = 'runner' | 'wolf' | 'wisp' | 'hexer'
