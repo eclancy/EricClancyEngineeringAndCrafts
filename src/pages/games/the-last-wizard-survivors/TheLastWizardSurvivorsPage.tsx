@@ -17,42 +17,42 @@ const clips = [
   {
     name: 'spells',
     title: 'The spells do the work',
-    text: 'Chain lightning, meteors, scorching rays and black tentacles, all casting on their own while the Stormcaller keeps moving.',
+    text: 'Meteors, scorching rays, falling stars and a void lance, all casting on their own while the wizard keeps moving.',
     label:
-      'Gameplay: a golden-robed wizard in a moonlit forest as chain lightning, falling meteors, scorching rays and a pool of black tentacles strike the skeletons around him.',
-  },
-  {
-    name: 'levelup',
-    title: 'Level up, choose, cast',
-    text: 'Every level stops the clock and lays three torn pages on the stone. Pick one and it is firing a moment later.',
-    label:
-      'Gameplay: the level-up screen shows three parchment spell cards on a stone wall; one is chosen and the new spell starts casting in the fight.',
+      'Gameplay: a red-robed wizard circles a crowd in the Enchanted Forest while meteors crater the ground, red rays fork out and a long violet lance sweeps through them.',
   },
   {
     name: 'boss',
-    title: 'Mother Rot',
-    text: 'Fifteen minutes in, the chapter boss arrives. Each of the nine is built around one idea; she heals from everything she sheds.',
+    title: 'Elderbark, the Treant',
+    text: 'Fifteen minutes in, the chapter boss arrives. Each of the thirteen is built around one idea; this one is slow, immense and impossible to burst down.',
     label:
-      'Gameplay: the Blighted Swamp boss Mother Rot, a huge grey mound covered in green boils, fights the Geomancer under meteors and black tentacles.',
+      'Gameplay: the red-robed wizard fights Elderbark, a giant dark tree whose roots spread across the forest floor, through rays, lightning and meteors.',
   },
   {
-    name: 'sketchbook',
-    title: 'The Sketchbook',
-    text: 'One chapter on lined paper, its monsters drawn by kids and used exactly as drawn.',
+    name: 'circle',
+    title: 'The Ninth Stone',
+    text: 'In the Broken Circle the stones close in around you. Find the gap and get out before the middle falls.',
     label:
-      'Gameplay: the Sketchbook chapter, a lined-paper world with doodled houses and stick figures, where the Frostweaver casts ice spikes and lightning at crayon monsters drawn by children.',
+      'Gameplay: standing stones drop in a ring around the wizard and the cracked stone boss, as spells burst among a crowd of stone creatures.',
+  },
+  {
+    name: 'sands',
+    title: 'The Scorched Sands',
+    text: 'Every chapter keeps its own creatures. Out here a rolling tide, a gravity well and falling stars hold off the caravan dead.',
+    label:
+      'Gameplay: a wizard in gold crosses dark sand at night as a blue wave rolls through a crowd of hooded figures and birds and a purple spiral pulls them together.',
   },
 ]
 
 const facts: [string, string][] = [
-  ['8', 'chapters'],
-  ['9', 'bosses'],
-  ['30', 'spells'],
-  ['7', 'wizards'],
-  ['29', 'relics'],
-  ['14', 'boons'],
-  ['506', 'sprites'],
-  ['69', 'sounds'],
+  ['13', 'chapters'],
+  ['13', 'bosses'],
+  ['42', 'spells'],
+  ['12', 'elements'],
+  ['21', 'wizards'],
+  ['59', 'relics'],
+  ['21', 'boons'],
+  ['15', 'minutes a run'],
 ]
 
 export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
@@ -116,8 +116,8 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
             You move. <em>Your spells fire themselves.</em>
           </p>
           <p className="tohm-plaque__sub">
-            A roguelite auto-shooter in a moonlit, haunted wood. Every sprite and every
-            sound made by code.
+            A dark wizard took every wizard who might rival him. He missed one: you. A
+            roguelite auto-shooter on the road to his throne.
           </p>
           <div className="tohm-plaque__actions">
             <p className="tohm-btn tohm-btn--gold tohm-btn--big tohm-soon">Coming soon</p>
@@ -159,8 +159,8 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
                     src={`${CLIPS}${clip.name}.mp4`}
                     poster={`${CLIPS}${clip.name}.jpg`}
                     label={clip.label}
-                    width={clip.name === 'levelup' ? 1280 : 960}
-                    height={clip.name === 'levelup' ? 720 : 540}
+                    width={960}
+                    height={540}
                     className="tohm-clip__video"
                   />
                 </div>
@@ -176,9 +176,9 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
         <section className="tohm-section tohm-wall" aria-labelledby="tohm-grimoire-title">
           <div className="tohm-heading">
             <p className="tohm-eyebrow">The grimoire</p>
-            <h2 id="tohm-grimoire-title">Thirty spells, twelve elements</h2>
+            <h2 id="tohm-grimoire-title">Forty-two spells, twelve elements</h2>
             <p className="tohm-lede">
-              Elements stack: carry enough of one and it starts to pay you back. Pick an
+              Gather enough of one element and it answers with a power of its own. Pick an
               element to see which spells carry it.
             </p>
           </div>
@@ -201,7 +201,7 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
                 </li>
               ))}
               <li className="tohm-facts__note">
-                all of the art and sound generated by code
+                every sound and every note of music synthesised by code
               </li>
             </ul>
           </div>
@@ -308,8 +308,7 @@ export default function TheLastWizardSurvivorsPage({ project }: GamePageProps) {
           <a href="/privacy">Privacy</a>
         </p>
         <p className="tohm-footer__small">
-          Made by Eric Clancy. The art, least of all the Sketchbook&rsquo;s, is not for
-          reuse.
+          Made by Eric Clancy. The art is not for reuse.
         </p>
       </footer>
     </div>

@@ -84,8 +84,8 @@ export const gameSeo: Record<string, GameSeo> = {
     name: 'The Last Wizard: Survivors',
     title: 'The Last Wizard: Survivors – Roguelite Spell Shooter',
     description:
-      'A roguelite auto-shooter: move, survive, and let your spells do the rest. Coming ' +
-      'soon; play a 30-second demo in your browser now.',
+      'A dark wizard took every rival and missed one: you. A roguelite auto-shooter with ' +
+      '42 spells. Coming soon; play a 30-second demo now.',
     image: {
       width: 1200,
       height: 675,
@@ -107,14 +107,18 @@ export const gameSeo: Record<string, GameSeo> = {
     players: { min: 1, max: 4 },
   },
   'the-farther-we-stray': {
-    name: 'The Farther We Stray',
-    title: 'The Farther We Stray – Creature Tactics Game',
+    name: 'The Farther We Stray: Tactics',
+    title: 'The Farther We Stray: Tactics – Creature Tactics Game',
     description:
       'Catch strays, breed and train your beasts, and lead them in turn-based tactics ' +
-      'battles. Coming soon.',
-    image: { width: 1200, height: 675, alt: 'The title screen of The Farther We Stray.' },
+      'battles across a story with three endings. Coming soon.',
+    image: {
+      width: 1200,
+      height: 675,
+      alt: 'The title screen of The Farther We Stray: Tactics.',
+    },
     genre: ['Tactics', 'Creature collector'],
-    platforms: ['Windows', 'Android'],
+    platforms: ['Windows', 'Linux', 'Android'],
     players: { min: 1, max: 1 },
   },
 }

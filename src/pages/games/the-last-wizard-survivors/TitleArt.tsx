@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from 'react'
 // screens the wide one.
 //
 // The layers are the game's own, copied unchanged from assets/bonelight/ui/title (tall) and
-// title-wide (wide) as of 1c217ba3, where the title became THE LAST / WIZARD / SURVIVORS. The eyes
+// title-wide (wide) as of v0.25.2. The wide one is a painted backdrop with its lettering on top;
+// the tall one still has two back layers and a front one (TitleScreen.UseLandscapeArt). The eyes
 // are not a layer: eyes.png holds an 11x4 cell per blink frame (open, half, slit) for each of two
 // tones, and eyes.json says where every pair sits (tools/art/title_eyes.py in the game's repo).
 
@@ -31,6 +32,12 @@ const BLINK_STEPS = [1, 2, -1, 2, 1]
 
 type Layout = 'wide' | 'tall'
 const size: Record<Layout, [number, number]> = { wide: [960, 360], tall: [360, 840] }
+// The still layers behind the eyes and the flames, and the ones in front of everything.
+const behind: Record<Layout, string[]> = {
+  wide: ['backdrop', 'lettering'],
+  tall: ['back-a', 'back-b'],
+}
+const inFront: Record<Layout, string[]> = { wide: [], tall: ['fore'] }
 const narrowQuery = '(max-width: 639px)'
 
 interface EyeSpec {
@@ -88,9 +95,8 @@ export function TitleArt() {
     let visible = true
 
     Promise.all([
-      load(`${base}back-a.png`),
-      load(`${base}back-b.png`),
-      load(`${base}fore.png`),
+      Promise.all(behind[layout].map((name) => load(`${base}${name}.png`))),
+      Promise.all(inFront[layout].map((name) => load(`${base}${name}.png`))),
       load(`${base}eyes.png`),
       fetch(`${base}eyes.json`).then((r) =>
         r.ok ? (r.json() as Promise<EyeSpec>) : Promise.reject(),
@@ -100,132 +106,119 @@ export function TitleArt() {
       frames('figure', 4),
       frames('flames-near', 4),
     ])
-      .then(
-        ([
-          backA,
-          backB,
-          fore,
-          eyeSheet,
-          eyeSpec,
-          ward,
-          flamesFar,
-          figure,
-          flamesNear,
-        ]) => {
-          if (!alive) return
-          const [cellW, cellH] = eyeSpec.cell
-          const [pitchW, pitchH] = eyeSpec.pitch
-          // Staggered from the start, so the first blinks come at different moments.
-          const pairs: Pair[] = eyeSpec.pairs.map((p) => ({
-            x: p.x,
-            y: p.y,
-            row: Math.max(0, eyeSpec.rows.indexOf(p.depth)),
-            step: -1,
-            clock: between(0.5, BLINK_MAX_GAP),
-            again: false,
-          }))
-          let blinking = 0
-          let sinceBlinkStarted = 10
-          let flame = 0
-          let wardStep = 0
-          let flameClock = 0
-          let wardClock = 0
-          let last = performance.now()
+      .then(([back, front, eyeSheet, eyeSpec, ward, flamesFar, figure, flamesNear]) => {
+        if (!alive) return
+        const [cellW, cellH] = eyeSpec.cell
+        const [pitchW, pitchH] = eyeSpec.pitch
+        // Staggered from the start, so the first blinks come at different moments.
+        const pairs: Pair[] = eyeSpec.pairs.map((p) => ({
+          x: p.x,
+          y: p.y,
+          row: Math.max(0, eyeSpec.rows.indexOf(p.depth)),
+          step: -1,
+          clock: between(0.5, BLINK_MAX_GAP),
+          again: false,
+        }))
+        let blinking = 0
+        let sinceBlinkStarted = 10
+        let flame = 0
+        let wardStep = 0
+        let flameClock = 0
+        let wardClock = 0
+        let last = performance.now()
 
-          const draw = () => {
-            ctx.clearRect(0, 0, el.width, el.height)
-            ctx.drawImage(backA, 0, 0)
-            ctx.drawImage(backB, 0, 0)
-            for (const pair of pairs) {
-              const column = pair.step < 0 ? 0 : BLINK_STEPS[pair.step]
-              if (column < 0) continue // shut: no cell at all
-              ctx.drawImage(
-                eyeSheet,
-                column * pitchW,
-                pair.row * pitchH,
-                cellW,
-                cellH,
-                pair.x,
-                pair.y,
-                cellW,
-                cellH,
-              )
-            }
-            ctx.drawImage(ward[WARD_WALK[wardStep]], 0, 0)
-            ctx.drawImage(flamesFar[flame], 0, 0)
-            ctx.drawImage(figure[flame], 0, 0)
-            ctx.drawImage(flamesNear[flame], 0, 0)
-            ctx.drawImage(fore, 0, 0)
+        const draw = () => {
+          ctx.clearRect(0, 0, el.width, el.height)
+          for (const layer of back) ctx.drawImage(layer, 0, 0)
+          for (const pair of pairs) {
+            const column = pair.step < 0 ? 0 : BLINK_STEPS[pair.step]
+            if (column < 0) continue // shut: no cell at all
+            ctx.drawImage(
+              eyeSheet,
+              column * pitchW,
+              pair.row * pitchH,
+              cellW,
+              cellH,
+              pair.x,
+              pair.y,
+              cellW,
+              cellH,
+            )
           }
-          draw()
-          el.dataset.ready = 'true'
-          if (reduced) return
+          ctx.drawImage(ward[WARD_WALK[wardStep]], 0, 0)
+          ctx.drawImage(flamesFar[flame], 0, 0)
+          ctx.drawImage(figure[flame], 0, 0)
+          ctx.drawImage(flamesNear[flame], 0, 0)
+          for (const layer of front) ctx.drawImage(layer, 0, 0)
+        }
+        draw()
+        el.dataset.ready = 'true'
+        if (reduced) return
 
-          // TitleScreen.TickEyes, step for step. Returns whether any cell changed.
-          const tickEyes = (dt: number) => {
-            let changed = false
-            sinceBlinkStarted += dt
-            for (const pair of pairs) {
-              pair.clock -= dt
-              if (pair.clock > 0) continue
-              if (pair.step < 0) {
-                if (
-                  blinking >= MAX_BLINKING ||
-                  (!pair.again && sinceBlinkStarted < BLINK_STAGGER)
-                ) {
-                  pair.clock = between(0.2, 0.7)
-                  continue
-                }
-                pair.step = 0
-                blinking++
-                sinceBlinkStarted = 0
-              } else if (++pair.step >= BLINK_STEPS.length) {
-                pair.step = -1
-                blinking--
-                changed = true
-                // Now and then straight into a second blink; otherwise a long wait.
-                pair.again = !pair.again && Math.random() < DOUBLE_BLINK_CHANCE
-                pair.clock = pair.again
-                  ? between(0.12, 0.2)
-                  : between(BLINK_MIN_GAP, BLINK_MAX_GAP)
+        // TitleScreen.TickEyes, step for step. Returns whether any cell changed.
+        const tickEyes = (dt: number) => {
+          let changed = false
+          sinceBlinkStarted += dt
+          for (const pair of pairs) {
+            pair.clock -= dt
+            if (pair.clock > 0) continue
+            if (pair.step < 0) {
+              if (
+                blinking >= MAX_BLINKING ||
+                (!pair.again && sinceBlinkStarted < BLINK_STAGGER)
+              ) {
+                pair.clock = between(0.2, 0.7)
                 continue
               }
+              pair.step = 0
+              blinking++
+              sinceBlinkStarted = 0
+            } else if (++pair.step >= BLINK_STEPS.length) {
+              pair.step = -1
+              blinking--
               changed = true
-              const middle = Math.floor(BLINK_STEPS.length / 2)
-              pair.clock =
-                pair.step < middle
-                  ? BLINK_CLOSE
-                  : pair.step === middle
-                    ? BLINK_HOLD
-                    : BLINK_OPEN
+              // Now and then straight into a second blink; otherwise a long wait.
+              pair.again = !pair.again && Math.random() < DOUBLE_BLINK_CHANCE
+              pair.clock = pair.again
+                ? between(0.12, 0.2)
+                : between(BLINK_MIN_GAP, BLINK_MAX_GAP)
+              continue
             }
-            return changed
+            changed = true
+            const middle = Math.floor(BLINK_STEPS.length / 2)
+            pair.clock =
+              pair.step < middle
+                ? BLINK_CLOSE
+                : pair.step === middle
+                  ? BLINK_HOLD
+                  : BLINK_OPEN
           }
+          return changed
+        }
 
-          const tick = (now: number) => {
-            raf = requestAnimationFrame(tick)
-            const dt = Math.min(0.1, (now - last) / 1000)
-            last = now
-            if (!visible) return
-            let changed = false
-            flameClock += dt
-            if (flameClock >= FLAME_SECONDS) {
-              flameClock -= FLAME_SECONDS
-              flame = (flame + 1) % 4
-              changed = true
-            }
-            wardClock += dt
-            if (wardClock >= WARD_SECONDS) {
-              wardClock -= WARD_SECONDS
-              wardStep = (wardStep + 1) % WARD_WALK.length
-              changed = true
-            }
-            if (tickEyes(dt)) changed = true
-            if (changed) draw()
-          }
+        const tick = (now: number) => {
           raf = requestAnimationFrame(tick)
-        },
-      )
+          const dt = Math.min(0.1, (now - last) / 1000)
+          last = now
+          if (!visible) return
+          let changed = false
+          flameClock += dt
+          if (flameClock >= FLAME_SECONDS) {
+            flameClock -= FLAME_SECONDS
+            flame = (flame + 1) % 4
+            changed = true
+          }
+          wardClock += dt
+          if (wardClock >= WARD_SECONDS) {
+            wardClock -= WARD_SECONDS
+            wardStep = (wardStep + 1) % WARD_WALK.length
+            changed = true
+          }
+          if (tickEyes(dt)) changed = true
+          if (changed) draw()
+        }
+        raf = requestAnimationFrame(tick)
+      })
       .catch(() => {})
 
     const observer = new IntersectionObserver(([entry]) => {

@@ -95,9 +95,13 @@
     );
 }
 
-.tfws-root > *:not(.tfws-smog) {
+.tfws-root > *:not(.tfws-smog, .tfws-skip) {
   position: relative;
   z-index: 1;
+}
+/* Over the hero, which slides up behind it. */
+.tfws-root > nav.tfws-topbar.tfws-topbar {
+  z-index: 2;
 }
 
 /* --- The game's frames ---------------------------------------------------------------------- */
@@ -237,37 +241,38 @@
   font-size: 0.95rem;
 }
 .tfws-root .tfws-topbar a {
-  color: var(--soft);
+  color: var(--ink);
   text-decoration: none;
+  text-shadow:
+    0 0 4px var(--night),
+    0 0 12px var(--night);
 }
 .tfws-root .tfws-topbar a:hover {
   color: var(--gold-hi);
 }
 
-/* --- Hero: the undercity behind the gold ---------------------------------------------------- */
+/* --- Hero: the game's title painting, the road out from under the gilded city --------------- */
 
 .tfws-hero {
   margin-top: -58px;
-  padding: 120px 20px 72px;
+  padding: 130px 20px 96px;
   background:
-    linear-gradient(180deg, rgba(11, 9, 20, 0.55) 0%, rgba(11, 9, 20, 0) 30%),
-    linear-gradient(0deg, var(--night) 0%, rgba(11, 9, 20, 0) 35%),
+    linear-gradient(180deg, rgba(11, 9, 20, 0.6) 0%, rgba(11, 9, 20, 0) 22%),
+    linear-gradient(0deg, var(--night) 0%, rgba(11, 9, 20, 0) 24%),
     linear-gradient(
       90deg,
-      rgba(11, 9, 20, 0.97) 0%,
-      rgba(11, 9, 20, 0.86) 45%,
-      rgba(11, 9, 20, 0.45) 100%
+      rgba(11, 9, 20, 0.94) 0%,
+      rgba(11, 9, 20, 0.78) 38%,
+      rgba(11, 9, 20, 0) 74%
     ),
-    var(--hero) center 40% / cover no-repeat;
-  image-rendering: auto;
+    var(--hero) center 62% / cover no-repeat;
 }
 .tfws-hero__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 32px;
   max-width: 1160px;
   margin: 0 auto;
+}
+.tfws-hero__text {
+  max-width: 620px;
 }
 
 .tfws-eyebrow {
@@ -304,7 +309,7 @@
 .tfws-title {
   margin: 0;
   font-family: var(--deco);
-  font-size: clamp(3rem, 8vw, 5.6rem);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: 0.02em;
@@ -321,8 +326,16 @@
   color: transparent;
   filter: drop-shadow(0 3px 0 #2a1a00) drop-shadow(0 0 22px rgba(242, 193, 78, 0.25));
 }
-.tfws-title span {
+.tfws-title__logo {
   display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.tfws-title__sub {
+  display: block;
+  margin-top: 12px;
+  letter-spacing: 0.34em;
 }
 
 .tfws-tag {
@@ -359,29 +372,6 @@
   margin-top: 8px;
   font-family: var(--pixel);
   font-size: 0.9rem;
-}
-
-.tfws-hero__beasts {
-  --s: 3;
-  --floor: 236px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-.tfws-hero__beast {
-  position: relative;
-  flex: none;
-  width: calc(var(--slot) * var(--s) * 1px);
-  height: calc(var(--floor) + 40px);
-}
-.tfws-hero__beast:nth-child(2) {
-  transform: translateY(-30px);
-}
-.tfws-hero__sprite {
-  position: absolute;
-  left: calc(50% - var(--ax) * var(--s) * 1px);
-  top: calc(var(--floor) - var(--ay) * var(--s) * 1px);
-  filter: drop-shadow(0 0 14px rgba(11, 9, 20, 0.8));
 }
 
 /* --- Sections -------------------------------------------------------------------------------- */
@@ -1021,14 +1011,10 @@
 /* --- Narrower screens ------------------------------------------------------------------------ */
 
 @media (max-width: 960px) {
-  .tfws-hero__inner,
   .tfws-pen__main,
   .tfws-about,
   .tfws-split {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tfws-hero__beasts {
-    justify-content: flex-start;
   }
   .tfws-tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1044,25 +1030,21 @@
     font-size: 16px;
   }
   .tfws-hero {
-    padding: 100px 16px 48px;
+    padding: 92px 16px 350px;
     background:
-      linear-gradient(0deg, var(--night) 0%, rgba(11, 9, 20, 0) 30%),
-      linear-gradient(rgba(11, 9, 20, 0.88), rgba(11, 9, 20, 0.88)),
-      var(--hero) 70% 40% / cover no-repeat;
+      linear-gradient(0deg, var(--night) 0%, rgba(11, 9, 20, 0) 90px),
+      linear-gradient(
+        180deg,
+        var(--night) calc(100% - 420px),
+        rgba(11, 9, 20, 0) calc(100% - 290px)
+      ),
+      var(--hero) 74% bottom / auto 420px no-repeat var(--night);
   }
   #tfws-main {
     padding: 0 16px;
   }
   .tfws-section {
     padding: 44px 0;
-  }
-  .tfws-hero__beasts {
-    --s: 2;
-    --floor: 158px;
-    justify-content: center;
-  }
-  .tfws-hero__beast:nth-child(2) {
-    transform: translateY(-20px);
   }
   .tfws-stage {
     --s: 3;

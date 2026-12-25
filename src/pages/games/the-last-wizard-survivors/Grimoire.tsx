@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { elementColour, elements, iconSrc, spells, type Element } from './spells'
 
-// All thirty spells on one page of the book. Pick an element to see which spells carry it
+// Every spell on one page of the book. Pick an element to see which spells carry it
 // (stacking an element is how a build grows teeth), or a spell to read it.
 export function Grimoire() {
   const [selected, setSelected] = useState('meteor_swarm')
@@ -30,7 +30,7 @@ export function Grimoire() {
       </div>
 
       <div className="tohm-grimoire__body">
-        <ul className="tohm-grimoire__grid" aria-label="The thirty spells">
+        <ul className="tohm-grimoire__grid" aria-label="The spells">
           {spells.map((s) => {
             const dim = element !== null && !s.elements.includes(element)
             return (
@@ -68,8 +68,8 @@ export function Grimoire() {
           </p>
           <p className="tohm-grimoire__text">{spell.text}</p>
           <p className="tohm-grimoire__note">
-            Each spell levels to seven, chooses a mutation at four and an Ascension at
-            eight.
+            Every spell changes shape twice: a mutation at level four, and an Ascension at
+            level eight.
           </p>
         </article>
       </div>

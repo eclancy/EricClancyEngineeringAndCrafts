@@ -44,7 +44,10 @@ const GAMES = {
     repo: 'TheLastWizardSurvivors',
   },
   'wizard-wars': { name: 'Wizard Wars', repo: 'WizardWars' },
-  'the-farther-we-stray': { name: 'The Farther We Stray', repo: 'TheFartherWeStray' },
+  'the-farther-we-stray': {
+    name: 'The Farther We Stray: Tactics',
+    repo: 'TheFartherWeStray',
+  },
 }
 
 // A game's id from before it was renamed, and the id it has now. Kept on purpose: The Last
