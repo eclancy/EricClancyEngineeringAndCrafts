@@ -19,35 +19,51 @@ const runeLine = (start: number, length: number) =>
 
 const clips = [
   {
+    name: 'newcomers',
+    title: 'Shadow, Nature and Wind arrive',
+    caption:
+      'The Swamp. Tempest, Eclipse and Overgrowth from the three newest wizards, with an Absolute Zero in the middle of it.',
+    label:
+      'Shadow, Nature, Wind and Frost wizards cast their ultimates at once in the Swamp: whirling wind, a circle of night, thorny vines and a sheet of frost overlap across the bog pools',
+  },
+  {
     name: 'brawl',
     title: 'Four-way brawl',
     caption:
-      'Woodland, Free-for-All. Mud, flames, an ice patch and a frozen wizard in the first seven seconds.',
+      'Woodland, Free-for-All. An ice patch, a ring of fire, and a wizard frozen solid inside it.',
     label:
-      'Four computer wizards fight in the Woodland: a mud patch, a ring of fire, an ice patch and a wizard frozen in an ice block',
+      'Fire, Nature, Wind and Frost fight in the Woodland: an ice patch and brambles on the path, then a ring of fire around the Wind Wizard, who is frozen in an ice block while a meteor lands on him',
   },
   {
-    name: 'ultimates',
-    title: 'Everybody’s ultimate at once',
+    name: 'king',
+    title: 'King of the Rune',
     caption:
-      'Storm Plateau. Meteor Storm, Absolute Zero, Earthquake and Overcharge, all four in one breath.',
+      'Storm Plateau. Stand alone in the circle to score. Knocked out? You are back in three seconds.',
     label:
-      'On the Storm Plateau all four wizards cast their ultimates together: red sky and meteors, a frost sheet, cracked ground and crackling lightning',
+      'Four wizards crowd the glowing rune circle on the Storm Plateau: rock walls, mud, smoke and lightning pile up around it while the scoreboard runs across the top',
   },
   {
     name: 'teams',
-    title: 'Green vs Pink',
+    title: 'Gold vs Pink',
     caption:
       'The Volcano, two against two. The lava river burns, so you cross on the bridges.',
     label:
-      'A two-against-two Teams battle on the Volcano stage, with a lava river down the middle and stone bridges across it',
+      'Fire and Nature against Shadow and Electricity on the Volcano stage: meteors, vines, night and lightning over a lava river with two stone bridges',
+  },
+  {
+    name: 'ultimates',
+    title: 'The first four, all at once',
+    caption:
+      'Storm Plateau. Meteor Storm, Absolute Zero, Earthquake and Overcharge in one breath.',
+    label:
+      'On the Storm Plateau the Fire, Frost, Earth and Electricity wizards cast their ultimates together: a red sky and meteors, a frost sheet, cracked ground and crackling lightning',
   },
 ]
 
 const stages = [
   { name: 'Woodland', cover: 'Tree stumps', hazard: '', tone: 'woodland' },
   { name: 'Frost Tundra', cover: 'Ice crystals', hazard: '', tone: 'tundra' },
-  { name: 'Scorched Canyon', cover: 'Saguaro cacti', hazard: '', tone: 'canyon' },
+  { name: 'Scorched Canyon', cover: 'Sandstone rocks', hazard: '', tone: 'canyon' },
   { name: 'Storm Plateau', cover: 'Rune stones', hazard: '', tone: 'plateau' },
   {
     name: 'Volcano',
@@ -57,7 +73,7 @@ const stages = [
   },
   {
     name: 'Swamp',
-    cover: 'Toadstools',
+    cover: 'Mossy rocks',
     hazard: 'Bog pools slow you and stop your energy recharging.',
     tone: 'swamp',
   },
@@ -78,6 +94,8 @@ const controls: [string, string, string][] = [
   ['Free-for-All or Teams', 'Back / View', 'Tab'],
   ['Switch team', 'Y', 'T'],
   ['How to play (hold)', 'Right stick click', 'H'],
+  ['Options (Character Select)', 'X', '5'],
+  ['Rounds / goal / computer', 'Y / RB / X', 'T / 3 / 5'],
   ['Fullscreen / window', '', 'F11 or Alt+Enter'],
 ]
 
@@ -127,12 +145,13 @@ export default function WizardWarsPage({ project }: GamePageProps) {
                   <span>Wizard</span> <span>Wars</span>
                 </h1>
                 <p className="ww-tagline">
-                  Fire, frost, earth and lightning in a local arena battler. Grab a
+                  Seven wizards, 35 spells and six arenas in a local arena battler. Grab a
                   controller, grab a friend, and be the last wizard standing.
                 </p>
                 <ul className="ww-facts" aria-label="At a glance">
                   <li>{game.players}</li>
                   <li>Free-for-All or Teams</li>
+                  <li>King of the Rune</li>
                   <li>{game.platform ?? 'Windows'}</li>
                 </ul>
                 <p className="ww-runes ww-runes--foot" aria-hidden="true">
@@ -147,7 +166,7 @@ export default function WizardWarsPage({ project }: GamePageProps) {
                       src={w.art}
                       alt={
                         i === 0
-                          ? 'The four wizards: fire, frost, earth and electricity'
+                          ? 'The seven wizards: fire, frost, earth, electricity, shadow, nature and wind'
                           : ''
                       }
                       width={500}
@@ -174,16 +193,16 @@ export default function WizardWarsPage({ project }: GamePageProps) {
         {/* ---------- Chapter I: the wizards ---------- */}
         <section className="ww-chapter" aria-labelledby="ww-ch-wizards">
           <ChapterHead n="I" id="ww-ch-wizards" title="Choose your wizard">
-            Four wizards, one each: once a wizard is locked in, nobody else can pick them.
-            Every wizard has a free basic attack, three abilities that cost energy, and an
-            ultimate that charges with a gold bar.
+            Seven wizards, one each: once a wizard is locked in, nobody else can pick
+            them. Every wizard has a free basic attack, three abilities that cost energy,
+            and an ultimate that charges with a gold bar.
           </ChapterHead>
           <div className="ww-book">
             <SpellBook />
           </div>
           <p className="ww-aside">
             Elements bump into each other on the floor, too: fire melts an ice patch, and
-            mud puts a flame out.
+            mud puts a flame out. Take enough hits and your robe and hat start to rip.
           </p>
         </section>
 
@@ -226,8 +245,10 @@ export default function WizardWarsPage({ project }: GamePageProps) {
             </div>
           </div>
           <p className="ww-aside">
-            Matches are best of 1, 3 or 5 rounds, with a scoreboard in between. When it is
-            over, everyone stays joined, so a rematch is one press of Start.
+            Matches are best of 1, 3 or 5 rounds, with a scoreboard in between. Knock
+            everyone out, or play King of the Rune: first to 20 seconds alone in the
+            circle takes the round. When it is over, everyone stays joined, so a rematch
+            is one press of Start.
           </p>
         </section>
 

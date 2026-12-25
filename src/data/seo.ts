@@ -62,7 +62,7 @@ export const gameSeo: Record<string, GameSeo> = {
     title: "DrawFight – Free Fighting Game Made of Kids' Drawings",
     description:
       "A Smash-style fighting game where every fighter is a kid's drawing. Free for " +
-      'Windows and Linux, for 1 to 4 players with controllers or the keyboard.',
+      'Windows and Linux, for 1 to 4 players on one screen or online.',
     image: { width: 1200, height: 675, alt: 'The DrawFight title screen.' },
     genre: ['Fighting', 'Platform fighter'],
     platforms: ['Windows', 'Linux'],
@@ -110,8 +110,8 @@ export const gameSeo: Record<string, GameSeo> = {
     name: 'Wizard Wars',
     title: 'Wizard Wars – 4-Player Wizard Battle Game',
     description:
-      'Fire, frost, earth or lightning: a wizard battle arena for up to four players. ' +
-      'Coming soon.',
+      'Seven wizards, 35 spells and six arenas: a wizard battle game for up to four ' +
+      'players on one screen. Coming soon.',
     image: { width: 1200, height: 750, alt: 'The Wizard Wars title screen.' },
     genre: ['Party', 'Battle arena'],
     platforms: ['Windows', 'Linux'],

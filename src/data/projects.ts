@@ -26,8 +26,8 @@ import tohmWorldMap from '../assets/projects/the-last-wizard-survivors/world-map
 import tohmLevelUp from '../assets/projects/the-last-wizard-survivors/level-up.jpg'
 import wwTitleScreen from '../assets/projects/wizard-wars/title-screen.jpg'
 import wwWoodlandBattle from '../assets/projects/wizard-wars/woodland-battle.jpg'
-import wwMeteorStorm from '../assets/projects/wizard-wars/meteor-storm.jpg'
-import wwFrostTundra from '../assets/projects/wizard-wars/frost-tundra.jpg'
+import wwSwampUltimates from '../assets/projects/wizard-wars/swamp-ultimates.jpg'
+import wwKingOfTheRune from '../assets/projects/wizard-wars/king-of-the-rune.jpg'
 import wwCharacterSelect from '../assets/projects/wizard-wars/character-select.jpg'
 import tfwsTitleScreen from '../assets/projects/the-farther-we-stray/title-screen.jpg'
 import tfwsLanternRow from '../assets/projects/the-farther-we-stray/lantern-row.jpg'
@@ -114,12 +114,12 @@ export const projects: Project[] = [
       repo: 'DrawFight',
       downloadable: true,
       platform: 'Windows and Linux',
-      players: '1–4 players, local',
+      players: '1–4 players, local or online',
       feature: {
         title: 'Be in the game!',
         text:
-          'Draw your own fighter on paper, snap a photo and send it in. Fighters sent in ' +
-          'can end up in DrawFight: Triguy got in that way.',
+          'Draw your own fighter on paper, snap a photo and send it in, or draw one in the ' +
+          'game itself. Fighters sent in can end up in DrawFight: Triguy got in that way.',
         href: '/draw',
         label: 'Submit your fighter',
         emoji: '✏️',
@@ -133,9 +133,10 @@ export const projects: Project[] = [
           'joints, so if a limb is lumpy, the limb is lumpy in the game. Every fighter rigs ' +
           'to one shared skeleton, so a new drawing is an afternoon of work, not a week.',
         'Smash-style percent, knockback and stocks, 17 moves per fighter, seven stages, and ' +
-          'thirty art-supply items, from a giant pencil to a glitter bomb. Up to four players ' +
-          'with Xbox pads or the keyboard, in teams or every fighter for themselves, against ' +
-          'the computer on Easy, Medium or Hard, or through a story for every fighter.',
+          'thirty art-supply items, from a giant pencil to a glitter bomb. Up to four players, ' +
+          'in teams or every fighter for themselves, against the computer on Easy, Medium or ' +
+          'Hard, or through a story for every fighter. Play on one screen, or start a game ' +
+          'online and share its room code.',
       ],
     },
     callsToAction: [
@@ -358,8 +359,8 @@ export const projects: Project[] = [
     name: 'Wizard Wars',
     tagline: 'A wizard battle arena for up to four players.',
     description:
-      'Fire, frost, earth or lightning: be the last wizard standing, or team up in ' +
-      'Green vs Pink.',
+      'Seven wizards, from fire and frost to shadow and wind: be the last one standing, ' +
+      'team up in Gold vs Pink, or hold the rune.',
     tech: ['Godot 4.5', 'C#', '.NET 9'],
     repoUrl: 'https://github.com/eclancy/WizardWars',
     game: {
@@ -367,12 +368,14 @@ export const projects: Project[] = [
       platform: 'Windows and Linux',
       players: '1–4 players, local',
       about: [
-        'Pick a wizard of fire, frost, earth or electricity and fight to be the last one ' +
-          'standing, or team up in Green vs Pink. Playing alone? You face a computer wizard ' +
-          'on Easy, Normal or Hard.',
+        'Pick a wizard of fire, frost, earth, electricity, shadow, nature or wind and fight ' +
+          'to be the last one standing, or team up in Gold vs Pink. In King of the Rune, the ' +
+          'first to hold the glowing circle alone for 20 seconds takes the round. Playing ' +
+          'alone? You face a computer wizard on Easy, Normal or Hard.',
         'Each wizard has a free basic attack, three abilities and an ultimate that charges as ' +
-          'you fight. Everyone joins from Character Select with a controller, and player one ' +
-          'can use the keyboard.',
+          'you fight: burn the floor, freeze it, hide in smoke, root a rival to the spot or ' +
+          'blow them across the arena. Everyone joins from Character Select with a ' +
+          'controller, and player one can use the keyboard.',
       ],
     },
     callsToAction: [
@@ -388,20 +391,20 @@ export const projects: Project[] = [
         alt: 'Wizard Wars title screen: four cartoon wizards rise from an open spellbook',
       },
       {
+        src: wwSwampUltimates,
+        alt: 'Four ultimates at once in the Swamp: whirling wind, a circle of night, thorny vines and a sheet of frost',
+      },
+      {
         src: wwWoodlandBattle,
-        alt: 'Four wizards battle in the Woodland arena, one frozen in ice, one crackling with lightning',
+        alt: 'A battle in the Woodland: the Wind Wizard is frozen in an ice block inside a ring of fire',
       },
       {
-        src: wwMeteorStorm,
-        alt: 'A Meteor Storm ultimate explodes on the Storm Plateau beside lightning rods and an earthquake ring',
-      },
-      {
-        src: wwFrostTundra,
-        alt: 'A battle on the Frost Tundra stage with an ice patch, a mud patch and flames',
+        src: wwKingOfTheRune,
+        alt: 'King of the Rune on the Storm Plateau: the Earth Wizard holds the glowing circle as the ground cracks around him',
       },
       {
         src: wwCharacterSelect,
-        alt: 'Character Select with four players joined and their wizards locked in',
+        alt: 'Character Select: all seven wizards along the top, with four players locked in below',
       },
     ],
   },

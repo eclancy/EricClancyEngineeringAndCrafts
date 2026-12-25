@@ -1,6 +1,6 @@
 import type { Wizard } from './wizards'
 
-// A little element badge: flame, snowflake, rock or bolt, drawn chunky with a dark outline.
+// A little element badge: flame, snowflake, rock, bolt, moon, leaf or swirl, drawn chunky with a dark outline.
 export function Glyph({ id, className = '' }: { id: Wizard['id']; className?: string }) {
   return (
     <svg
@@ -41,6 +41,41 @@ export function Glyph({ id, className = '' }: { id: Wizard['id']; className?: st
           strokeWidth="1.8"
           strokeLinejoin="round"
         />
+      )}
+      {id === 'shadow' && (
+        <path
+          d="M15 3a9.5 9.5 0 1 0 6 13.5A8 8 0 0 1 15 3z"
+          fill="#8f8aa8"
+          stroke="#2b1a10"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      )}
+      {id === 'nature' && (
+        <>
+          <path
+            d="M4 20C3 9 9 3 21 3c0 12-6 18-17 17z"
+            fill="#5cc244"
+            stroke="#2b1a10"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="M4 20L15 9" stroke="#2b1a10" strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      )}
+      {id === 'wind' && (
+        <g fill="none" strokeLinecap="round">
+          <path
+            d="M2 9h12a3 3 0 1 0-3-3M2 13h17a3 3 0 1 1-3 3M2 17h8a2.5 2.5 0 1 1-2.5 2.5"
+            stroke="#2b1a10"
+            strokeWidth="3.6"
+          />
+          <path
+            d="M2 9h12a3 3 0 1 0-3-3M2 13h17a3 3 0 1 1-3 3M2 17h8a2.5 2.5 0 1 1-2.5 2.5"
+            stroke="#7fe8cf"
+            strokeWidth="1.6"
+          />
+        </g>
       )}
     </svg>
   )
