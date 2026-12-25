@@ -33,10 +33,10 @@ const person = {
 }
 
 export const homeSeo: PageSeo = {
-  title: 'Eric Clancy – Full-Stack Developer & Game Maker | ECEC',
+  title: 'Eric Clancy – AI Solution Architect & Game Maker | ECEC',
   description:
-    'Eric Clancy is a full-stack developer and technical lead who builds with AI. See ' +
-    'his games, from DrawFight to Crosshex.',
+    'Eric Clancy is an AI solution architect and full-stack developer. See his work ' +
+    'and his games, from DrawFight to Crosshex.',
 }
 
 export const homeStructuredData = [
@@ -50,7 +50,7 @@ export const homeStructuredData = [
   {
     '@context': 'https://schema.org',
     ...person,
-    jobTitle: 'Full Stack Developer, Technical Lead & AI Specialist',
+    jobTitle: 'AI Solution Architect',
     email: 'mailto:eric@ecec.dev',
     sameAs: ['https://github.com/eclancy', 'https://www.linkedin.com/in/ericclancy/'],
   },

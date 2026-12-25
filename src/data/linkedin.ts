@@ -25,15 +25,16 @@ export interface Profile {
 
 // Curated by hand from Eric's own LinkedIn content (pasted directly, never
 // scraped — LinkedIn's ToS prohibits automated scraping) and, for the jobs,
-// from Eric's own résumé. Update via the content-updater agent when role/skills
-// change.
+// from Eric's own résumé; the current title is newer than the résumé and came from
+// Eric in December 2026. Update via the content-updater agent when role/skills change.
 export const profile: Profile = {
   name: 'Eric Clancy',
-  headline: 'Full Stack Developer, Technical Lead, & AI Specialist',
+  headline: 'AI Solution Architect & Full Stack Developer',
   summary:
-    'Full-stack developer who builds end-to-end with AI as a core part of the ' +
-    'workflow, across web apps, games, and the infrastructure that deploys ' +
-    'them. Comfortable owning a project from architecture through production.',
+    'AI solution architect and full-stack developer who builds end-to-end with AI ' +
+    'as a core part of the workflow, across web apps, games, and the infrastructure ' +
+    'that deploys them. Comfortable owning a project from architecture through ' +
+    'production.',
   skills: [
     {
       title: 'JavaScript + TypeScript',
@@ -80,7 +81,7 @@ export const profile: Profile = {
   jobs: [
     {
       company: 'Booz Allen Hamilton',
-      role: 'Full Stack Developer',
+      role: 'AI Solution Architect, previously Full Stack Developer',
       from: '2021',
       to: 'now',
       summary:
