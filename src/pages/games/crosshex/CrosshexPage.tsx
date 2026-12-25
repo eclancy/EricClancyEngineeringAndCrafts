@@ -17,9 +17,9 @@ const clips = [
   {
     name: 'stars',
     title: 'Lyra takes aim',
-    text: 'The lance from the hip, then a long look through the staff, then a step up onto the air.',
+    text: 'The lance from the hip, a long look through the staff, a step up onto the air, and a small dark star.',
     label:
-      'Gameplay, seen from the star wizard’s eyes: in a courtyard at dusk she fires from a golden lyre staff, then looks through it as rings close around a skeletal wizard, and hops into the air.',
+      'Gameplay, seen from the star wizard’s eyes: in a courtyard at dusk she fires from a golden lyre staff, then looks through it as rings close around a skeletal wizard, hops into the air and throws a small dark star that drags at everything near it.',
   },
 ]
 
