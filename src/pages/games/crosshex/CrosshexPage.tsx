@@ -28,6 +28,20 @@ const clips = [
     label:
       'Gameplay, seen from the star wizard’s eyes: in a courtyard at dusk she fires from a golden lyre staff, then looks through it as rings close around a skeletal wizard, hops into the air and throws a small dark star that drags at everything near it.',
   },
+  {
+    name: 'march',
+    title: 'Golem March on the Sunscar',
+    text: 'The golem follows whoever stands beside it. Brynja freezes everyone else, and it walks with us.',
+    label:
+      'Gameplay, seen from the storm wizard’s eyes: a blizzard breaks over a red desert canyon, two rivals are knocked out, and a huge stone golem starts to walk with the team.',
+  },
+  {
+    name: 'story',
+    title: 'The Thirteenth Night',
+    text: 'Something has its mouth on the roots of the great tree. Wren wakes an old friend to see to it.',
+    label:
+      'Gameplay from the story, seen from the beast wizard’s eyes: inside a giant hollow tree, a party of wizards fights creatures of tangled root, and a green spirit beast joins them.',
+  },
 ]
 
 const facts: [string, string][] = [

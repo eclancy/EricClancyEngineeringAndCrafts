@@ -10,6 +10,8 @@ import cxPlate from '../assets/projects/crosshex/emberforge-plate.jpg'
 import cxRune from '../assets/projects/crosshex/rune-awakens.jpg'
 import cxFarSight from '../assets/projects/crosshex/far-sight.jpg'
 import cxGravityWell from '../assets/projects/crosshex/gravity-well.jpg'
+import cxGolem from '../assets/projects/crosshex/golem-march.jpg'
+import cxStory from '../assets/projects/crosshex/thirteenth-night.jpg'
 import dpCuddle from '../assets/projects/drawpets/cuddle.jpg'
 import dpHome from '../assets/projects/drawpets/home.jpg'
 import dpDrawHead from '../assets/projects/drawpets/draw-head.jpg'
@@ -218,6 +220,14 @@ export const projects: Project[] = [
       {
         src: cxRune,
         alt: 'Emberforge from the air: the rune awakens in gold beside a pool of lava as fireballs fall',
+      },
+      {
+        src: cxGolem,
+        alt: 'Golem March on the Sunscar: a huge mossy stone golem walks beside Brynja through a red desert canyon, seen from Tesk’s eyes',
+      },
+      {
+        src: cxStory,
+        alt: 'The Thirteenth Night: inside the hollow tree Wren calls the Great Beast, while Grumbold says his cousin lives on that root',
       },
     ],
   },
