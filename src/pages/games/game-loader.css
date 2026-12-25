@@ -51,6 +51,30 @@
   }
 }
 
+/* Crosshex: the cover's midnight violet and the glowing eight-sided crosshair, turning. */
+.gl-crosshex {
+  background: #0c0524;
+  color: #f0ebff;
+  font-family: Bahnschrift, 'Arial Narrow', 'Segoe UI', sans-serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.gl-cx-sight {
+  width: 92px;
+  fill: none;
+  stroke: #fff4d6;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 6px #ff7a1a);
+  animation: gl-cx-turn 2.4s steps(8) infinite;
+}
+
+@keyframes gl-cx-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* DrawPets: cream paper and three hearts bouncing in turn. */
 .gl-drawpets {
   background-color: #fbf6ea;

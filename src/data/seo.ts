@@ -36,7 +36,7 @@ export const homeSeo: PageSeo = {
   title: 'Eric Clancy – Full-Stack Developer & Game Maker | ECEC',
   description:
     'Eric Clancy is a full-stack developer and technical lead who builds with AI. See ' +
-    'his games, from DrawFight to The Farther We Stray.',
+    'his games, from DrawFight to Crosshex.',
 }
 
 export const homeStructuredData = [
@@ -68,6 +68,17 @@ export const gameSeo: Record<string, GameSeo> = {
     platforms: ['Windows', 'Linux'],
     players: { min: 1, max: 4 },
     free: true,
+  },
+  crosshex: {
+    name: 'Crosshex',
+    title: 'Crosshex – First-Person Wizard Duelling Game',
+    description:
+      'Eleven wizards, five spells each and a crosshair. Duel, hold the rune or play the ' +
+      'story with friends, for 1 to 8 players. Coming soon.',
+    image: { width: 1200, height: 675, alt: 'The Crosshex cover art.' },
+    genre: ['First-person shooter', 'Action'],
+    platforms: ['Windows'],
+    players: { min: 1, max: 8 },
   },
   drawpets: {
     name: 'DrawPets',

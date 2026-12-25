@@ -4,6 +4,9 @@ import dfRooftops from '../assets/projects/drawfight/rooftops.jpg'
 import dfLaser from '../assets/projects/drawfight/laser.jpg'
 import dfBigShow from '../assets/projects/drawfight/big-show.jpg'
 import dfCharacterSelect from '../assets/projects/drawfight/character-select.jpg'
+import cxCover from '../assets/projects/crosshex/cover.jpg'
+import cxEmberforge from '../assets/projects/crosshex/emberforge.jpg'
+import cxPlate from '../assets/projects/crosshex/emberforge-plate.jpg'
 import dpCuddle from '../assets/projects/drawpets/cuddle.jpg'
 import dpHome from '../assets/projects/drawpets/home.jpg'
 import dpDrawHead from '../assets/projects/drawpets/draw-head.jpg'
@@ -161,6 +164,45 @@ export const projects: Project[] = [
       {
         src: dfPoses,
         alt: 'One DrawFight stick figure shown in ten animation poses',
+      },
+    ],
+  },
+  {
+    id: 'crosshex',
+    name: 'Crosshex',
+    tagline: 'First-person wizard duels.',
+    description:
+      'Eleven wizards, each with a staff, five spells and a rule of their own. Settle it ' +
+      'on eleven maps, or play the story with up to three friends.',
+    tech: ['Godot 4.5', 'C#', '.NET 9'],
+    game: {
+      repo: 'Crosshex',
+      players: '1–8 players, on one network or online',
+      platform: 'Windows',
+      about: [
+        'You see it through the wizard’s own eyes: staff in one hand, trouble in the other. ' +
+          'Fly over the forge as Brandt, hold a wall of ice in front of your friends as ' +
+          'Brynja, or lay constellations to walk people into as Lyra.',
+        'Most spells can be bent two ways, so that one thing gets better and another worse, ' +
+          'and every wizard has other spells to put on the same buttons. You earn them by ' +
+          'playing.',
+        'Play alone against the computer, or host a match and send your friends a code. An ' +
+          'early build: the numbers are still moving, and the story is a first draft.',
+      ],
+    },
+    callsToAction: [{ href: '/games/crosshex', label: 'See Crosshex', emoji: '🎮' }],
+    images: [
+      {
+        src: cxCover,
+        alt: 'Crosshex cover art: Lyra aims through a golden lyre-shaped crosshair, with Brandt flying on fire and Tesk throwing lightning behind the gold logo',
+      },
+      {
+        src: cxEmberforge,
+        alt: 'Seen from the fire wizard’s eyes: a flaming staff and a fireball in hand, above an iron plate hung on chains over lava with wizards fighting on it',
+      },
+      {
+        src: cxPlate,
+        alt: 'A close fight at Emberforge: fireballs and a green beam crossing as an enemy necromancer and a shadow wizard trade blows',
       },
     ],
   },

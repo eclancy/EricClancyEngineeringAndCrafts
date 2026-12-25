@@ -8,6 +8,7 @@ type PageModule = { default: ComponentType<GamePageProps> }
 // already downloaded by the time the click lands. import() caches, so prefetching twice is free.
 export const gamePageLoaders: Record<string, () => Promise<PageModule>> = {
   drawfight: () => import('./drawfight/DrawFightPage'),
+  crosshex: () => import('./crosshex/CrosshexPage'),
   drawpets: () => import('./drawpets/DrawPetsPage'),
   'the-last-wizard-survivors': () =>
     import('./the-last-wizard-survivors/TheLastWizardSurvivorsPage'),

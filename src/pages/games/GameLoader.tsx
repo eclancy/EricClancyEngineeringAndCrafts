@@ -13,6 +13,15 @@ const loaders: Record<string, { caption: string; art: ReactNode }> = {
       </svg>
     ),
   },
+  crosshex: {
+    caption: 'Waking the well…',
+    art: (
+      <svg viewBox="0 0 120 120" className="gl-cx-sight" aria-hidden="true">
+        <polygon points="42,14 78,14 106,42 106,78 78,106 42,106 14,78 14,42" />
+        <path d="M60 4v24M60 92v24M4 60h24M92 60h24" />
+      </svg>
+    ),
+  },
   drawpets: {
     caption: 'Waking up the pets…',
     art: (

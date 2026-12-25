@@ -38,6 +38,7 @@ const POLL_MS = Number(process.env.POLL_MINUTES || 10) * 60_000
 // Keep in step with the `game` entries in src/data/projects.ts.
 const GAMES = {
   drawfight: { name: 'DrawFight', repo: 'DrawFight' },
+  crosshex: { name: 'Crosshex', repo: 'Crosshex' },
   drawpets: { name: 'DrawPets', repo: 'DrawPets' },
   'the-last-wizard-survivors': {
     name: 'The Last Wizard: Survivors',
