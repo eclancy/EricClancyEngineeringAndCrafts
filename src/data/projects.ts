@@ -7,6 +7,9 @@ import dfCharacterSelect from '../assets/projects/drawfight/character-select.jpg
 import cxCover from '../assets/projects/crosshex/cover.jpg'
 import cxEmberforge from '../assets/projects/crosshex/emberforge.jpg'
 import cxPlate from '../assets/projects/crosshex/emberforge-plate.jpg'
+import cxRune from '../assets/projects/crosshex/rune-awakens.jpg'
+import cxFarSight from '../assets/projects/crosshex/far-sight.jpg'
+import cxGravityWell from '../assets/projects/crosshex/gravity-well.jpg'
 import dpCuddle from '../assets/projects/drawpets/cuddle.jpg'
 import dpHome from '../assets/projects/drawpets/home.jpg'
 import dpDrawHead from '../assets/projects/drawpets/draw-head.jpg'
@@ -203,6 +206,18 @@ export const projects: Project[] = [
       {
         src: cxPlate,
         alt: 'A close fight at Emberforge: fireballs and a green beam crossing as an enemy necromancer and a shadow wizard trade blows',
+      },
+      {
+        src: cxFarSight,
+        alt: 'Looking through Lyra’s golden lyre staff: three rings close around Ambrose, a skeletal wizard in a top hat',
+      },
+      {
+        src: cxGravityWell,
+        alt: 'Moonwell Court at dusk: Lyra’s Gravity Well, a small dark star, pulls streaks of light in around Ambrose',
+      },
+      {
+        src: cxRune,
+        alt: 'Emberforge from the air: the rune awakens in gold beside a pool of lava as fireballs fall',
       },
     ],
   },

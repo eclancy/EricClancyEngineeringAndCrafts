@@ -15,6 +15,13 @@ import './crosshex.css'
 
 const clips = [
   {
+    name: 'clash',
+    title: 'Rune Clash at Emberforge',
+    text: 'The rune wakes. Brandt stays in the air, and rains fire on whoever goes to stand on it.',
+    label:
+      'Gameplay, seen from the fire wizard’s eyes: hovering over a forge among chains and pools of lava, throwing fireballs down as a great rune lights up below.',
+  },
+  {
     name: 'stars',
     title: 'Lyra takes aim',
     text: 'The lance from the hip, a long look through the staff, a step up onto the air, and a small dark star.',
