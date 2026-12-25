@@ -68,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 target: '_blank',
                 rel: 'noreferrer noopener',
               })}
-              className="ecec-cta group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-3.5 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-300"
+              className="ecec-cta group flex items-center justify-center gap-1.5 text-center rounded-xl px-3 py-3.5 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-300"
             >
               {cta.emoji && (
                 <span aria-hidden="true" className="ecec-cta-emoji text-xl">
