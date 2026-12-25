@@ -90,26 +90,17 @@ const PAD: [string, string][] = [
   ['LB', 'Taunt. Does nothing but show off'],
 ]
 
-const KEYS = {
-  p1: [
-    ['arrows', 'move'],
-    ['A', 'jump'],
-    ['Q', 'attack'],
-    ['W', 'special'],
-    ['S', 'block'],
-    ['D', 'grab'],
-    ['E', 'taunt'],
-  ],
-  p2: [
-    ['8 4 5 6', 'move'],
-    ['1', 'jump'],
-    ['2', 'attack'],
-    ['3', 'special'],
-    ['0', 'block'],
-    ['9', 'grab'],
-    ['7', 'taunt'],
-  ],
-}
+// The game's own list (Options > Controls, ControlsScreen.cs): one player on the keyboard and mouse.
+const KEYS: [string, string][] = [
+  ['W A S D or arrows', 'Move. Tap a way and attack for a smash'],
+  ['Space', 'Jump, and jump again in the air. S and Space drops through a platform'],
+  ['Left click or J', 'Attack'],
+  ['Right click or K', 'Special, with a direction for all four'],
+  ['Shift or L', 'Block behind a shield'],
+  ['E or middle click', 'Grab'],
+  ['Q', 'Taunt'],
+  ['Enter or Escape', 'Pause'],
+]
 
 export default function DrawFightPage({ project }: GamePageProps) {
   const { game } = project
@@ -306,9 +297,13 @@ export default function DrawFightPage({ project }: GamePageProps) {
                 <li>A story for every fighter</li>
                 <li>7 stages, from the Fridge Door to the Big Show</li>
                 <li>30 art-supply items</li>
+                <li>Online play: share a room code, up to four computers</li>
+                <li>A boss fight against giant DoomBot, everyone together</li>
+                <li>Training, targets and doodle brawl</li>
+                <li>30 achievements, some with a new skin</li>
                 <li>Draw your own fighter or stage, in the game</li>
                 <li>Computer players: Easy, Medium, Hard</li>
-                <li>Xbox pads or the keyboard</li>
+                <li>Xbox pads, or a keyboard and mouse</li>
               </ul>
             </aside>
           </div>
@@ -372,21 +367,18 @@ export default function DrawFightPage({ project }: GamePageProps) {
               </dl>
             </div>
             <div className="df-index">
-              <h3>On one keyboard</h3>
-              {(['p1', 'p2'] as const).map((p) => (
-                <div key={p} className="df-keys">
-                  <h4>{p === 'p1' ? 'Player 1' : 'Player 2, on the number pad'}</h4>
-                  <ul>
-                    {KEYS[p].map(([key, what]) => (
-                      <li key={key}>
-                        <kbd>{key}</kbd> {what}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <h3>With a keyboard and mouse</h3>
+              <dl className="df-pad">
+                {KEYS.map(([key, what]) => (
+                  <div key={key}>
+                    <dt>{key}</dt>
+                    <dd>{what}</dd>
+                  </div>
+                ))}
+              </dl>
               <p className="df-small">
-                The mouse only does anything on the drawing screens.
+                One player gets the keyboard. Everyone else picks up a pad, or joins from
+                their own computer online.
               </p>
             </div>
           </div>

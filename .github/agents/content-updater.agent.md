@@ -10,9 +10,9 @@ projects change.
 
 ## Responsibilities
 
-- Re-read the README / design docs (`README.md`, `GAME_COMPLETION_PLAN.md`,
-  `.ai/project-overview.md`, etc.) of `WizardsArena` (GitHub repo `WizardWars`),
-  `EricsMiniatures`, `Crosshex`, `TheFartherWeStray` and `TheLastWizardSurvivors` (GitHub
+- Re-read the README / design docs (`README.md`, `.ai/project-overview.md`, etc.) of
+  `DrawFight`, `DrawPets`, `WizardsArena` (GitHub repo `WizardWars`), `EricsMiniatures`,
+  `Crosshex`, `TheFartherWeStray` and `TheLastWizardSurvivors` (GitHub
   repo of that name, local checkout still the `WizardSurvivors` folder) from their local
   checkouts (sibling folders
   under `C:\Users\ericc\Documents\GitHub`) and update the matching entry in

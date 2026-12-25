@@ -10,7 +10,10 @@ const GITHUB_ROOT = 'C:\\Users\\ericc\\Documents\\GitHub'
 
 const sources = [
   { id: 'drawfight', dir: 'DrawFight', file: 'README.md' },
-  { id: 'wizard-wars', dir: 'WizardsArena', file: 'GAME_COMPLETION_PLAN.md' },
+  { id: 'crosshex', dir: 'Crosshex', file: 'README.md' },
+  { id: 'drawpets', dir: 'DrawPets', file: 'README.md' },
+  { id: 'wizard-wars', dir: ['WizardsArena', 'WizardWars'], file: 'README.md' },
+  { id: 'the-farther-we-stray', dir: 'TheFartherWeStray', file: 'README.md' },
   { id: 'erics-miniatures', dir: 'EricsMiniatures', file: 'README.md' },
   // The local checkout kept its first folder name through both of the game's renames (renaming
   // it would break every worktree), so look for the newest name first and fall back to older.
