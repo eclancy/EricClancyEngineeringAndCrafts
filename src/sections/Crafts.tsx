@@ -1,8 +1,8 @@
-import { isGame, projects } from '../data/projects'
+import { projects } from '../data/projects'
 import { AnimatedEmoji } from '../components/AnimatedEmoji'
 import { ProjectCard } from '../components/ProjectCard'
 
-// Everything that isn't a game: the miniatures site, for now.
+// Everything that isn't a game or one of the site's own projects: the miniatures site, for now.
 export function Crafts() {
   return (
     <section
@@ -16,7 +16,7 @@ export function Crafts() {
       </h2>
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects
-          .filter((project) => !isGame(project))
+          .filter((project) => !project.game && !project.sitePath)
           .map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
