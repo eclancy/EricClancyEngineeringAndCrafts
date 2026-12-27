@@ -16,7 +16,7 @@ const POOL = [
   'scorching_ray',
 ]
 const XP_STEPS = [3, 6, 10, 15, 21, 28]
-const ART = '/games/the-last-wizard-survivors/sprites/'
+const ART = '/games/the-last-wizard-survivors/v2/sprites/'
 
 type Phase = 'ready' | 'playing' | 'levelup' | 'paused' | 'won' | 'lost'
 type Kind = 'runner' | 'wolf' | 'wisp' | 'hexer'
@@ -967,8 +967,8 @@ export function SurviveDemo() {
               {best > 0 && phase === 'won' ? ` · best ${best}` : ''}
             </p>
             <p className="tohm-demo__how tohm-demo__how--small">
-              The real thing runs fifteen minutes, with thirty spells and a boss at the
-              end.
+              The real thing runs fifteen minutes, with forty-five spells and a boss at
+              the end.
             </p>
             <button type="button" className="tohm-btn tohm-btn--gold" onClick={start}>
               Again
