@@ -43,6 +43,15 @@ const loaders: Record<string, { caption: string; art: ReactNode }> = {
       </span>
     ),
   },
+  crosshex: {
+    caption: 'Drawing up from the well\u2026',
+    art: (
+      <svg viewBox="-50 -50 100 100" className="gl-ch-hex" aria-hidden="true">
+        <path d="M-15-36H15L36-15V15L15 36H-15L-36 15V-15Z" />
+        <path d="M0-46V-22M0 22V46M-46 0H-22M22 0H46" />
+      </svg>
+    ),
+  },
 }
 
 export function GameLoader({ id, name }: { id: string; name: string }) {

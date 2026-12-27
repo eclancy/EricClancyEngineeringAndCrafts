@@ -1,0 +1,1579 @@
+/* Crosshex: the page is made of what the game's own menus are made of. Dark twill hangings with
+   brass corners and gold stitches, slanted straps of purple hide, hammered gold for whatever is
+   chosen, linen for what is said, and the dusk over Moonwell Court behind it all. The cloth is
+   the game's: art/*.jpg are swatches from its weaver, half grey, laid on with overlay. */
+
+.ch {
+  --night: #120e26;
+  --dusk: #2a1650;
+  --twill: #211c36;
+  --hide: #3d3670;
+  --gold: #ffb52e;
+  --pale-gold: #ffd982;
+  --thread: #dbb875;
+  --orange: #ff9e26;
+  --violet: #b67bff;
+  --magenta: #ff3fd0;
+  --ink: #f4f0ff;
+  --dim: #bdb5d9;
+  --linen: #ece3cd;
+  --slant: -9deg;
+  --display: 'Barlow Condensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--ink);
+  font-family: 'Barlow', 'Bahnschrift', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.ch *,
+.ch *::before,
+.ch *::after {
+  box-sizing: border-box;
+}
+
+.ch :where(h1, h2, h3, h4, p, ul, dl, dd, figure, blockquote, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+.ch :where(fieldset) {
+  border: 0;
+  min-width: 0;
+}
+
+.ch :where(ul) {
+  list-style: none;
+}
+
+.ch :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ch :where(h2, h3, h4) {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ch :is(a, button, input, select, canvas):focus-visible,
+.ch label:focus-within:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.ch :where(kbd) {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.95em;
+  color: var(--orange);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ch-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ch-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: #1a1204;
+  font-weight: 600;
+}
+
+.ch-skip:focus {
+  top: 12px;
+}
+
+/* ---------- Straps: every button ---------- */
+
+.ch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 46px;
+  padding: 8px 24px;
+  border: 2px solid #57508f;
+  border-bottom-color: #1c1838;
+  border-radius: 0;
+  background: var(--hide) url('/games/crosshex/art/hide.jpg') 0 0 / 200px;
+  background-blend-mode: overlay;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skewX(var(--slant));
+  box-shadow: 0 4px 0 #0a0818;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+
+.ch-btn::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  border: dashed rgb(219 184 117 / 0.5);
+  border-width: 1.5px 0;
+  pointer-events: none;
+}
+
+.ch-btn:hover {
+  filter: brightness(1.2);
+}
+
+.ch-btn:active {
+  transform: skewX(var(--slant)) translateY(3px);
+}
+
+.ch-btn[aria-pressed='true'],
+.ch-btn:has(:checked),
+.ch-btn--gold {
+  border-color: #ffe0a0 #8a5208 #8a5208 #ffe0a0;
+  background-color: var(--gold);
+  background-image: url('/games/crosshex/art/hammered.jpg');
+  color: #1d1303;
+}
+
+.ch-btn[aria-pressed='true']::before,
+.ch-btn:has(:checked)::before,
+.ch-btn--gold::before {
+  display: none;
+}
+
+.ch-btn--big {
+  min-height: 62px;
+  padding: 10px 38px;
+  font-size: 1.7rem;
+}
+
+p.ch-btn,
+p.ch-btn:hover,
+p.ch-btn:active {
+  cursor: default;
+  filter: none;
+  transform: skewX(var(--slant));
+}
+
+/* ---------- Hangings: every panel ---------- */
+
+.ch-panel {
+  position: relative;
+  padding: clamp(26px, 3.4vw, 44px);
+  border: 2px solid #4b4569;
+  background: var(--twill) url('/games/crosshex/art/twill.jpg') 0 0 / 230px;
+  background-blend-mode: overlay;
+  box-shadow: 0 14px 40px rgb(5 2 16 / 0.6);
+}
+
+.ch-panel > * {
+  position: relative;
+}
+
+.ch-panel::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1.5px dashed rgb(219 184 117 / 0.55);
+  pointer-events: none;
+}
+
+.ch-panel::after {
+  --c: 26px;
+  --brass: #e3ab45 0 calc(50% - 2px), #6e4510 calc(50% - 2px) 50%, transparent 50%;
+  content: '';
+  position: absolute;
+  inset: -5px;
+  background:
+    linear-gradient(135deg, var(--brass)) 0 0 / var(--c) var(--c),
+    linear-gradient(225deg, var(--brass)) 100% 0 / var(--c) var(--c),
+    linear-gradient(45deg, var(--brass)) 0 100% / var(--c) var(--c),
+    linear-gradient(315deg, var(--brass)) 100% 100% / var(--c) var(--c);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Top ---------- */
+
+.ch-topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 48px);
+}
+
+.ch-topbar a {
+  padding: 6px 14px;
+  background: rgb(18 10 40 / 0.78);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transform: skewX(var(--slant));
+}
+
+.ch-topbar a:hover {
+  background: var(--gold);
+  color: #1d1303;
+}
+
+.ch-hero {
+  position: relative;
+  background: linear-gradient(#1c0a4a, #1c0a4a 40%, var(--night));
+}
+
+.ch-hero__art img {
+  width: 100%;
+  mask-image: linear-gradient(#000 84%, transparent);
+}
+
+.ch-hero__logo {
+  position: absolute;
+  left: clamp(16px, 2.2vw, 60px);
+  top: 16.5vw;
+  width: 27vw;
+}
+
+.ch-hero__logo img {
+  width: 100%;
+  filter: drop-shadow(0 6px 0 rgb(8 3 24 / 0.7));
+}
+
+.ch-hero__foot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px clamp(18px, 4vw, 48px) clamp(20px, 2.4vw, 32px);
+}
+
+.ch-hero__line {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.1vw, 3.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ch-hero__line {
+  margin-bottom: 14px;
+}
+
+.ch-hero__line em {
+  color: var(--gold);
+}
+
+.ch-hero__what {
+  color: var(--dim);
+  font-size: 1.2rem;
+}
+
+.ch-hero__do {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.ch-updates-link {
+  color: var(--pale-gold);
+}
+
+.ch-hero__facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--dim);
+}
+
+.ch-hero__facts li + li::before {
+  content: '·';
+  margin-right: 28px;
+  color: var(--orange);
+}
+
+/* ---------- Sections ---------- */
+
+.ch-section {
+  position: relative;
+  padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 48px);
+}
+
+.ch-section > * {
+  position: relative;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.ch-section--court,
+.ch-section--well,
+.ch-section--soon {
+  isolation: isolate;
+}
+
+.ch-section--court::before,
+.ch-section--well::before,
+.ch-section--soon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  max-width: none;
+  background: url('/games/crosshex/maps/court.jpg') center 30% / cover;
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+  opacity: 0.4;
+  filter: blur(3px);
+}
+
+.ch-section--well::before {
+  background-image: url('/games/crosshex/art/well-floor.jpg');
+  opacity: 0.38;
+}
+
+.ch-section--soon::before {
+  background-position: center 10%;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+
+.ch-section--dusk {
+  background: linear-gradient(transparent, var(--dusk) 22%, var(--dusk) 78%, transparent);
+}
+
+.ch-head {
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+}
+
+.ch-head h2 {
+  font-size: clamp(2.5rem, 5.6vw, 4.4rem);
+  text-shadow: 0 4px 0 rgb(8 3 24 / 0.75);
+}
+
+.ch-head p {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: #d8d1ee;
+  font-size: 1.15rem;
+}
+
+.ch-head em {
+  color: var(--gold);
+}
+
+/* ---------- The picking screen ---------- */
+
+.ch-roster {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 30px clamp(20px, 2.6vw, 38px);
+}
+
+.ch-stand {
+  position: relative;
+  min-height: 520px;
+}
+
+.ch-stand__poke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 4px solid var(--thread);
+  background: var(--who);
+  overflow: hidden;
+  cursor: pointer;
+  transform: skewX(-3deg);
+  box-shadow: 0 14px 40px rgb(5 2 16 / 0.6);
+}
+
+.ch-stand__poke img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: skewX(3deg) scale(1.09);
+  animation: ch-step-up 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@keyframes ch-step-up {
+  from {
+    transform: skewX(3deg) scale(1.16) translateY(2%);
+    filter: brightness(1.8);
+  }
+}
+
+.ch-bubble {
+  position: absolute;
+  left: -8px;
+  bottom: 34px;
+  max-width: min(88%, 380px);
+  border-left: 9px solid var(--gold);
+  background: var(--linen) url('/games/crosshex/art/linen.jpg') 0 0 / 180px;
+  background-blend-mode: overlay;
+  color: #1b1530;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.12;
+  transform: skewX(var(--slant));
+  box-shadow: 7px 8px 0 rgb(12 5 30 / 0.65);
+  animation: ch-say 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.ch-bubble {
+  padding: 14px 24px 15px 18px;
+}
+
+.ch-bubble::after {
+  content: '';
+  position: absolute;
+  left: 46%;
+  bottom: 100%;
+  width: 54px;
+  height: 34px;
+  margin-bottom: -1px;
+  background: var(--linen);
+  clip-path: polygon(0 100%, 60% 100%, 100% 0);
+}
+
+@keyframes ch-say {
+  from {
+    transform: skewX(var(--slant)) translateY(14px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+.ch-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.ch-sheet__head h3 {
+  color: var(--pale-gold);
+  font-size: clamp(2.8rem, 4.6vw, 3.8rem);
+}
+
+.ch-sheet__head p {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.ch-sheet__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin: 10px 0 12px;
+  color: #a79ed0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.ch-stars {
+  color: var(--pale-gold);
+}
+
+.ch-stars i {
+  color: #4e476f;
+  font-style: normal;
+}
+
+.ch-sheet__story {
+  color: var(--dim);
+}
+
+.ch-sheet__rules {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+
+.ch-sheet__rules dt {
+  color: var(--pale-gold);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ch-sheet__rules dd {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ch-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
+  margin: 0 6px 18px;
+}
+
+.ch-switch .ch-btn {
+  min-height: 44px;
+  font-size: 1.05rem;
+}
+
+.ch-spells {
+  display: grid;
+  gap: 13px;
+  min-height: 390px;
+  align-content: start;
+}
+
+.ch-spells li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 16px;
+}
+
+.ch-sign {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: url('/games/crosshex/art/signs.jpg') calc(var(--col) / 7 * 100%)
+    calc(var(--row) / 10 * 100%) / 800% 1100%;
+}
+
+.ch-spells h4 {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.ch-spells h4 kbd {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 1rem;
+}
+
+.ch-spells [data-ultimate] h4 {
+  color: var(--pale-gold);
+}
+
+.ch-ult {
+  margin-left: 6px;
+  color: var(--orange);
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.ch-spells p {
+  color: var(--dim);
+  font-size: 0.98rem;
+  line-height: 1.38;
+}
+
+.ch-cards {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 10px;
+  padding-inline: 10px;
+}
+
+.ch-card {
+  position: relative;
+  border: 3px solid #6f6991;
+  background: color-mix(in srgb, var(--who) 40%, #120e26);
+  cursor: pointer;
+  transform: skewX(-6deg);
+  transition:
+    transform 0.16s cubic-bezier(0.2, 1.3, 0.4, 1),
+    border-color 0.16s;
+}
+
+.ch-card:hover {
+  border-color: #fff;
+  transform: skewX(-6deg) translateY(-5px);
+}
+
+.ch-card:has(:checked) {
+  z-index: 1;
+  border-color: var(--gold);
+  box-shadow: 0 10px 26px rgb(5 2 16 / 0.7);
+  transform: skewX(-6deg) translateY(-10px) scale(1.09);
+}
+
+.ch-card input,
+.ch-modes input,
+.ch-nights input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ch-card__face {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+}
+
+.ch-card__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(6deg) scale(1.16);
+}
+
+.ch-card__name {
+  display: block;
+  padding: 5px 2px 6px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(0.85rem, 1.35vw, 1.15rem);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Cross your spells ---------- */
+
+.ch-demo__pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 26px);
+}
+
+.ch-demo__x {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.ch-pick {
+  --side: var(--you);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px 20px 8px 8px;
+  border: 2px solid var(--side);
+  background: rgb(18 12 40 / 0.86);
+  transform: skewX(-6deg);
+}
+
+.ch-pick--friend {
+  --side: var(--friend);
+}
+
+.ch-pick > * {
+  transform: skewX(6deg);
+}
+
+.ch-pick img {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid var(--side);
+}
+
+.ch-pick label {
+  display: block;
+  color: var(--dim);
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.ch-pick select {
+  max-width: 100%;
+  min-height: 34px;
+  padding: 0 24px 0 0;
+  border: 0;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--gold) 50%) right 7px center / 7px 7px
+      no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--gold) 50%) right 0 center / 7px 7px
+      no-repeat;
+  appearance: none;
+  color: #fff;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ch-pick select:disabled {
+  opacity: 1;
+  background-image: none;
+  cursor: default;
+}
+
+.ch-pick option {
+  background: #1c1735;
+  color: #fff;
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.ch-demo__what {
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.ch-demo__what {
+  margin: 16px 0 18px;
+}
+
+.ch-demo__what strong {
+  color: var(--you);
+}
+
+.ch-demo__stage {
+  position: relative;
+  max-width: 1060px;
+  margin-inline: auto;
+  border: 4px solid var(--thread);
+  background: #0a1024 url('/games/crosshex/art/well-floor.jpg') center / cover;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 18px 50px rgb(3 1 14 / 0.75);
+}
+
+.ch-demo__stage canvas {
+  scroll-margin: 14px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.ch-demo__stage canvas[data-playing] {
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.ch-demo__stage canvas:focus-visible {
+  outline: none;
+}
+
+.ch-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1rem, 3.2cqw, 1.9rem);
+  line-height: 1;
+  text-shadow: 0 2px 6px #000;
+}
+
+.ch-hud > * {
+  position: absolute;
+}
+
+.ch-hud__health {
+  left: 2.5cqw;
+  bottom: 2.5cqw;
+  width: 24cqw;
+}
+
+.ch-hud__health i {
+  display: block;
+  height: clamp(6px, 1.4cqw, 13px);
+  margin-top: 5px;
+  background: linear-gradient(
+      90deg,
+      #fff calc(var(--of) * 1%),
+      rgb(255 255 255 / 0.2) calc(var(--of) * 1%)
+    )
+    0 0;
+  mask-image: repeating-linear-gradient(90deg, #000 0 9%, transparent 9% 10%);
+  transform: skewX(-14deg);
+}
+
+.ch-hud__time {
+  top: 0;
+  left: 50%;
+  padding: 0.35em 1em;
+  background: rgb(14 10 32 / 0.85);
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-hud__score {
+  top: 2.2cqw;
+  right: 2.5cqw;
+  color: var(--gold);
+}
+
+.ch-hud__score small {
+  font-size: 0.6em;
+  text-transform: uppercase;
+}
+
+.ch-demo__veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(12px, 2.6cqw, 26px);
+  padding: 4cqw;
+  background: rgb(10 7 26 / 0.7);
+  text-align: center;
+}
+
+.ch-demo__veil h3 {
+  color: var(--pale-gold);
+  font-size: clamp(1.5rem, 5.6cqw, 3.4rem);
+}
+
+.ch-demo__veil p {
+  max-width: 54ch;
+  margin: 10px auto 0;
+  font-size: clamp(0.9rem, 2cqw, 1.15rem);
+  line-height: 1.42;
+}
+
+.ch-demo__sum {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.8cqw, 1.6rem);
+}
+
+.ch-demo__sum b {
+  color: var(--gold);
+}
+
+.ch-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .ch-mouse {
+    display: none;
+  }
+
+  .ch-touch {
+    display: inline;
+  }
+}
+
+.ch-demo__cross {
+  scroll-margin: 14px;
+  display: flex;
+  width: min(100%, 420px);
+  min-height: 58px;
+  margin: 20px auto 0;
+  font-size: 1.35rem;
+  touch-action: manipulation;
+}
+
+.ch-demo__cross:not(:disabled) {
+  border-color: var(--friend);
+  box-shadow:
+    0 4px 0 #0a0818,
+    0 0 24px color-mix(in srgb, var(--friend) 45%, transparent);
+}
+
+.ch-demo__cross:disabled {
+  color: #a49cc6;
+  cursor: default;
+}
+
+.ch-demo__cross::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--friend);
+  transform: scaleX(var(--ready));
+  transform-origin: 0 0;
+}
+
+.ch-demo__note {
+  max-width: 58ch;
+  color: var(--dim);
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.ch-demo__note {
+  margin: 20px auto 0;
+}
+
+/* ---------- The story ---------- */
+
+.ch-nights__chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.ch-nights legend {
+  width: 100%;
+  padding: 0 0 8px;
+  color: var(--orange);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ch-nights fieldset > div {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgb(219 184 117 / 0.5);
+}
+
+.ch-nights label {
+  position: relative;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.ch-moon {
+  display: block;
+  width: clamp(50px, 5.4vw, 70px);
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.ch-moon circle {
+  fill: #241c46;
+  stroke: #57508f;
+  stroke-width: 1.5;
+}
+
+.ch-moon path {
+  fill: #cfc9e6;
+}
+
+.ch-nights label:hover .ch-moon {
+  transform: scale(1.12);
+}
+
+.ch-nights :checked + .ch-moon {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 10px rgb(255 217 130 / 0.75));
+}
+
+.ch-nights :checked + .ch-moon circle {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.ch-nights :checked + .ch-moon path {
+  fill: #ffe9b8;
+}
+
+.ch-night {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+}
+
+.ch-night__place {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border: 4px solid var(--thread);
+  animation: ch-fade 0.4s;
+}
+
+@keyframes ch-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ch-letter {
+  grid-area: 1 / 2;
+  margin-left: -70px;
+  min-height: 330px;
+  padding: 30px 34px 28px;
+  background: var(--linen) url('/games/crosshex/art/linen.jpg') 0 0 / 180px;
+  background-blend-mode: overlay;
+  color: #2a2340;
+  transform: rotate(1.2deg);
+  box-shadow: 0 16px 40px rgb(5 2 16 / 0.65);
+}
+
+.ch-letter__no {
+  color: #96500a;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+.ch-letter h3 {
+  color: #1b1530;
+  font-size: 2.2rem;
+}
+
+.ch-letter h3 {
+  margin: 4px 0 14px;
+}
+
+.ch-letter blockquote p {
+  font-size: 1.05rem;
+}
+
+.ch-letter footer {
+  margin-top: 10px;
+  font-style: italic;
+  color: #655c7c;
+}
+
+.ch-letter__none {
+  font-style: italic;
+}
+
+.ch-letter__work {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1.5px dashed #a08a5c;
+  font-weight: 600;
+}
+
+/* ---------- Clips ---------- */
+
+.ch-pair,
+.ch-clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 28px;
+}
+
+.ch-pair {
+  margin-top: clamp(40px, 5vw, 68px);
+}
+
+.ch-clip__frame {
+  border: 4px solid #5d568a;
+  background: #0a0818;
+  box-shadow: 0 12px 34px rgb(5 2 16 / 0.55);
+}
+
+.ch-clip figcaption {
+  position: relative;
+  width: fit-content;
+  max-width: 94%;
+  margin: -26px 0 0 18px;
+}
+
+.ch-clip h3 {
+  position: relative;
+  width: fit-content;
+  padding: 9px 18px 10px;
+  background: var(--gold) url('/games/crosshex/art/hammered.jpg') 0 0 / 200px;
+  background-blend-mode: overlay;
+  color: #1d1303;
+  font-size: 1.55rem;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.ch-clip h3 {
+  padding: 9px 20px 10px;
+}
+
+.ch-clip p {
+  margin-top: 12px;
+  color: #d8d1ee;
+}
+
+/* ---------- Modes and maps ---------- */
+
+.ch-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 8px;
+  padding-inline: 6px;
+}
+
+.ch-modes .ch-btn {
+  padding-inline: 18px;
+}
+
+.ch-modes small {
+  font-weight: 600;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+
+.ch-modes__what {
+  min-height: 3.2em;
+  font-size: 1.15rem;
+  color: var(--dim);
+}
+
+.ch-modes__what {
+  margin: 20px 0 24px;
+}
+
+.ch-modes__what strong {
+  color: var(--ink);
+}
+
+.ch-maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 26px 20px;
+}
+
+.ch-maps li {
+  opacity: 0.62;
+  transition: opacity 0.25s;
+}
+
+.ch-maps li[data-lit] {
+  opacity: 1;
+}
+
+.ch-maps img {
+  width: 100%;
+  border: 3px solid #5d568a;
+  filter: grayscale(0.8);
+  transition:
+    filter 0.25s,
+    border-color 0.25s;
+}
+
+.ch-maps [data-lit] img {
+  border-color: var(--gold);
+  filter: none;
+}
+
+.ch-maps h3 {
+  font-size: 1.4rem;
+}
+
+.ch-maps h3 {
+  margin: 12px 0 5px;
+}
+
+.ch-maps [data-lit] h3 {
+  color: var(--pale-gold);
+}
+
+.ch-maps p {
+  color: var(--dim);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+/* ---------- About ---------- */
+
+.ch-numbers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 14px;
+  margin-bottom: 44px;
+}
+
+.ch-numbers li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  text-align: center;
+  line-height: 1.3;
+  color: #d8d1ee;
+}
+
+/* An octagon, like the hex in the middle of the logo. */
+.ch-numbers b {
+  --cut: 29.3%;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  background: linear-gradient(#ffe39a, #e88a12);
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+  position: relative;
+  isolation: isolate;
+  color: var(--pale-gold);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.9rem;
+  line-height: 1;
+}
+
+.ch-numbers b::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  background: #241b4d url('/games/crosshex/art/hide.jpg') 0 0 / 200px;
+  background-blend-mode: overlay;
+  clip-path: inherit;
+}
+
+.ch-about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.ch-prose p + p {
+  margin-top: 1.05em;
+}
+
+.ch-tech {
+  color: var(--pale-gold);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.ch-keys h3 {
+  color: var(--pale-gold);
+  font-size: 1.8rem;
+}
+
+.ch-keys table {
+  width: 100%;
+  margin: 14px 0 12px;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.ch-keys :is(th, td) {
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid rgb(219 184 117 / 0.2);
+  text-align: left;
+  font-weight: 400;
+}
+
+.ch-keys thead th {
+  color: #a79ed0;
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.ch-keys p {
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- Screenshots ---------- */
+
+.ch-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ch-shots button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 4px solid #5d568a;
+  background: #0a0818;
+  cursor: zoom-in;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 1.3, 0.4, 1),
+    border-color 0.16s;
+}
+
+.ch-shots button:hover {
+  border-color: var(--gold);
+  transform: scale(1.025) rotate(-0.5deg);
+}
+
+.ch-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ---------- Coming soon ---------- */
+
+.ch-section--soon {
+  text-align: center;
+}
+
+.ch-line-up {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.ch-line-up span {
+  flex: 0 1 92px;
+  overflow: hidden;
+  border: 3px solid var(--thread);
+  transform: skewX(-6deg);
+}
+
+.ch-line-up span + span {
+  margin-left: -3px;
+}
+
+.ch-line-up img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transform: skewX(6deg) scale(1.16);
+}
+
+.ch-section--soon .ch-head p {
+  margin-inline: auto;
+}
+
+.ch-signup {
+  --su-ink: #f4f0ff;
+  --su-muted: #bdb5d9;
+  --su-field: #150f2e;
+  --su-line: #6f6991;
+  --su-accent: #ffb52e;
+  --su-on-accent: #1d1303;
+  --su-font: 'Barlow', system-ui, sans-serif;
+  --su-title-font: 'Barlow Condensed', sans-serif;
+  --su-radius: 0;
+  max-width: 640px;
+  padding: 34px;
+  border: 2px solid #4b4569;
+  background: var(--twill) url('/games/crosshex/art/twill.jpg') 0 0 / 230px;
+  background-blend-mode: overlay;
+  outline: 1.5px dashed rgb(219 184 117 / 0.55);
+  outline-offset: -13px;
+  text-align: left;
+}
+
+.ch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  padding: 26px 20px 34px;
+  background: #0b0819;
+  color: var(--dim);
+}
+
+.ch-footer a {
+  color: var(--pale-gold);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+  .ch-roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The cards come before what they change, so that a tap shows its answer. */
+  .ch-cards {
+    order: -1;
+    display: flex;
+    gap: 9px;
+    margin-inline: -16px;
+    padding: 16px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ch-card {
+    flex: 0 0 86px;
+  }
+
+  .ch-card__name {
+    font-size: 1rem;
+  }
+
+  .ch-stand {
+    min-height: 0;
+    height: min(118vw, 620px);
+  }
+
+  .ch-bubble {
+    left: 4px;
+  }
+
+  .ch-spells {
+    min-height: 0;
+  }
+
+  .ch-nights__chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ch-night {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-night__place {
+    min-height: 0;
+  }
+
+  .ch-letter {
+    grid-area: auto;
+    min-height: 0;
+    margin: -34px 12px 0;
+    padding: 24px 24px 22px;
+  }
+
+  .ch-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ch-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ch-hero__logo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 86%;
+    margin: -11vw auto 0;
+  }
+
+  .ch-hero__foot {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-top: 20px;
+    text-align: center;
+  }
+
+  .ch-hero__facts {
+    justify-content: center;
+    gap: 4px 14px;
+  }
+
+  .ch-hero__facts li + li::before {
+    margin-right: 14px;
+  }
+
+  .ch-pair,
+  .ch-clips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-nights legend {
+    font-size: 1.02rem;
+    white-space: nowrap;
+  }
+
+  .ch-nights label {
+    padding: 4px;
+  }
+
+  .ch-moon {
+    width: 44px;
+  }
+
+  .ch-pick {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .ch-pick select {
+    font-size: 1.35rem;
+  }
+
+  .ch-demo__x {
+    font-size: 2.4rem;
+  }
+
+  /* On a phone the words stand under the picture, where there is room for them. */
+  .ch-demo__stage:not(:has([data-playing])) canvas {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .ch-demo__veil {
+    padding: 18px;
+  }
+
+  .ch-line-up {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .ch-line-up span {
+    flex-basis: 15%;
+  }
+
+  .ch-signup {
+    padding: 28px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch *,
+  .ch *::before,
+  .ch *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

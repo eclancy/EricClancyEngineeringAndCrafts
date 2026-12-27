@@ -203,6 +203,29 @@
   }
 }
 
+/* Crosshex: the night over the court, and the hex that is also a crosshair. */
+.gl-crosshex {
+  background: #120e26;
+  color: #ffd982;
+  font-family: Bahnschrift, 'Arial Narrow', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.gl-ch-hex {
+  width: 92px;
+  fill: none;
+  stroke: #ffb52e;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 10px #ff7a2688);
+  animation: gl-ch-turn 1.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes gl-ch-turn {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .game-loader * {
     animation: none !important;
