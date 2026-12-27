@@ -30,6 +30,11 @@ import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
 import chMaelstrom from '../assets/projects/crosshex/maelstrom.jpg'
 import chTwoAtOneScreen from '../assets/projects/crosshex/two-at-one-screen.jpg'
 import chChooseYourWizard from '../assets/projects/crosshex/choose-your-wizard.jpg'
+import fcTitleScreen from '../assets/projects/flying-colors/title-screen.jpg'
+import fcTrueColors from '../assets/projects/flying-colors/true-colors.jpg'
+import fcRightAnswer from '../assets/projects/flying-colors/right-answer.jpg'
+import fcFlashcards from '../assets/projects/flying-colors/flashcards.jpg'
+import fcAllFlags from '../assets/projects/flying-colors/all-flags.jpg'
 import emLogo from '../assets/projects/erics-miniatures/logo.png'
 import emTerrain from '../assets/projects/erics-miniatures/terrain.jpg'
 import emEscapeRealityFeature from '../assets/projects/erics-miniatures/escape-reality-feature.jpg'
@@ -57,6 +62,9 @@ export interface Project {
    *  /<id>/version.json for updates (see nginx.conf). Not downloadable from here until
    *  launch, so its page says "Coming soon" instead - unless it is `downloadable`. */
   game?: GameInfo
+  /** Set for a game that plays in the browser, at this address on the site: its card links
+   *  straight there, with no /games/<id> page, download or "Coming soon". Instead of `game`. */
+  webGame?: string
 }
 
 export interface GameInfo {
@@ -89,7 +97,11 @@ export const gamePath = (project: Project) => `/games/${project.id}`
 export const downloadPath = (project: Project) => `/${project.id}/download`
 /** Where a game runs, from its `platform` ('Windows and Android' -> ['Windows', 'Android']). */
 export const platformsOf = (project: Project) =>
-  (project.game?.platform ?? 'Windows').split(/\s+and\s+|,\s*/)
+  project.webGame
+    ? ['Web browser']
+    : (project.game?.platform ?? 'Windows').split(/\s+and\s+|,\s*/)
+/** Belongs with the games on the home page, whether it is downloaded or plays in the browser. */
+export const isGame = (project: Project) => Boolean(project.game ?? project.webGame)
 
 // Curated from each project's README / design docs. Refresh via the
 // content-updater agent when a project's scope or stack changes.
@@ -439,6 +451,45 @@ export const projects: Project[] = [
       {
         src: chChooseYourWizard,
         alt: 'Choosing a wizard: Lyra, the star wizard, with her spells listed and the other ten below',
+      },
+    ],
+  },
+  {
+    id: 'flying-colors',
+    name: 'Flying Colors',
+    tagline: 'Guess the flag from nothing but its colors.',
+    description:
+      'A flag quiz on a theater stage, full of look-alikes. 344 flags, from countries to ' +
+      'pride flags, with flashcards to learn them.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    webGame: '/flying-colors',
+    callsToAction: [
+      {
+        href: '/flying-colors',
+        label: 'Play Flying Colors',
+        emoji: '🎮',
+      },
+    ],
+    images: [
+      {
+        src: fcTitleScreen,
+        alt: 'Flying Colors title: the name above a theater stage with rainbow curtains and an audience',
+      },
+      {
+        src: fcTrueColors,
+        alt: 'A question: pink, yellow and blue curtains, and four tickets to choose the flag from',
+      },
+      {
+        src: fcRightAnswer,
+        alt: 'A right answer: the curtains open on the pansexual flag while the audience waves small ones',
+      },
+      {
+        src: fcFlashcards,
+        alt: 'A flashcard for Norway, with the flags of Iceland, Denmark, Norway and Finland to pick from',
+      },
+      {
+        src: fcAllFlags,
+        alt: 'The reference page: a wall of pride flags with a search box',
       },
     ],
   },
