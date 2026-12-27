@@ -117,6 +117,17 @@ export const gameSeo: Record<string, GameSeo> = {
     platforms: ['Windows', 'Android'],
     players: { min: 1, max: 1 },
   },
+  crosshex: {
+    name: 'Crosshex',
+    title: 'Crosshex – First-Person Wizard Hero Shooter',
+    description:
+      'Eleven wizards, a twelve-night co-op story and seven more modes, online or two at ' +
+      'one screen. Coming soon.',
+    image: { width: 1200, height: 675, alt: 'The Crosshex title screen.' },
+    genre: ['Hero shooter', 'First-person shooter'],
+    platforms: ['Windows'],
+    players: { min: 1, max: 8 },
+  },
 }
 
 /** A game page's schema.org VideoGame, for Google to read what the game is. */
