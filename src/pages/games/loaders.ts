@@ -13,6 +13,7 @@ export const gamePageLoaders: Record<string, () => Promise<PageModule>> = {
     import('./the-last-wizard-survivors/TheLastWizardSurvivorsPage'),
   'wizard-wars': () => import('./wizard-wars/WizardWarsPage'),
   'the-farther-we-stray': () => import('./the-farther-we-stray/TheFartherWeStrayPage'),
+  crosshex: () => import('./crosshex/CrosshexPage'),
 }
 
 export function prefetchGamePage(id: string) {
