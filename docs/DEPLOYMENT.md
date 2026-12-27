@@ -265,3 +265,14 @@ name. How the game uses it is `.ai/online.md` in eclancy/DrawFight.
   terminal instead of sending.
 - **Next year:** copy the page to a new folder, and in `santa/server.js` change `EVENT`, `PAGE`
   and the data file name (or delete `santa.json` once the party is over).
+
+## 10. Flying Colors (ecec.dev/flying-colors)
+
+`public/flying-colors/` is a flag guessing game: plain HTML, CSS and JavaScript with no build
+step and no server part. Scores and learned cards stay in each visitor's browser.
+
+- **Changing a file:** nginx lets browsers keep scripts, styles and pictures for a month, so
+  `index.html` asks for each one with a `?v=` tag. Change that tag whenever the file changes, or
+  returning visitors keep the old one.
+- `palettes.js` is generated from the drawings in `flags.js`: each flag's colors and its closest
+  look-alikes.
