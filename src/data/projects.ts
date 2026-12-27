@@ -24,6 +24,12 @@ import tfwsLanternRow from '../assets/projects/the-farther-we-stray/lantern-row.
 import tfwsGildedGardens from '../assets/projects/the-farther-we-stray/gilded-gardens.jpg'
 import tfwsCountryMap from '../assets/projects/the-farther-we-stray/country-map.jpg'
 import tfwsHomeBase from '../assets/projects/the-farther-we-stray/home-base.jpg'
+import chTitleScreen from '../assets/projects/crosshex/title-screen.jpg'
+import chUnderTheWell from '../assets/projects/crosshex/under-the-well.jpg'
+import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
+import chMaelstrom from '../assets/projects/crosshex/maelstrom.jpg'
+import chTwoAtOneScreen from '../assets/projects/crosshex/two-at-one-screen.jpg'
+import chChooseYourWizard from '../assets/projects/crosshex/choose-your-wizard.jpg'
 import emLogo from '../assets/projects/erics-miniatures/logo.png'
 import emTerrain from '../assets/projects/erics-miniatures/terrain.jpg'
 import emEscapeRealityFeature from '../assets/projects/erics-miniatures/escape-reality-feature.jpg'
@@ -373,6 +379,66 @@ export const projects: Project[] = [
       {
         src: tfwsHomeBase,
         alt: 'The home base: the tamer in the farmyard, with the beasts in their pens and stations to walk to',
+      },
+    ],
+  },
+  {
+    id: 'crosshex',
+    name: 'Crosshex',
+    tagline: 'A first-person hero shooter where everybody is a wizard.',
+    description:
+      'Eleven wizards with spells of their own, a twelve-night story for up to four, and ' +
+      'seven more ways to duel.',
+    tech: ['Godot 4.5', 'C#', '.NET 9'],
+    game: {
+      repo: 'Crosshex',
+      players: '1–8 players, online, or 2 at one screen',
+      platform: 'Windows',
+      about: [
+        'Something under the well has the old archmages, and wants the rest. The Thirteenth ' +
+          'Night is a story of twelve nights, for one to four: with friends online, or two of ' +
+          'you at one screen, and the computer plays whoever is missing. Leave a hex on an ' +
+          'enemy, and a spell from somebody else sets it off.',
+        'Eleven wizards, and no two play alike. One flies and rains fire, one looks through ' +
+          'her staff to shoot across the map, one takes back what has just happened, and one ' +
+          'keeps a list of everybody who falls. Each has eight spells to choose from, ways to ' +
+          'bend them, and a skill tree for the story.',
+        'Seven other modes on eleven maps, from one-on-one duels to a four-against-four siege ' +
+          'with a stone golem, against the computer on Easy, Normal or Hard or with up to ' +
+          'eight online. It plays with keyboard and mouse or a controller.',
+      ],
+    },
+    callsToAction: [
+      {
+        href: '/games/crosshex',
+        label: 'See Crosshex',
+        emoji: '🎮',
+      },
+    ],
+    images: [
+      {
+        src: chTitleScreen,
+        alt: 'Crosshex title screen: eleven wizards stand on a chessboard courtyard under a purple evening sky',
+      },
+      {
+        src: chUnderTheWell,
+        alt: 'The last night of the story: two wizards cross their spells on an enemy at the bottom of the well',
+      },
+      {
+        src: chTwoAtOneScreen,
+        alt: 'Two players at one screen, one view above the other, fight their way through a village at dusk',
+      },
+      {
+        src: chGrandOrrery,
+        alt: "Looking through the golden rings of a star wizard's staff at a storm wizard across the Grand Orrery",
+      },
+      {
+        src: chMaelstrom,
+        alt: "A water wizard calls up a whirlpool in the undertakers' village, among skeletons and a frost wizard",
+      },
+      {
+        src: chChooseYourWizard,
+        alt: 'Choosing a wizard: Lyra, the star wizard, with her spells listed and the other ten below',
       },
     ],
   },
