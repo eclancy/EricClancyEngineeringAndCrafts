@@ -1,3 +1,7 @@
 # Copied byte for byte from the game repo (The Last Wizard: Survivors' title art, written by its
 # own generators), so it matches the game exactly; reformatting would make it differ.
 public/games/the-last-wizard-survivors/title/
+
+# The Flying Colors flag game, copied in from its own project. The flag drawings are dense data
+# that reformatting would only make huge.
+public/flying-colors/
