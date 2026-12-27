@@ -1,23 +1,23 @@
 import dfTitleScreen from '../assets/projects/drawfight/title-screen.jpg'
-import dfPoses from '../assets/projects/drawfight/poses.jpg'
+import dfBossFight from '../assets/projects/drawfight/boss-fight.jpg'
 import dfRooftops from '../assets/projects/drawfight/rooftops.jpg'
-import dfLaser from '../assets/projects/drawfight/laser.jpg'
 import dfBigShow from '../assets/projects/drawfight/big-show.jpg'
 import dfCharacterSelect from '../assets/projects/drawfight/character-select.jpg'
+import dfPoses from '../assets/projects/drawfight/poses.jpg'
 import dpCuddle from '../assets/projects/drawpets/cuddle.jpg'
-import dpHome from '../assets/projects/drawpets/home.jpg'
-import dpDrawHead from '../assets/projects/drawpets/draw-head.jpg'
+import dpDrawPet from '../assets/projects/drawpets/draw-pet.jpg'
+import dpTugOfWar from '../assets/projects/drawpets/tug-of-war.jpg'
 import dpHomeAtNight from '../assets/projects/drawpets/home-at-night.jpg'
 import dpBathDay from '../assets/projects/drawpets/bath-day.jpg'
 import tohmTitleScreen from '../assets/projects/the-last-wizard-survivors/title-screen.jpg'
-import tohmForestSpells from '../assets/projects/the-last-wizard-survivors/forest-spells.jpg'
+import tohmEmberdeep from '../assets/projects/the-last-wizard-survivors/emberdeep.jpg'
 import tohmBossElderbark from '../assets/projects/the-last-wizard-survivors/boss-elderbark.jpg'
-import tohmSketchbook from '../assets/projects/the-last-wizard-survivors/sketchbook.jpg'
+import tohmFrozenWaste from '../assets/projects/the-last-wizard-survivors/frozen-waste.jpg'
 import tohmLevelUp from '../assets/projects/the-last-wizard-survivors/level-up.jpg'
 import wwTitleScreen from '../assets/projects/wizard-wars/title-screen.jpg'
-import wwWoodlandBattle from '../assets/projects/wizard-wars/woodland-battle.jpg'
-import wwMeteorStorm from '../assets/projects/wizard-wars/meteor-storm.jpg'
-import wwFrostTundra from '../assets/projects/wizard-wars/frost-tundra.jpg'
+import wwVolcano from '../assets/projects/wizard-wars/volcano.jpg'
+import wwStormPlateau from '../assets/projects/wizard-wars/storm-plateau.jpg'
+import wwSwamp from '../assets/projects/wizard-wars/swamp.jpg'
 import wwCharacterSelect from '../assets/projects/wizard-wars/character-select.jpg'
 import tfwsTitleScreen from '../assets/projects/the-farther-we-stray/title-screen.jpg'
 import tfwsLanternRow from '../assets/projects/the-farther-we-stray/lantern-row.jpg'
@@ -144,20 +144,20 @@ export const projects: Project[] = [
         alt: 'DrawFight title screen on lined notebook paper: a punk rocker throws a punch at a construction worker holding a sledgehammer',
       },
       {
-        src: dfRooftops,
-        alt: 'DoomBot, a hand-drawn red robot, punches Circy, a yellow smiley face on stick legs, on the City Rooftops stage',
+        src: dfBossFight,
+        alt: 'Boss fight at the Playground: a giant DoomBot with both fists raised towers over Flambé, Circy, Lugnut and Triguy',
       },
       {
-        src: dfLaser,
-        alt: 'Circy fires a giant hand-drawn laser across the Open Plains while Triguy leaps over it',
+        src: dfRooftops,
+        alt: 'Triguy and EdgeLord trade blows on the City Rooftops while DoomBot stands on a billboard above them',
       },
       {
         src: dfBigShow,
-        alt: "DoomBot's fiery blast launches a burning Triguy across the Big Show concert stage",
+        alt: 'Lugnut swings his sledgehammer at Circy and Flambé sets Triguy alight, in front of the crowd at the Big Show',
       },
       {
         src: dfCharacterSelect,
-        alt: 'Character select: six fighters drawn on paper cards',
+        alt: 'Pick your fighter: Flambé, Lugnut, Circy, EdgeLord, Triguy and DoomBot on notebook paper',
       },
       {
         src: dfPoses,
@@ -206,8 +206,12 @@ export const projects: Project[] = [
         alt: 'A drawn creature alive in its meadow, hugging its teddy bear with a heart above it',
       },
       {
-        src: dpDrawHead,
-        alt: "Drawing a creature's head on its own sheet, starting from a red dot at the neck",
+        src: dpDrawPet,
+        alt: 'A finished pet on the drawing sheet: orange body, blue wings, pink ears and one green leg, with crayons and body parts to pick on either side',
+      },
+      {
+        src: dpTugOfWar,
+        alt: 'A tug-of-war at the games: the pet, in a party hat, pulls against Noodle the caterpillar',
       },
       {
         src: dpHomeAtNight,
@@ -216,10 +220,6 @@ export const projects: Project[] = [
       {
         src: dpBathDay,
         alt: 'Bath day: the pet scrubbed with a soapy sponge in a bubbly tub',
-      },
-      {
-        src: dpHome,
-        alt: 'The DrawPets home screen, with the pet in its den and a Draw a new pet button',
       },
     ],
   },
@@ -248,30 +248,30 @@ export const projects: Project[] = [
     callsToAction: [
       {
         href: '/games/the-last-wizard-survivors',
-        label: 'See The Last Wizard: Survivors',
+        label: 'See The Last Wizard',
         emoji: '🎮',
       },
     ],
     images: [
       {
         src: tohmTitleScreen,
-        alt: 'The Last Wizard: Survivors title screen: a pixel-art wizard in a glowing golden circle in a moonlit forest',
+        alt: 'The Last Wizard: Survivors title screen: a pixel-art wizard in blue robes stands in a glowing golden circle in a dark forest',
       },
       {
-        src: tohmForestSpells,
-        alt: 'A wizard in the Enchanted Forest fires crossing scorching rays as meteors and black tentacles burst among a few skeletons and a ghost',
+        src: tohmEmberdeep,
+        alt: 'In the Emberdeep, scorching rays, fireballs and black tentacles tear into a packed crowd of stone monsters',
       },
       {
         src: tohmBossElderbark,
-        alt: 'Boss fight with Elderbark, the Treant: a scorching ray and exploding meteors strike the giant tree',
+        alt: 'Boss fight with Elderbark, the Treant: a red-haired wizard fires scorching rays and fireballs in every direction',
       },
       {
-        src: tohmSketchbook,
-        alt: 'The Sketchbook chapter: ice spikes and chain lightning among crayon monsters drawn by children on lined paper',
+        src: tohmFrozenWaste,
+        alt: 'A wizard in red fights from the middle of a pack of frost monsters in the Frozen Waste',
       },
       {
         src: tohmLevelUp,
-        alt: 'The level-up screen offering upgrades to Cone of Cold, Black Tentacles and Solar Flare',
+        alt: 'The level-up screen offering Aegis Ward, Obsidian Spike and Cone of Cold',
       },
     ],
   },
@@ -310,20 +310,20 @@ export const projects: Project[] = [
         alt: 'Wizard Wars title screen: four cartoon wizards rise from an open spellbook',
       },
       {
-        src: wwWoodlandBattle,
-        alt: 'Four wizards battle in the Woodland arena, one frozen in ice, one crackling with lightning',
+        src: wwVolcano,
+        alt: 'Four wizards fight across a river of lava, with a fiery explosion between a ring of ice and a burst of vines',
       },
       {
-        src: wwMeteorStorm,
-        alt: 'A Meteor Storm ultimate explodes on the Storm Plateau beside lightning rods and an earthquake ring',
+        src: wwStormPlateau,
+        alt: "On the Storm Plateau, two wizards call out Overcharge and Overgrowth inside a frost wizard's ring of ice",
       },
       {
-        src: wwFrostTundra,
-        alt: 'A battle on the Frost Tundra stage with an ice patch, a mud patch and flames',
+        src: wwSwamp,
+        alt: 'A swamp battle: a wide mud pool on one side, a spiralling windstorm on the other, ponds and mushrooms between',
       },
       {
         src: wwCharacterSelect,
-        alt: 'Character Select with four players joined and their wizards locked in',
+        alt: 'Choose Your Wizard: seven wizards, from fire and frost to shadow and wind, with player one locked in',
       },
     ],
   },
@@ -362,23 +362,23 @@ export const projects: Project[] = [
     images: [
       {
         src: tfwsTitleScreen,
-        alt: 'The Farther We Stray title screen: four beasts on a farmyard path beside the menu',
+        alt: 'The Farther We Stray title screen: a tamer and three beasts look up at a golden city above a smoking undercity, beside the menu',
       },
       {
         src: tfwsLanternRow,
-        alt: 'A battle on Lantern Row: beasts fight among the undercity rooftops, neon signs and streetlights',
+        alt: 'A battle on Lantern Row in the rain: two packs of beasts face off among barrels, crates and street lamps',
       },
       {
         src: tfwsGildedGardens,
-        alt: 'A battle in the Gilded Gardens of the city above, among fountains, hedges and tiled roofs',
+        alt: 'A battle in the Gilded Gardens of the city above, among a fountain, statues, hedges and pools',
       },
       {
         src: tfwsCountryMap,
-        alt: 'The country map: the ranch, the gilded city and the undercity, with the contracts on offer at Lantern Row',
+        alt: 'The country map: home on the coast, the Gardens in the golden city above, and Lantern Row at the edge of the undercity',
       },
       {
         src: tfwsHomeBase,
-        alt: 'The home base: the tamer in the farmyard, with the beasts in their pens and stations to walk to',
+        alt: 'The home base: the tamer in the farmyard, with beasts by the fence and stations to walk to',
       },
     ],
   },
