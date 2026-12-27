@@ -2,6 +2,7 @@ import { Hero } from './sections/Hero'
 import { Expertise } from './sections/Expertise'
 import { CareerHighlights } from './sections/CareerHighlights'
 import { Projects } from './sections/Projects'
+import { OtherProjects } from './sections/OtherProjects'
 import { Crafts } from './sections/Crafts'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
@@ -23,6 +24,7 @@ function App() {
       <main className="mx-auto max-w-5xl px-6">
         <Hero />
         <Projects />
+        <OtherProjects />
         <Crafts />
         <Expertise />
         <CareerHighlights />

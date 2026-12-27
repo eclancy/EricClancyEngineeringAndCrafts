@@ -62,9 +62,9 @@ export interface Project {
    *  /<id>/version.json for updates (see nginx.conf). Not downloadable from here until
    *  launch, so its page says "Coming soon" instead - unless it is `downloadable`. */
   game?: GameInfo
-  /** Set for a game that plays in the browser, at this address on the site: its card links
-   *  straight there, with no /games/<id> page, download or "Coming soon". Instead of `game`. */
-  webGame?: string
+  /** Set for a project that lives on this site, at this address: it is listed under Projects,
+   *  and its card's title links straight there. Instead of `game`. */
+  sitePath?: string
 }
 
 export interface GameInfo {
@@ -97,11 +97,7 @@ export const gamePath = (project: Project) => `/games/${project.id}`
 export const downloadPath = (project: Project) => `/${project.id}/download`
 /** Where a game runs, from its `platform` ('Windows and Android' -> ['Windows', 'Android']). */
 export const platformsOf = (project: Project) =>
-  project.webGame
-    ? ['Web browser']
-    : (project.game?.platform ?? 'Windows').split(/\s+and\s+|,\s*/)
-/** Belongs with the games on the home page, whether it is downloaded or plays in the browser. */
-export const isGame = (project: Project) => Boolean(project.game ?? project.webGame)
+  (project.game?.platform ?? 'Windows').split(/\s+and\s+|,\s*/)
 
 // Curated from each project's README / design docs. Refresh via the
 // content-updater agent when a project's scope or stack changes.
@@ -462,7 +458,7 @@ export const projects: Project[] = [
       'A flag quiz on a theater stage, full of look-alikes. 344 flags, from countries to ' +
       'pride flags, with flashcards to learn them.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    webGame: '/flying-colors',
+    sitePath: '/flying-colors',
     callsToAction: [
       {
         href: '/flying-colors',
