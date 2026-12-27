@@ -1,4 +1,4 @@
-import { projects } from '../data/projects'
+import { isGame, projects } from '../data/projects'
 import { AnimatedEmoji } from '../components/AnimatedEmoji'
 import { ProjectCard } from '../components/ProjectCard'
 
@@ -15,11 +15,9 @@ export function Projects() {
         <AnimatedEmoji emoji="🎮" animation="tools-pop" label="game controller" />
       </h2>
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects
-          .filter((project) => project.game)
-          .map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+        {projects.filter(isGame).map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </section>
   )

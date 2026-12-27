@@ -1,4 +1,4 @@
-import { gamePath, platformsOf, type Project } from '../data/projects'
+import { gamePath, isGame, platformsOf, type Project } from '../data/projects'
 import { colorAt } from '../lib/palette'
 import { prefetchGamePage } from '../pages/games/loaders'
 import { ImageCarousel } from './ImageCarousel'
@@ -8,7 +8,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const pageUrl = project.game ? gamePath(project) : undefined
+  const pageUrl = project.webGame ?? (project.game ? gamePath(project) : undefined)
   // Start downloading the game page's own code as soon as a link to it is aimed at.
   const prefetch = {
     onPointerEnter: () => prefetchGamePage(project.id),
@@ -43,10 +43,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <ul
         className="flex flex-wrap gap-2"
         aria-label={
-          project.game ? `${project.name} platforms` : `${project.name} tech stack`
+          isGame(project) ? `${project.name} platforms` : `${project.name} tech stack`
         }
       >
-        {(project.game ? platformsOf(project) : project.tech).map((tech, index) => (
+        {(isGame(project) ? platformsOf(project) : project.tech).map((tech, index) => (
           <li
             key={tech}
             className={`rounded-full border px-3 py-1 text-xs font-medium ${colorAt(index).chip}`}
@@ -93,7 +93,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </p>
       )}
       {/* Games keep their source link on their own page; the card's title opens that page. */}
-      {!project.game && (
+      {!isGame(project) && (
         <div className="mt-2 flex flex-wrap gap-3 text-sm font-medium">
           {project.repoUrl && (
             <a
