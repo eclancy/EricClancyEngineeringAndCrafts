@@ -142,6 +142,14 @@ container (`updates/server.js`).
   with player-facing notes (`release.sh X.Y.Z "what changed"`) emails everyone confirmed for that
   game; a release without notes sends nothing. The first time it sees a game it only remembers
   the current release, so a fresh deploy never emails anyone.
+- **When a game launches:** a game that is coming soon has `comingSoon: true` on its line in
+  `updates/games.js`. Taking that off is what announces the launch: once it is deployed, everyone
+  confirmed for the game gets one "is out" email with a link to its page. Do it in the change that
+  puts the download (or the shop) on the page, with the release already published. The
+  build stops if `updates/games.js` and `free` in `src/data/seo.ts` disagree about a game; one
+  sold in a shop needs that check (`launchTrouble` in `scripts/game-pages.ts`) to know of it. If
+  sending fails, the next check goes on with whoever has not had it. A release alone is never
+  taken for a launch: coming-soon games publish them too, for the copies already installed.
 - **Telling Eric:** each new confirmed sign-up emails `MAIL_TO` (the same address the intake
   uses, from `/etc/ecec/intake.env`): who signed up, for which game, and that game's total.
 - **Unsubscribing:** every email has a link and the one-click `List-Unsubscribe` header. Opening
@@ -157,7 +165,7 @@ container (`updates/server.js`).
   how often it checks. Without the key, it prints emails to its log instead of sending them.
 - **Locally:** `node updates/server.js` (dry run, no key needed) and `npm run dev` - Vite
   forwards `/api/updates` to it.
-- **A new game:** add it to `GAMES` at the top of `updates/server.js`.
+- **A new game:** add it to `GAMES` in `updates/games.js`, with `comingSoon: true` if it is not out.
 - **A renamed game:** give it its new id in `GAMES` and put old id -> new id in `RENAMED`. On
   start the server moves the old id's sign-ups (tokens and all) to the new one, and a sign-up
   form that still posts the old id is filed under the new one. A game renamed again keeps every

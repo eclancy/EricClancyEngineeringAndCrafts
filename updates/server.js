@@ -12,6 +12,9 @@
 // Every few minutes it checks each game's newest GitHub Release. The first time it sees a game it
 // only remembers the tag, so a deploy never emails anyone about a release they already had.
 //
+// A game that is coming soon has `comingSoon` on its line in games.js. When that comes off, the
+// game has launched, and everyone confirmed for it gets one email saying so.
+//
 // Sign-ups live in /data/subscribers.json (a Docker named volume, see docker-compose.yml): an
 // email, a random token for its links, whether it's confirmed, and dates. Nothing else - no IP
 // addresses, and emails never go to the logs. Only reachable through the web container's nginx.
@@ -20,6 +23,7 @@ import http from 'node:http'
 import { randomBytes } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { GAMES } from './games.js'
 
 const PORT = Number(process.env.PORT || 3002)
 const DATA = process.env.DATA_DIR || '/data'
@@ -34,19 +38,6 @@ const MAIL_TO = process.env.MAIL_TO || 'eric@ecec.dev'
 // forwarded), so without this a reply to an update email would be lost.
 const REPLY_TO = process.env.UPDATES_REPLY_TO || 'eric@ecec.dev'
 const POLL_MS = Number(process.env.POLL_MINUTES || 10) * 60_000
-
-// Keep in step with the `game` entries in src/data/projects.ts.
-const GAMES = {
-  drawfight: { name: 'DrawFight', repo: 'DrawFight' },
-  drawpets: { name: 'DrawPets', repo: 'DrawPets' },
-  'the-last-wizard-survivors': {
-    name: 'The Last Wizard: Survivors',
-    repo: 'TheLastWizardSurvivors',
-  },
-  'wizard-wars': { name: 'Wizard Wars', repo: 'WizardWars' },
-  'the-farther-we-stray': { name: 'The Farther We Stray', repo: 'TheFartherWeStray' },
-  crosshex: { name: 'Crosshex', repo: 'Crosshex' },
-}
 
 // A game's id from before it was renamed, and the id it has now. Kept on purpose: The Last
 // Wizard: Survivors was called The One He Missed, and before that Wizard Survivors, and its
@@ -77,7 +68,7 @@ async function load() {
   // Sign-ups under a renamed game's old id join the new one, tokens and all, so every link in an
   // email already sent keeps working. The last release seen comes too, so a release published
   // around the rename is still emailed, and the one already announced is not announced twice.
-  let moved = false
+  let changed = false
   for (const [old, id] of Object.entries(RENAMED)) {
     const from = db.games[old]
     if (!from) continue
@@ -85,12 +76,21 @@ async function load() {
     for (const sub of from.subscribers)
       if (!into.subscribers.some((s) => s.email === sub.email)) into.subscribers.push(sub)
     into.lastTag ??= from.lastTag
+    into.comingSoon ??= from.comingSoon // so a launch under a new name is still announced
     delete db.games[old]
-    moved = true
+    changed = true
     console.log(`moved ${from.subscribers.length} sign-up(s) from ${old} to ${id}`)
   }
-  for (const id of Object.keys(GAMES)) db.games[id] ??= { subscribers: [], lastTag: null }
-  if (moved) await save()
+  for (const [id, { comingSoon }] of Object.entries(GAMES)) {
+    const entry = (db.games[id] ??= { subscribers: [], lastTag: null })
+    // Written down while it is coming soon, so that the first start after its launch can tell
+    // that people have been waiting for it. A game that never was coming soon launches quietly.
+    if (comingSoon && !entry.comingSoon) {
+      entry.comingSoon = true
+      changed = true
+    }
+  }
+  if (changed) await save()
 }
 
 function save() {
@@ -220,7 +220,34 @@ function releaseEmail(sub, game, version, notes) {
   }
 }
 
-// --- Watching for releases ---------------------------------------------------------------------
+// The one email for a launch. It links to the game's page and not to a download, so it is right
+// wherever the game can be had from.
+function launchEmail(sub, game) {
+  const { name } = GAMES[game]
+  const unsubscribe = `${SITE}/api/updates/unsubscribe?t=${sub.token}`
+  const link = `${SITE}/games/${game}`
+  const more =
+    'After this, you only get an email when it has an update worth telling you about.'
+  return {
+    from: MAIL_FROM,
+    to: [sub.email],
+    reply_to: REPLY_TO,
+    subject: `${name} is out!`,
+    headers: {
+      'List-Unsubscribe': `<${unsubscribe}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    },
+    text: `${name} is out!\n\nThe wait is over: it has launched, and you can get it now.\n\n${link}\n\n${more}\n\nUnsubscribe: ${unsubscribe}`,
+    html: htmlEmail(
+      `${escape(name)} is out!`,
+      ['The wait is over: it has launched, and you can get it now.', more],
+      { href: link, label: `Get ${escape(name)}` },
+      `You get this because you signed up at ecec.dev/games/${game}. <a href="${unsubscribe}" style="color:#6b6780">Unsubscribe</a>.`,
+    ),
+  }
+}
+
+// --- Watching for launches and releases ------------------------------------------------------
 
 // Same rule as the game pages (src/lib/releases.ts): the paragraph starting "Download **" is the
 // install instructions release.sh always adds; anything before it is what changed, for players.
@@ -232,8 +259,29 @@ const playerNotes = (body) =>
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .trim()
 
+// Tells everyone who was waiting for a game that it has launched. A release is not a launch: games
+// that are coming soon publish releases too, for the copies already installed. Each person is
+// ticked off after the email to them has gone, so if sending fails, the next check goes on with
+// whoever is left. The other way round from a release's email, because this is the one email
+// that somebody who signed up for a coming-soon game is waiting for.
+async function announceLaunch(game, tag) {
+  const entry = db.games[game]
+  const waiting = entry.subscribers.filter((s) => s.confirmed && !s.toldOfLaunch)
+  for (let i = 0; i < waiting.length; i += 100) {
+    const some = waiting.slice(i, i + 100)
+    await send(some.map((s) => launchEmail(s, game)))
+    for (const s of some) s.toldOfLaunch = true
+    await save()
+  }
+  for (const s of entry.subscribers) delete s.toldOfLaunch
+  delete entry.comingSoon
+  if (tag) entry.lastTag = tag // out with the launch, so not announced again as an update
+  await save()
+  console.log(`${game} launched: emailed ${waiting.length}`)
+}
+
 async function checkReleases() {
-  for (const [game, { repo }] of Object.entries(GAMES)) {
+  for (const [game, { repo, comingSoon }] of Object.entries(GAMES)) {
     try {
       const response = await fetch(
         `https://api.github.com/repos/eclancy/${repo}/releases/latest`,
@@ -245,9 +293,17 @@ async function checkReleases() {
           },
         },
       )
-      if (!response.ok) continue
-      const release = await response.json()
+      const release = response.ok ? await response.json() : null
       const entry = db.games[game]
+      if (entry.comingSoon && !comingSoon) {
+        // Launched. No release there to be seen is fine (404); anything else is GitHub having
+        // trouble, so wait for the next check rather than announce its release twice.
+        if (!release && response.status !== 404)
+          throw new Error(`GitHub ${response.status}, so its launch waits`)
+        await announceLaunch(game, release?.tag_name)
+        continue
+      }
+      if (!release) continue
       if (release.tag_name === entry.lastTag) continue
 
       const first = entry.lastTag === null
