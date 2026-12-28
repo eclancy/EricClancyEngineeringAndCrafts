@@ -348,8 +348,7 @@ p.ch-btn:active {
 }
 
 .ch-section--court::before,
-.ch-section--well::before,
-.ch-section--soon::before {
+.ch-section--well::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -364,11 +363,6 @@ p.ch-btn:active {
 .ch-section--well::before {
   background-image: url('/games/crosshex/art/well-floor.jpg');
   opacity: 0.38;
-}
-
-.ch-section--soon::before {
-  background-position: center 10%;
-  mask-image: linear-gradient(transparent, #000 40%);
 }
 
 .ch-section--dusk {
@@ -1192,32 +1186,45 @@ p.ch-btn:active {
 
 /* ---------- Coming soon ---------- */
 
+/* Everybody in one picture, whole, and what the page says where its foot has gone dark. */
 .ch-section--soon {
+  display: flow-root;
+  padding: 0 0 72px;
+  overflow: hidden;
+  background: linear-gradient(var(--night), #0b0819);
   text-align: center;
 }
 
-.ch-line-up {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 40px;
+.ch-section--soon > picture {
+  display: block;
+  z-index: -1;
+  max-width: 1680px;
 }
 
-.ch-line-up span {
-  flex: 0 1 92px;
-  overflow: hidden;
-  border: 3px solid var(--thread);
-  transform: skewX(-6deg);
-}
-
-.ch-line-up span + span {
-  margin-left: -3px;
-}
-
-.ch-line-up img {
+.ch-together {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  transform: skewX(6deg) scale(1.16);
+  height: auto;
+  mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent);
+}
+
+/* A screen wider than the picture: its sides fade as well. */
+@media (min-width: 1681px) {
+  .ch-together {
+    mask-image:
+      linear-gradient(transparent, #000 12%, #000 82%, transparent),
+      linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+.ch-section--soon .ch-head {
+  margin-top: clamp(-84px, -4.6vw, -34px);
+  padding-inline: 16px;
+}
+
+.ch-section--soon .ch-head h2,
+.ch-section--soon .ch-head p {
+  text-shadow: 0 2px 14px #0b0819;
 }
 
 .ch-section--soon .ch-head p {
@@ -1234,7 +1241,7 @@ p.ch-btn:active {
   --su-font: 'Barlow', system-ui, sans-serif;
   --su-title-font: 'Barlow Condensed', sans-serif;
   --su-radius: 0;
-  max-width: 640px;
+  max-width: min(640px, calc(100% - 32px));
   padding: 34px;
   border: 2px solid #4b4569;
   background: var(--twill) url('/games/crosshex/art/twill.jpg') 0 0 / 230px;
@@ -1333,6 +1340,13 @@ p.ch-btn:active {
 }
 
 @media (max-width: 700px) {
+  /* Above the painting, not on it: on a phone it would cover two faces. */
+  .ch-topbar {
+    position: static;
+    padding-block: 9px;
+    background: #12092e;
+  }
+
   .ch-hero__logo {
     position: relative;
     left: auto;
@@ -1389,15 +1403,6 @@ p.ch-btn:active {
   .ch-spells,
   .ch-sheet__always {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ch-line-up {
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-
-  .ch-line-up span {
-    flex-basis: 15%;
   }
 
   .ch-signup {

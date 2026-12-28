@@ -335,19 +335,20 @@ export default function CrosshexPage({ project }: GamePageProps) {
 
         {/* ---------- Coming soon ---------- */}
         <section className="ch-section ch-section--soon" aria-labelledby="ch-h-soon">
-          <div className="ch-line-up" aria-hidden="true">
-            {wizards.map((w) => (
-              <span key={w.id}>
-                <img
-                  src={fresh(`wizards/${w.id}-face.jpg`)}
-                  alt=""
-                  width={200}
-                  height={200}
-                  loading="lazy"
-                />
-              </span>
-            ))}
-          </div>
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcSet={fresh('art/together-narrow.jpg')}
+            />
+            <img
+              className="ch-together"
+              src={fresh('art/together.jpg')}
+              alt="All eleven wizards of Crosshex, side by side"
+              width={2400}
+              height={1000}
+              loading="lazy"
+            />
+          </picture>
           <Head id="ch-h-soon" title="Coming soon">
             Leave your email address, and hear when {project.name} is out.
           </Head>
