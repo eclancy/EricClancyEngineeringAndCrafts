@@ -10,6 +10,8 @@ interface LoopVideoProps {
   width: number
   height: number
   className?: string
+  /** Told how far into the clip it is, in seconds, for each picture shown. */
+  onFrame?: (seconds: number) => void
 }
 
 // A clip that behaves like a GIF: silent, looping, playing by itself, but a fraction of a GIF's
@@ -22,6 +24,7 @@ export function LoopVideo({
   width,
   height,
   className = '',
+  onFrame,
 }: LoopVideoProps) {
   const video = useRef<HTMLVideoElement>(null)
   const [reduced] = useState(
@@ -44,6 +47,24 @@ export function LoopVideo({
     observer.observe(el)
     return () => observer.disconnect()
   }, [reduced])
+
+  useEffect(() => {
+    const el = video.current
+    if (!el || !onFrame) return
+    // Older browsers only say it four times a second.
+    if (!('requestVideoFrameCallback' in HTMLVideoElement.prototype)) {
+      const tell = () => onFrame(el.currentTime)
+      el.addEventListener('timeupdate', tell)
+      return () => el.removeEventListener('timeupdate', tell)
+    }
+    let next = 0
+    const step: VideoFrameRequestCallback = (_, { mediaTime }) => {
+      onFrame(mediaTime)
+      next = el.requestVideoFrameCallback(step)
+    }
+    next = el.requestVideoFrameCallback(step)
+    return () => el.cancelVideoFrameCallback(next)
+  }, [onFrame])
 
   return (
     <div className={`relative ${className}`}>

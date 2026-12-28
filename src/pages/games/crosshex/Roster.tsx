@@ -1,22 +1,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ART, OTHER_COLUMNS, SPELL_COLUMNS, roles, wizards } from './wizards'
+import { fresh, OTHER_COLUMNS, SPELL_COLUMNS, wizards } from './wizards'
 import { Sign } from './Sign'
 
 const KEYS = ['LMB', 'RMB', 'Shift', 'E', 'Q']
 const OTHER_KEYS = ['RMB', 'E', 'Q']
 
-interface RosterProps {
-  chosen: string
-  onChoose: (id: string) => void
-}
-
-// The game's own picking screen: whoever is chosen stands on the left and says something, what
-// they can do hangs on the right, and all eleven are cards along the foot.
-export function Roster({ chosen, onChoose }: RosterProps) {
+// The picking screen: whoever is chosen on the left, what they can do on the right, and all eleven
+// as cards along the foot. On a computer all of it fits on the screen at once.
+export function Roster() {
+  const [chosen, setChosen] = useState('stars')
+  const [others, setOthers] = useState(false)
   const row = wizards.findIndex((w) => w.id === chosen)
   const wizard = wizards[row]
-  const [line, setLine] = useState(0)
-  const [others, setOthers] = useState(false)
   const spells = others ? wizard.others : wizard.spells
   const columns = others ? OTHER_COLUMNS : SPELL_COLUMNS
   const keys = others ? OTHER_KEYS : KEYS
@@ -30,46 +25,25 @@ export function Roster({ chosen, onChoose }: RosterProps) {
     strip.scrollLeft = card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2
   }, [chosen])
 
-  function choose(id: string) {
-    onChoose(id)
-    setLine(0)
-  }
-
   return (
     <div className="ch-roster" style={{ '--who': wizard.colour } as CSSProperties}>
       <div className="ch-stand">
-        <button
-          type="button"
-          className="ch-stand__poke"
-          onClick={() => setLine((line + 1) % wizard.says.length)}
-          aria-label={`Poke ${wizard.name}: they say something else`}
-        >
-          <img
-            key={wizard.id}
-            src={`${ART}wizards/${wizard.id}.jpg`}
-            alt=""
-            width={720}
-            height={900}
-          />
-        </button>
-        <p key={`${wizard.id}-${line}`} className="ch-bubble" aria-live="polite">
-          {wizard.says[line]}
-        </p>
+        <img
+          key={wizard.id}
+          src={fresh(`wizards/${wizard.id}.jpg`)}
+          alt={wizard.looks}
+          width={880}
+          height={1100}
+        />
       </div>
 
       <div className="ch-panel ch-sheet">
         <header className="ch-sheet__head">
           <h3>{wizard.name}</h3>
-          <p>
-            {wizard.calling}, {wizard.college}
-          </p>
+          <p>{wizard.calling}</p>
         </header>
         <ul className="ch-sheet__facts">
-          <li title={roles[wizard.role]}>{wizard.role}</li>
-          <li>
-            {wizard.health} health
-            {wizard.armour > 0 && ` + ${wizard.armour} armour`}
-          </li>
+          <li className="ch-role">{wizard.role}</li>
           <li>
             Difficulty{' '}
             <span aria-hidden="true" className="ch-stars">
@@ -79,17 +53,7 @@ export function Roster({ chosen, onChoose }: RosterProps) {
             <span className="ch-sr">{wizard.difficulty} of 3</span>
           </li>
         </ul>
-        <p className="ch-sheet__story">{wizard.story}</p>
-        <dl className="ch-sheet__rules">
-          <div>
-            <dt>{wizard.rule[0]}</dt>
-            <dd>{wizard.rule[1]}</dd>
-          </div>
-          <div>
-            <dt>{wizard.knack[0]}</dt>
-            <dd>{wizard.knack[1]}</dd>
-          </div>
-        </dl>
+        <p className="ch-sheet__about">{wizard.about}</p>
 
         <div className="ch-switch" role="group" aria-label="Which spells to show">
           <button
@@ -98,7 +62,7 @@ export function Roster({ chosen, onChoose }: RosterProps) {
             aria-pressed={!others}
             onClick={() => setOthers(false)}
           >
-            Standard spells
+            Starting spells
           </button>
           <button
             type="button"
@@ -106,7 +70,7 @@ export function Roster({ chosen, onChoose }: RosterProps) {
             aria-pressed={others}
             onClick={() => setOthers(true)}
           >
-            To be earned
+            Unlockable spells
           </button>
         </div>
         <ul className="ch-spells">
@@ -123,6 +87,20 @@ export function Roster({ chosen, onChoose }: RosterProps) {
             </li>
           ))}
         </ul>
+        <dl className="ch-sheet__always">
+          <div>
+            <dt>
+              {wizard.passive[0]} <span>Passive</span>
+            </dt>
+            <dd>{wizard.passive[1]}</dd>
+          </div>
+          <div>
+            <dt>
+              {wizard.move[0]} <span>Movement</span>
+            </dt>
+            <dd>{wizard.move[1]}</dd>
+          </div>
+        </dl>
       </div>
 
       <fieldset className="ch-cards" ref={cards}>
@@ -138,14 +116,14 @@ export function Roster({ chosen, onChoose }: RosterProps) {
               name="ch-wizard"
               value={w.id}
               checked={w.id === chosen}
-              onChange={() => choose(w.id)}
+              onChange={() => setChosen(w.id)}
             />
             <span className="ch-card__face">
               <img
-                src={`${ART}wizards/${w.id}-face.jpg`}
+                src={fresh(`wizards/${w.id}-face.jpg`)}
                 alt=""
-                width={200}
-                height={200}
+                width={240}
+                height={240}
                 loading="lazy"
               />
             </span>

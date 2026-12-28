@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import type { GamePageProps } from '../types'
 import { useGoogleFonts } from '../../../lib/useGoogleFonts'
 import { LoopVideo } from '../../../components/LoopVideo'
@@ -7,53 +7,82 @@ import { UpdatesSignup } from '../../../components/UpdatesSignup'
 import { UpdatesLink } from '../../../components/UpdatesLink'
 import { gameSeo } from '../../../data/seo'
 import { Roster } from './Roster'
-import { CrossDemo } from './CrossDemo'
+import { Film } from './Film'
 import { Nights } from './Nights'
 import { Places } from './Places'
-import { ART, wizards } from './wizards'
+import { ART, fresh, wizards } from './wizards'
 import './crosshex.css'
 
-const clip = (file: string) => `${ART}clips/${file}`
+const clip = (file: string) => fresh(`clips/${file}`)
 
+// One clip for each mode, and each seen through somebody else's eyes: what the mode is, and what
+// that wizard is good for in it.
 const clips = [
   {
     name: 'duel',
-    title: 'One of them can fly',
-    caption:
-      'Duel, Moonwell Court. Brandt holds jump, and rains fire on Tesk from where Tesk is not.',
+    title: 'Duel',
+    who: '1 v 1',
+    what: 'One wizard against another, with nobody to help. Win three rounds to win the match.',
+    wizard: 'electricity',
+    plays: 'Made for this. He dashes in, locks on with lightning and does not let go.',
+    label: 'Seen by Tesk, the storm wizard, as he fights one other wizard',
+  },
+  {
+    name: 'clash',
+    title: 'Rune Clash',
+    who: '3 v 3',
+    what: 'Two teams fight over one rune in the middle of the map. Stand on it to score.',
+    wizard: 'fire',
+    plays: 'Everybody crowds onto the rune, right where he drops his fireballs.',
     label:
-      'Brandt, the fire wizard, flies over a chessboard courtyard at dusk and throws fireballs at a storm wizard below',
+      'Seen by Brandt, the fire wizard, as he throws fireballs at a crowd round a rune',
+  },
+  {
+    name: 'siege',
+    title: 'Golem Siege',
+    who: '4 v 4',
+    what: 'Attack, then defend. Wake a stone golem and escort it through the enemy’s gate.',
+    wizard: 'frost',
+    plays: 'Her ice shield gives the whole team something to walk behind.',
+    label:
+      'Seen by Brynja, the frost wizard, as she shields her team, then freezes and knocks out three enemies',
   },
   {
     name: 'march',
-    title: 'The golem is with us',
-    caption:
-      'Golem March, Sunscar Causeway. It follows whoever stands beside it, so everybody does.',
-    label:
-      'Seen by Ambrose, the bone wizard: six wizards fight round a stone golem as it walks down a red desert road',
+    title: 'Golem March',
+    who: '3 v 3',
+    what: 'One golem, two teams. It walks for whoever stands beside it, so push it to the enemy’s gate.',
+    wizard: 'water',
+    plays: 'The team has to stay close to the golem, and he keeps them healed.',
+    label: 'Seen by Merrow, the water wizard, beside a stone golem on a desert road',
   },
   {
-    name: 'farsight',
-    title: 'Looking through the staff',
-    caption:
-      'Wild Magic, the Grand Orrery. The longer Lyra focuses, the harder it lands, and every focused shot leaves a star.',
+    name: 'coven',
+    title: 'Coven Clash',
+    who: '3 v 3',
+    what: 'Once you are knocked out, you are out until the next round. Last team standing wins it.',
+    wizard: 'shadow',
+    plays:
+      'She sneaks up on whoever strays from the team, and makes it three against two.',
     label:
-      'Lyra aims through the turning golden rings of her staff at wizards across a model of the night sky',
+      'Seen by Sable, the shadow wizard, as she goes unseen round a wall and attacks from behind',
   },
   {
-    name: 'maelstrom',
-    title: '“I forgive you! Goodbye!”',
-    caption: 'Merrow’s ultimate, Maelstrom. He means both parts.',
-    label:
-      'Merrow, the water wizard, raises his staff and a whirlpool swallows the courtyard and the fire wizard in it',
+    name: 'wild',
+    title: 'Wild Magic',
+    who: 'Free-for-all',
+    what: 'Six wizards and no teams. The first to twelve knock-outs wins.',
+    wizard: 'stars',
+    plays: 'With this many targets, she stays far away and picks them off one by one.',
+    label: 'Seen by Lyra, the star wizard, as she aims at other wizards across the map',
   },
 ]
 
 const numbers: [string, string][] = [
-  ['11', 'wizards in four roles'],
-  ['88', 'spells, eight each'],
-  ['110', 'bends: one thing better, another worse'],
-  ['12', 'nights of story'],
+  ['11', 'wizards to play'],
+  ['88', 'spells, eight for each wizard'],
+  ['110', 'ways to change how a spell works'],
+  ['12', 'story missions'],
   ['7', 'more modes on eleven maps'],
   ['8', 'players online, or two at one screen'],
 ]
@@ -80,7 +109,6 @@ export default function CrosshexPage({ project }: GamePageProps) {
   const { game } = project
   const images = project.images ?? []
   const [shot, setShot] = useState<number | null>(null)
-  const [wizard, setWizard] = useState('stars')
 
   useGoogleFonts([
     'Barlow Condensed:ital,wght@0,600;0,800;1,700;1,900',
@@ -107,10 +135,10 @@ export default function CrosshexPage({ project }: GamePageProps) {
         {/* ---------- The painting ---------- */}
         <section className="ch-hero" aria-labelledby="ch-title">
           <picture className="ch-hero__art">
-            <source media="(max-width: 700px)" srcSet={`${ART}art/hero-narrow.jpg`} />
+            <source media="(max-width: 700px)" srcSet={fresh('art/hero-narrow.jpg')} />
             <img
-              src={`${ART}art/hero.jpg`}
-              alt="Lyra, the star wizard, winks and points her staff, with a glowing crosshair in it. Tesk throws lightning on the left, Brandt flies past on flames on the right."
+              src={fresh('art/hero.jpg')}
+              alt="Lyra, the star wizard, winks behind her monocle while Tesk’s lightning and Brandt’s fire collide behind her"
               width={2200}
               height={710}
               fetchPriority="high"
@@ -122,7 +150,7 @@ export default function CrosshexPage({ project }: GamePageProps) {
           <div className="ch-hero__foot">
             <div>
               <p className="ch-hero__line">
-                Eleven colleges. One cracked well. <em>No referees.</em>
+                Fast, first-person <em>wizard battles.</em>
               </p>
               <p className="ch-hero__what">{project.tagline}</p>
             </div>
@@ -140,26 +168,24 @@ export default function CrosshexPage({ project }: GamePageProps) {
 
         {/* ---------- The picking screen ---------- */}
         <section className="ch-section ch-section--court" aria-labelledby="ch-h-roster">
-          <Head id="ch-h-roster" title="Choose your wizard">
-            No two play alike. Point at one and they will tell you what they think of it.
-          </Head>
-          <Roster chosen={wizard} onChoose={setWizard} />
+          <Head id="ch-h-roster" title="Choose your wizard" />
+          <Roster />
         </section>
 
-        {/* ---------- Crossing spells ---------- */}
-        <section className="ch-section ch-section--well" aria-labelledby="ch-h-cross">
-          <Head id="ch-h-cross" title="Cross your spells">
-            Your shots leave a hex. Only a spell from <em>somebody else</em> sets it off,
-            and what happens then depends on whose hex it was. On your own you cannot.
+        {/* ---------- Gameplay ---------- */}
+        <section className="ch-section ch-section--well" aria-labelledby="ch-h-play">
+          <Head id="ch-h-play" title="See it in action">
+            A few seconds with each of the eleven.
           </Head>
-          <CrossDemo you={wizard} onYou={setWizard} />
+          <Film />
         </section>
 
         {/* ---------- The story ---------- */}
         <section className="ch-section" aria-labelledby="ch-h-story">
           <Head id="ch-h-story" title="The Thirteenth Night">
-            Twelve wakings, for one to four who cannot stand each other. Something under
-            the well has the old archmages, and wants the rest.
+            A story in twelve missions, for one to four players. Something is waking up at
+            the bottom of an old magic well, and eleven rival wizards have to stop it
+            together.
           </Head>
           <Nights />
           <div className="ch-pair">
@@ -168,16 +194,16 @@ export default function CrosshexPage({ project }: GamePageProps) {
               title="Two at one screen"
               label="Two players share a screen, one view above the other, holding a churchyard at dusk with lightning and potions"
             >
-              Half of the screen each, with a controller or the keyboard, or four of you
-              online. Four go, always: the computer plays whoever is missing.
+              Play the story with a friend on the same sofa, or with up to three online.
+              The computer plays any wizard who is missing.
             </Clip>
             <Clip
               name="well"
               title="A long way down"
               label="At the bottom of the well, Brynja sweeps a wave of frost over a creature with a stone shield while a friend burns it"
             >
-              Knocked out, you leave embers, and a friend who stands by them gets you back
-              up. Every night leaves a robe in the wardrobe, too.
+              Fight your way down together. If you are knocked out, a friend can get you
+              back up. Every mission you finish unlocks new clothes.
             </Clip>
           </div>
         </section>
@@ -185,22 +211,51 @@ export default function CrosshexPage({ project }: GamePageProps) {
         {/* ---------- Clips ---------- */}
         <section className="ch-section ch-section--dusk" aria-labelledby="ch-h-clips">
           <Head id="ch-h-clips" title="Straight from the game">
-            Computer wizards at the staffs, nothing touched up.
+            Six ways to fight, and who shines in each.
           </Head>
           <div className="ch-clips">
-            {clips.map((c) => (
-              <Clip key={c.name} name={c.name} title={c.title} label={c.label}>
-                {c.caption}
-              </Clip>
-            ))}
+            {clips.map((c) => {
+              const wizard = wizards.find((w) => w.id === c.wizard)
+              return (
+                <Clip
+                  key={c.name}
+                  name={c.name}
+                  title={c.title}
+                  who={c.who}
+                  label={c.label}
+                >
+                  {c.what}
+                  {wizard && (
+                    <span
+                      className="ch-with"
+                      style={{ '--who': wizard.colour } as CSSProperties}
+                    >
+                      <img
+                        src={fresh(`wizards/${wizard.id}-face.jpg`)}
+                        alt=""
+                        width={240}
+                        height={240}
+                        loading="lazy"
+                      />
+                      <span>
+                        <b>
+                          {wizard.name} <small>{wizard.role}</small>
+                        </b>
+                        {c.plays}
+                      </span>
+                    </span>
+                  )}
+                </Clip>
+              )
+            })}
           </div>
         </section>
 
         {/* ---------- Modes and maps ---------- */}
         <section className="ch-section" aria-labelledby="ch-h-modes">
-          <Head id="ch-h-modes" title="Seven more ways to fall out">
-            Against the computer on Easy, Normal or Hard, or with friends. Pick a mode and
-            see where it is played.
+          <Head id="ch-h-modes" title="Modes and maps">
+            Play with friends or against the computer, on Gentle, Easy, Normal or Hard.
+            Pick a mode to see its maps.
           </Head>
           <Places />
         </section>
@@ -284,7 +339,7 @@ export default function CrosshexPage({ project }: GamePageProps) {
             {wizards.map((w) => (
               <span key={w.id}>
                 <img
-                  src={`${ART}wizards/${w.id}-face.jpg`}
+                  src={fresh(`wizards/${w.id}-face.jpg`)}
                   alt=""
                   width={200}
                   height={200}
@@ -293,8 +348,8 @@ export default function CrosshexPage({ project }: GamePageProps) {
               </span>
             ))}
           </div>
-          <Head id="ch-h-soon" title="The well is waking">
-            {project.name} is coming soon. Leave your address, and hear when it launches.
+          <Head id="ch-h-soon" title="Coming soon">
+            Leave your email address, and hear when {project.name} is out.
           </Head>
           <UpdatesSignup game={project.id} name={project.name} className="ch-signup" />
         </section>
@@ -329,11 +384,13 @@ function Head({
 function Clip({
   name,
   title,
+  who,
   label,
   children,
 }: {
   name: string
   title: string
+  who?: string
   label: string
   children: ReactNode
 }) {
@@ -348,8 +405,10 @@ function Clip({
         className="ch-clip__frame"
       />
       <figcaption>
-        <h3>{title}</h3>
-        <p>{children}</p>
+        <h3>
+          {title} {who && <small>{who}</small>}
+        </h3>
+        <div className="ch-clip__what">{children}</div>
       </figcaption>
     </figure>
   )

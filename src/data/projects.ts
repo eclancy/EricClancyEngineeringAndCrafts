@@ -29,7 +29,6 @@ import chUnderTheWell from '../assets/projects/crosshex/under-the-well.jpg'
 import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
 import chMaelstrom from '../assets/projects/crosshex/maelstrom.jpg'
 import chTwoAtOneScreen from '../assets/projects/crosshex/two-at-one-screen.jpg'
-import chChooseYourWizard from '../assets/projects/crosshex/choose-your-wizard.jpg'
 import hpHome from '../assets/projects/heating-prices-by-town/home.jpg'
 import hpFillYourTank from '../assets/projects/heating-prices-by-town/fill-your-tank.jpg'
 import hpWholeWinter from '../assets/projects/heating-prices-by-town/whole-winter.jpg'
@@ -183,17 +182,14 @@ export const projects: Project[] = [
       players: '1–8 players, online, or 2 at one screen',
       platform: 'Windows',
       about: [
-        'Something under the well has the old archmages, and wants the rest. The Thirteenth ' +
-          'Night is a story of twelve nights, for one to four: with friends online, or two of ' +
-          'you at one screen, and the computer plays whoever is missing. Leave a hex on an ' +
-          'enemy, and a spell from somebody else sets it off.',
-        'Eleven wizards, and no two play alike. One flies and rains fire, one looks through ' +
-          'her staff to shoot across the map, one takes back what has just happened, and one ' +
-          'keeps a list of everybody who falls. Each has eight spells to choose from, ways to ' +
-          'bend them, and a skill tree for the story.',
-        'Seven other modes on eleven maps, from one-on-one duels to a four-against-four siege ' +
-          'with a stone golem, against the computer on Easy, Normal or Hard or with up to ' +
-          'eight online. It plays with keyboard and mouse or a controller.',
+        'Crosshex is a first-person hero shooter with wizards in place of soldiers. Pick one ' +
+          'of eleven, from tanks and healers to a sniper and an assassin, and fight with spells ' +
+          'that only they have.',
+        'Play the story alone or with up to three friends, online or two at one screen. As you ' +
+          'play, you unlock more spells and new ways to use them, and build up a skill tree.',
+        'Seven other modes on eleven maps run from one-on-one duels to a four-against-four ' +
+          'siege with a stone golem. Play against the computer on Gentle, Easy, Normal or Hard, ' +
+          'or with up to eight people online, with keyboard and mouse or a controller.',
       ],
     },
     callsToAction: [
@@ -206,7 +202,7 @@ export const projects: Project[] = [
     images: [
       {
         src: chCover,
-        alt: 'Crosshex: a star wizard winks through the crosshair of her staff, between a fire wizard and a lightning wizard',
+        alt: 'Crosshex: a star wizard winks behind her monocle, between a storm wizard and a fire wizard',
       },
       {
         src: chUnderTheWell,
@@ -223,10 +219,6 @@ export const projects: Project[] = [
       {
         src: chMaelstrom,
         alt: "A water wizard calls up a whirlpool in the undertakers' village, among skeletons and a frost wizard",
-      },
-      {
-        src: chChooseYourWizard,
-        alt: 'Choosing a wizard: Lyra, the star wizard, with her spells listed and the other ten below',
       },
     ],
   },
