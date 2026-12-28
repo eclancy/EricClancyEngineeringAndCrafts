@@ -1,5 +1,6 @@
-// The twelve nights, the modes and the maps, as the game has them (scripts/story/Chapter*.cs,
-// scripts/match/Modes.cs and scripts/arena/Maps.cs). Who is waiting at the end of each night is
+// The twelve nights, the modes and the maps (in the game: scripts/story/Chapter*.cs,
+// scripts/match/Modes.cs and scripts/arena/Maps.cs). What is said of the maps is plainer here than
+// in the game, for people who have never played it. Who is waiting at the end of each night is
 // left out on purpose, and so is the start of the third letter, which gives one of them away.
 
 export interface Night {
@@ -141,7 +142,7 @@ export const modes: Mode[] = [
     name: 'Coven Clash',
     who: '3 v 3',
     blurb: 'Three on a side and nobody comes back until the round is over.',
-    goal: 'Knock out the whole enemy coven. First to three rounds.',
+    goal: 'Knock out the whole enemy team. First to three rounds.',
   },
   {
     id: 'wild',
@@ -164,70 +165,67 @@ export const maps: { id: string; name: string; blurb: string; modes: string[] }[
   {
     id: 'court',
     name: 'Moonwell Court',
-    blurb: 'The ruined courtyard round the well that all magic came from.',
+    blurb: 'A ruined castle courtyard. Small and open, with a rune in the middle.',
     modes: ['duel', 'coven', 'clash', 'wild', 'practice'],
   },
   {
     id: 'frostspan',
     name: 'Frostspan',
-    blurb: 'Brynja’s bridge, a mile over nothing. It has two ends and one rule.',
+    blurb: 'An icy bridge high in the mountains. Watch the edges.',
     modes: ['duel', 'coven'],
   },
   {
     id: 'emberforge',
     name: 'Emberforge',
-    blurb: 'A college built inside a volcano, by people who found that funny.',
+    blurb: 'A forge inside a volcano, with pits of lava on every side.',
     modes: ['clash', 'coven'],
   },
   {
     id: 'tidewater',
     name: 'Tidewater Cloister',
-    blurb:
-      'White arcades with the sea coming in at the door, twice a day, by invitation.',
+    blurb: 'A bright courtyard by the sea, with long arcades to flank through.',
     modes: ['clash', 'coven'],
   },
   {
     id: 'hollowroot',
     name: 'Hollowroot',
-    blurb: 'A tree so big that people have been born, married and lost inside it.',
+    blurb: 'The inside of a giant hollow tree, full of walkways and glowing mushrooms.',
     modes: ['wild'],
   },
   {
     id: 'orrery',
     name: 'The Grand Orrery',
-    blurb: 'A model of the sky, and since the cracking, the more accurate of the two.',
+    blurb: 'A giant model of the planets, floating in the night sky.',
     modes: ['wild'],
   },
   {
     id: 'longacre',
     name: 'The Long Acre',
-    blurb:
-      'Where all eleven colleges bury their dead, or would, if any of them would hold still.',
+    blurb: 'A country village at dusk, with barns and lanes to fight through.',
     modes: ['siege'],
   },
   {
     id: 'meridian',
     name: 'The Meridian',
-    blurb:
-      'It is always about to be noon somewhere in this town. Usually in the next street.',
+    blurb: 'A sunny town of clockmakers, climbing street by street.',
     modes: ['siege'],
   },
   {
     id: 'stillhouse',
     name: 'The Stillhouse',
-    blurb: 'Everything brewed here is medicinal. Nobody has yet asked for what.',
+    blurb: 'A potion brewery in a green valley. It starts on a hill and ends indoors.',
     modes: ['siege'],
   },
   {
     id: 'sunscar',
     name: 'Sunscar Causeway',
-    blurb: 'The golem road. They built the wells here once, and they remember the way.',
+    blurb: 'A desert road over a deep gorge, at high noon.',
     modes: ['march'],
   },
   {
     id: 'stormspire',
     name: 'Stormspire Stair',
-    blurb: 'A stair round a tower round a storm.',
+    blurb: 'A road that climbs round a tower in a storm, and down the other side.',
     modes: ['march'],
   },
 ]

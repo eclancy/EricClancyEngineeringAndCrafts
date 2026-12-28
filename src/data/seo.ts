@@ -140,9 +140,9 @@ export const gameSeo: Record<string, GameSeo> = {
     image: {
       width: 1200,
       height: 675,
-      alt: 'Crosshex: a star wizard winks through the crosshair of her staff, between two others.',
+      alt: 'Crosshex: a star wizard winks behind her monocle, between a storm wizard and a fire wizard.',
     },
-    imageVersion: 2,
+    imageVersion: 3,
     genre: ['Hero shooter', 'First-person shooter'],
     platforms: ['Windows'],
     players: { min: 1, max: 8 },
