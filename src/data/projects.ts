@@ -549,8 +549,8 @@ export const projects: Project[] = [
     name: 'Flying Colors',
     tagline: 'Guess the flag from nothing but its colors.',
     description:
-      'A flag quiz on a theater stage, full of look-alikes. 344 flags, from countries to ' +
-      'pride flags, with flashcards to learn them.',
+      'A flag quiz on a theater stage, full of look-alikes. 405 flags, from countries and ' +
+      'pride to pirates and lost empires, with flashcards to learn them.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     sitePath: '/flying-colors',
     callsToAction: [

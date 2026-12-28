@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Flying Colors: guess the flag from its colors</title>
-<meta name="description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 344 flags: countries, pride flags, territories and more.">
+<meta name="description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 405 flags: countries, pride flags, territories, history, pirates and more.">
 <link rel="canonical" href="https://ecec.dev/flying-colors">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ECEC">
 <meta property="og:url" content="https://ecec.dev/flying-colors">
 <meta property="og:title" content="Flying Colors: guess the flag from its colors">
-<meta property="og:description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 344 flags: countries, pride flags, territories and more.">
+<meta property="og:description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 405 flags: countries, pride flags, territories, history, pirates and more.">
 <meta property="og:image" content="https://ecec.dev/flying-colors/share.png?v=618a52c1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Flying Colors name above a theater stage with rainbow curtains and an audience.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flying Colors: guess the flag from its colors">
-<meta name="twitter:description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 344 flags: countries, pride flags, territories and more.">
+<meta name="twitter:description" content="A free flag quiz. Name the flag from its colors, or find it among four look-alikes. 405 flags: countries, pride flags, territories, history, pirates and more.">
 <meta name="twitter:image" content="https://ecec.dev/flying-colors/share.png?v=618a52c1">
 <meta name="theme-color" content="#ffe6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c0314" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Shrikhand&family=Syne:wght@800&display=swap">
-<link rel="stylesheet" href="/flying-colors/style.css?v=b4f3d5cf">
+<link rel="stylesheet" href="/flying-colors/style.css?v=b1c1a0aa">
 <script async src="/analytics.js"></script>
 <style>footer .more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}footer .more a{color:inherit;font-weight:700;line-height:44px}</style>
 </head>
@@ -47,8 +47,9 @@
 <section id="v-guess">
   <div class="bar">
     <h1>Which flag has these colors?</h1>
-    <div class="seg" role="group" aria-label="Difficulty" id="g-mode">
-      <button data-hard="0">Easy</button><button data-hard="1">Hard</button>
+    <div class="row opts">
+      <div class="seg" role="group" aria-label="Difficulty" id="g-mode"><button data-hard="0">Easy</button><button data-hard="1">Hard</button></div>
+      <details class="menu"><summary>Choose flags</summary><fieldset class="sets" id="g-sets"></fieldset></details>
     </div>
   </div>
   <div class="panel stage">
@@ -68,14 +69,17 @@
 <section id="v-cards" hidden>
   <div class="bar">
     <h1>Which flag goes with this name?</h1>
-    <details class="menu" id="l-menu"><summary>Choose flags</summary><fieldset id="l-sets"><legend class="sr">Flags to include</legend></fieldset></details>
+    <div class="row opts">
+      <div class="seg" role="group" aria-label="Difficulty" id="l-mode"><button data-hard="0">Easy</button><button data-hard="1">Hard</button></div>
+      <details class="menu"><summary>Choose flags</summary><fieldset class="sets" id="l-sets"></fieldset></details>
+    </div>
   </div>
   <div class="panel learn" id="learn"></div>
 </section>
 
 <section id="v-flags" hidden>
   <div class="bar">
-    <h1>Look up any of 344 flags</h1>
+    <h1>Look up any of 405 flags</h1>
     <div class="row">
       <label class="sr" for="f-find">Search flags</label><input type="search" id="f-find" placeholder="Search by name or meaning" autocomplete="off">
       <div class="seg" role="group" aria-label="Show" id="f-kind"><button data-kind="all">All</button><button data-kind="pride">Pride</button><button data-kind="country">Countries</button><button data-kind="place">Territories</button><button data-kind="other">Other</button></div>
@@ -91,12 +95,13 @@
 <footer>
   <p><b>Countries and territories</b>197 countries: every UN member, plus Kosovo, Palestine, Taiwan and Vatican City. The 42 territories and regions are a selection. Nearly all are drawn in the same 3:2 shape, with detailed emblems simplified.</p>
   <p><b>The pride flags</b>Many have more than one version, and people use these words in their own ways. The meanings here are short, common ones.</p>
-  <p><b>Easy and hard</b>Easy uses famous flags and keeps their colors in order. Hard shuffles the colors, brings in lesser-known flags and territories, and picks closer look-alikes. In both, a color is sometimes added, and then the answer is None of these.</p>
+  <p><b>History and pirates</b>Some old flags are modern guesses, because no real one survived. Most famous pirate flags have no proof behind them, and the notes say so. Nazi, Confederate and other hate flags are left out on purpose.</p>
+  <p><b>Easy and hard</b>Easy uses famous flags. Hard brings in lesser-known ones and picks closer look-alikes. In True Colors, Hard also shuffles the colors, and on both levels a color is sometimes added, so the answer is None of these. Choose flags lets you make your own mix.</p>
   <p class="more"><a href="/">More from ecec.dev</a><a href="/privacy">Privacy and cookies</a></p>
 </footer>
 
-<script src="/flying-colors/flags.js?v=9cffab5d"></script>
-<script src="/flying-colors/palettes.js?v=cfb41aa3"></script>
-<script src="/flying-colors/app.js?v=05ad88d5"></script>
+<script src="/flying-colors/flags.js?v=e923ace9"></script>
+<script src="/flying-colors/palettes.js?v=8a23bbb2"></script>
+<script src="/flying-colors/app.js?v=dfeafe5d"></script>
 </body>
 </html>
