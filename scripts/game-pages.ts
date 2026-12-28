@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import {
   ORIGIN,
@@ -79,6 +80,20 @@ function launchTrouble(): string | null {
   return null
 }
 
+// Where each game's releases are is said twice: in nginx.conf for the copies already installed,
+// and in updates/games.js for the emails. This stops the build if only one of them was changed.
+function releaseTrouble(): string | null {
+  const nginx = readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8')
+  for (const [id, { repo }] of Object.entries(GAMES)) {
+    const there = nginx.match(
+      new RegExp(`^\\s*/${id}/version\\.json\\s+(\\S+);`, 'm'),
+    )?.[1]
+    if (there && there !== repo)
+      return `${id}'s releases are in ${there} according to nginx.conf, but updates/games.js looks for them in ${repo}, so its update emails would stop.`
+  }
+  return null
+}
+
 const home: Share = {
   ...homeSeo,
   url: `${ORIGIN}/`,
@@ -98,7 +113,7 @@ export function gamePages(): Plugin {
     // After Vite's own HTML plugin has put the built index.html in the bundle.
     enforce: 'post',
     generateBundle(_options, bundle) {
-      const trouble = launchTrouble()
+      const trouble = launchTrouble() ?? releaseTrouble()
       if (trouble) this.error(trouble)
       const index = bundle['index.html']
       if (!index || index.type !== 'asset') this.error('no index.html in the build')
