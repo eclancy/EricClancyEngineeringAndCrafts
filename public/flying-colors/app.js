@@ -11,11 +11,35 @@ const KINDS = { pride: 'Pride flags', country: 'Country flags', place: 'Territor
 
 /* ---------- saved between visits, in this browser only ---------- */
 const KEY = 'flag-game-v1';
-const S = { top: [0, 0], known: {}, names: false, hard: false, sets: ['countries', 'pride'] };
+const S = { top: [0, 0], known: {}, names: false, hard: false, cardsHard: false, sets: null }; // sets: null means the usual flags for the level
 try {
   const old = JSON.parse(localStorage.getItem('stripe-tease-v1')); // cards learned before the site was renamed
   Object.assign(S, old && { known: old.known }, JSON.parse(localStorage.getItem(KEY)));
 } catch (e) {}
+/* ---------- which flags are in play: one choice for both games ---------- */
+const famous = f => FAMOUS.includes(f.name);
+const SETS = { // every flag is in exactly one; the number is its share of a True Colors game
+  countries: ['Famous countries', f => f.kind === 'country' && famous(f), 2],
+  pride: ['Famous pride flags', f => f.kind === 'pride' && famous(f), 2],
+  countries2: ['More countries', f => f.kind === 'country' && !famous(f), 2],
+  pride2: ['More pride flags', f => f.kind === 'pride' && !famous(f), 2],
+  places: ['Territories and regions', f => f.kind === 'place', 1],
+  history: ['Historical flags', f => f.region === 'History', 1.5],
+  race: ['Racing flags', f => f.region === 'Racing', .5],
+  pirates: ['Pirate flags', f => f.region === 'Pirates', .5],
+  signals: ['Ship signal flags', f => f.region === 'Signal flags', .5],
+  groups: ['Cultures and world groups', f => /^(Cultures and causes|World groups)$/.test(f.region), .5]
+};
+const USUAL = [['countries', 'pride'], ['countries2', 'pride2', 'places', 'history', 'race', 'pirates', 'groups']]; // easy, hard
+const same = (a, b) => a.length === b.length && a.every(k => b.includes(k));
+const chosen = hard => S.sets || USUAL[hard ? 1 : 0];
+const deck = hard => FLAGS.filter(f => chosen(hard).some(k => SETS[k][1](f)));
+if (Array.isArray(S.sets)) { // racing and pirates used to be one set
+  if (!S.split && S.sets.includes('race')) S.sets.push('pirates');
+  S.sets = [...new Set(S.sets.filter(k => SETS[k]))];
+  if (!S.sets.length || same(S.sets, USUAL[0])) S.sets = null;
+} else S.sets = null;
+S.split = 1;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ---------- color ---------- */
@@ -83,7 +107,8 @@ const clear = (c, cs) => cs.every(x => { const d = dist(c, x); return d > .22 ||
 const SMALL = 4;
 const differ = (A, B) => [[A, B], [B, A]].some(([x, y]) => x.some(([c, p]) => p >= SMALL && clear(c, y.map(q => q[0]))));
 const pal = f => PAL[f.id];
-const kin = f => f.kind === 'place' ? 'country' : f.kind;
+const kin = f => f.kind === 'place' || f.region === 'History' ? 'country' : f.kind;
+const plays = f => cols(f).length > 1; // a curtain in one color wouldn't be much of a puzzle
 
 let G; // { hard, qs: [{ id, show: colors, opts: ids or 'none', extra: added color, right }], i, log: [{ ok, said }], shown, done, record }
 
@@ -101,15 +126,17 @@ function question(f, hard, trick, none) {
   const show = extra ? [...pal(f), [extra, 50]] : pal(f), cs = show.map(p => p[0]);
   const picks = trick === 'absent' ? [] : [f], want = trick || none ? 3 : 4;
   // the closest colors first, and about as many of them
-  const pool = rank((hard ? FLAGS : POOLS.easy).filter(g => g !== f && cols(g).length > 1), g => apart(cs, cols(g)) + .025 * Math.abs(cs.length - cols(g).length));
+  const nearest = from => rank(from.filter(g => g !== f && plays(g)), g => apart(cs, cols(g)) + .025 * Math.abs(cs.length - cols(g).length));
+  let pool = nearest(deck(hard)), wide = false;
   // the first few that are clearly not these colors, and not the same as another ticket's
   const deep = cs.length > 5 ? 4 : hard ? 5 : 8;
   const few = kind => { const out = []; for (const g of pool) { if ((!kind || kin(g) === kind) && !picks.includes(g) && differ(show, pal(g)) && picks.every(p => differ(pal(p), pal(g)))) out.push(g); if (out.length === deep) break; } return out; };
-  const same = kin(f) === 'pride' && cs.length > 5 || Math.random() < .45; // all pride, or all places
+  const alike = kin(f) === 'pride' && cs.length > 5 || Math.random() < .45; // all pride, or all places
   const pair = rnd(2) > 0; // otherwise at least two of a kind, but not always, or the odd one out could never be right
   while (picks.length < want) {
-    let from = few(same || pair && !picks.some(p => p !== f) ? kin(f) : '');
+    let from = few(alike || pair && !picks.some(p => p !== f) ? kin(f) : '');
     if (!from.length) from = few('');
+    if (!from.length && !wide) { wide = true; pool = nearest(FLAGS); from = few(''); } // too few different ones among the chosen flags
     if (!from.length) break;
     picks.push(from[rnd(from.length)]);
   }
@@ -119,13 +146,14 @@ function question(f, hard, trick, none) {
   return { id: f.id, show: hard ? shuffle(order) : order, opts, extra, right: trick ? 'none' : f.id }; // easy keeps the flag's own color order
 }
 function newGame(hard) {
-  const picked = [];
-  const take = (from, kind, n) => { for (const f of shuffle(from)) if (n && f.kind === kind && !picked.some(p => twin(p, f))) { picked.push(f); n--; } };
-  if (hard) {
-    const old = rnd(2); take(POOLS.easy, 'pride', old); take(POOLS.easy, 'country', 2 - old); // two famous flags among the rest
-    const p = 3, t = 1 + rnd(2), o = 1 + rnd(2);
-    take(POOLS.hard, 'pride', p); take(POOLS.hard, 'place', t); take(POOLS.hard, 'other', o); take(POOLS.hard, 'country', 8 - p - t - o);
-  } else { const p = 4 + rnd(3); take(POOLS.easy, 'pride', p); take(POOLS.easy, 'country', 10 - p); }
+  const picked = [], pools = {}, count = {};
+  chosen(hard).forEach(k => { pools[k] = shuffle(FLAGS.filter(f => SETS[k][1](f) && plays(f))); count[k] = 0; });
+  for (const strict of [true, false]) while (picked.length < 10) { // no two with the same colors, unless that's all there is
+    const ok = f => !picked.includes(f) && !(strict && picked.some(p => twin(p, f))), open = Object.keys(pools).filter(k => pools[k].some(ok));
+    if (!open.length) break;
+    const k = rank(open, k => (count[k] + 2 * Math.random()) / SETS[k][2])[0]; // whichever set is furthest behind its share, give or take
+    picked.push(pools[k].find(ok)); count[k]++;
+  }
   // flags with a tiny extra color of their own never get a None ticket: that would be unfair
   const plainOnes = shuffle(picked.filter(f => pal(f).every(p => p[1] >= SMALL))), role = new Map();
   let tricks = hard ? 2 + rnd(2) : 1 + rnd(2), none = hard ? 3 + rnd(2) : 2 + rnd(2);
@@ -173,6 +201,9 @@ function drawGuess(fresh) {
 // about how wide some ticket lettering is, in ems, so it can shrink to fit
 const across = t => +[...t].reduce((n, c) => n + (/[mw]/i.test(c) ? 1.05 : /[A-Z]/.test(c) ? .8 : /[ijltf’()]/.test(c) ? .43 : /[rsce ]/.test(c) ? .6 : .7), 0).toFixed(1);
 const longest = t => Math.max(...t.split(/[\s-]+/).map(across));
+// the widest line when the words are split over n lines as evenly as they can be
+const inLines = (ws, n) => n < 2 || ws.length < 2 ? across(ws.join(' ')) : Math.min(...ws.slice(1).map((_, i) => Math.max(across(ws.slice(0, i + 1).join(' ')), inLines(ws.slice(i + 1), n - 1))));
+const fit = t => `--w:${longest(t)};` + [1, 2, 3].map(n => `--l${n}:${inLines(t.split(/[\s-]+/), n)}`).join(';');
 function drawAct() {
   const q = cur(), f = byId[q.id], act = $('#act');
   if (G.shown) {
@@ -187,7 +218,7 @@ function drawAct() {
     $('#g-next').focus({ preventScroll: true });
     return;
   }
-  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => { const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="--w:${longest(t)};--l:${across(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
+  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => { const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="${fit(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
     <div class="under">${namesBox}<span>Best: ${S.top[G.hard ? 1 : 0]} of 10</span></div>`;
   act.querySelector('.names').checked = S.names;
 }
@@ -213,7 +244,7 @@ function drawEnd(p) {
     <div class="strip">${G.log.map((l, i) => { const q = G.qs[i], f = byId[q.id]; return `<button data-info="${f.id}">${img(f)}<b>${esc(f.name)}${q.extra ? ' plus ' + dot(q.extra) : ''}</b><span>${l.ok ? 'Right' : 'Missed'}</span></button>`; }).join('')}</div>`;
   $('#say').textContent = `${line}. ${p} out of 10.`;
 }
-$('#g-mode').onclick = e => { const b = e.target.closest('button'); if (b) { newGame(b.dataset.hard === '1'); drawGuess('slide'); } };
+$('#g-mode').onclick = e => { const b = e.target.closest('button'); if (b) { newGame(b.dataset.hard === '1'); drawSets(); drawGuess('slide'); } };
 $('#act').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.say) answer(b.dataset.say);
@@ -249,41 +280,36 @@ function crowd(cs) {
 
 /* ---------- flashcards ---------- */
 const NEED = 2; // right answers in a row before a card counts as learned
-// the checklist: every flag is in exactly one set
-const famous = f => POOLS.easy.includes(f);
-const SETS = {
-  countries: ['Famous countries', f => f.kind === 'country' && famous(f)],
-  pride: ['Famous pride flags', f => f.kind === 'pride' && famous(f)],
-  countries2: ['More countries', f => f.kind === 'country' && !famous(f)],
-  pride2: ['More pride flags', f => f.kind === 'pride' && !famous(f)],
-  places: ['Territories and regions', f => f.kind === 'place'],
-  signals: ['Ship signal flags', f => f.region === 'Signal flags'],
-  race: ['Racing and pirate flags', f => /^(Racing|Pirates)$/.test(f.region)],
-  groups: ['Cultures, causes and world groups', f => /^(Cultures and causes|World groups)$/.test(f.region)]
-};
-S.sets = Array.isArray(S.sets) ? S.sets.filter(k => SETS[k]) : [];
-if (!S.sets.length) S.sets = ['countries', 'pride'];
 let T; // { q: ids still to show, id, opts, said, done }
-const deck = () => FLAGS.filter(f => S.sets.some(k => SETS[k][1](f)));
 const known = f => S.known[f.id] || 0;
-const pile = () => shuffle(deck().filter(f => known(f) < NEED)).map(f => f.id);
+const pile = () => shuffle(deck(S.cardsHard).filter(f => known(f) < NEED)).map(f => f.id);
 function startLearn() { T = { q: pile() }; nextCard(); }
 function nextCard() {
   T.id = T.q.shift() || null; T.said = null; T.done = !T.id;
   if (T.id) {
-    // two of the very closest look-alikes and one more; flags with the same picture are never in each other's list
-    const near = LOOKS[T.id].split(' '), close = shuffle(near.slice(0, 4)).slice(0, 2);
-    T.opts = shuffle([T.id, ...close, shuffle(near.filter(id => !close.includes(id)))[0]]);
+    const f = byId[T.id], near = LOOKS[T.id].split(' '); // flags with the same picture are never in each other's list
+    if (S.cardsHard) T.opts = shuffle([T.id, ...shuffle(near.slice(0, 4)).slice(0, 3)]); // three of the four closest
+    else { // one look-alike, and two with clearly different colors
+      const picks = [f, byId[shuffle(near)[0]]], like = g => g.kind === f.kind && (f.kind !== 'other' || g.region === f.region);
+      for (const from of [deck(false), FLAGS]) for (const g of shuffle(from.filter(like))) if (picks.length < 4 && !picks.includes(g) && !picks.some(p => twin(p, g))) picks.push(g);
+      for (const id of near) if (picks.length < 4 && !picks.includes(byId[id])) picks.push(byId[id]);
+      T.opts = shuffle(picks.map(g => g.id));
+    }
   }
   drawLearn();
 }
 function drawSets() {
-  $('#l-sets').innerHTML = '<legend class="sr">Flags to include</legend>' + Object.entries(SETS).map(([k, [name, has]]) => {
-    const on = S.sets.includes(k); // the last one ticked stays ticked, so there is always something to play
-    return `<label><input type="checkbox" value="${k}"${on ? ' checked' : ''}${on && S.sets.length === 1 ? ' disabled' : ''}> ${name}<small>${FLAGS.filter(has).length}</small></label>`; }).join('');
+  press('#l-mode', 'hard', S.cardsHard ? 1 : 0);
+  for (const box of document.querySelectorAll('.sets')) {
+    const game = box.id === 'g-sets', hard = game ? S.hard : S.cardsHard, on = chosen(hard), all = on.length === Object.keys(SETS).length;
+    const size = has => FLAGS.filter(f => has(f) && (!game || plays(f))).length; // the last one ticked stays ticked, so there is always something to play
+    box.innerHTML = `<legend class="sr">Flags to include</legend><label class="every"><input type="checkbox" value="all"${all ? ' checked' : ''}> All flags<small>${size(() => true)}</small></label>` +
+      Object.entries(SETS).map(([k, [name, has]]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}${on.includes(k) && on.length === 1 ? ' disabled' : ''}> ${name}<small>${size(has)}</small></label>`).join('') +
+      `<p>${all ? 'Uncheck All flags to go back to the defaults.' : S.sets ? 'Your own mix. For the defaults, check All flags, then uncheck it.' : `These are the defaults for ${hard ? 'Hard' : 'Easy'}.`} ${game ? 'A change here starts a new game.' : ''}</p>`;
+  }
 }
 function drawLearn() {
-  const d = deck(), got = d.filter(f => known(f) >= NEED).length, half = d.filter(f => known(f) === 1).length, f = byId[T.id], said = T.said;
+  const d = deck(S.cardsHard), got = d.filter(f => known(f) >= NEED).length, half = d.filter(f => known(f) === 1).length, f = byId[T.id], said = T.said;
   const meter = `<div class="meter"><div role="img" aria-label="${got} of ${d.length} learned"><i style="width:${got / d.length * 100}%"></i><i style="width:${half / d.length * 100}%"></i></div><span>${got} of ${d.length} learned</span></div>`;
   if (T.done) {
     $('#learn').innerHTML = meter + `<div class="done"><p class="big">You know all ${d.length} of these</p><p>Choose more flags above, or start these again from scratch.</p><p style="margin-top:16px"><button class="go" data-l="reset">Start again</button></p></div>`;
@@ -313,16 +339,20 @@ $('#learn').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.pick) choose(b.dataset.pick);
   else if (b.dataset.l === 'next') nextCard();
-  else if (b.dataset.l === 'reset') { deck().forEach(f => delete S.known[f.id]); save(); startLearn(); }
+  else if (b.dataset.l === 'reset') { deck(S.cardsHard).forEach(f => delete S.known[f.id]); save(); startLearn(); }
 });
-$('#l-sets').onchange = e => {
-  const k = e.target.value; S.sets = Object.keys(SETS).filter(x => x === k ? e.target.checked : S.sets.includes(x)); save();
-  drawSets(); $(`#l-sets [value=${k}]`).focus();
-  if (T.id && deck().includes(byId[T.id])) { T.q = pile().filter(id => id !== T.id || T.said); drawLearn(); } else startLearn(); // keep the card in play if it still belongs
-};
-const menu = $('#l-menu');
-document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target) && e.target.isConnected) menu.open = false; });
-menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+$('#l-mode').onclick = e => { const b = e.target.closest('button'); if (b) { S.cardsHard = b.dataset.hard === '1'; save(); drawSets(); startLearn(); } };
+document.querySelectorAll('.sets').forEach(box => box.onchange = e => {
+  const k = e.target.value, game = box.id === 'g-sets', hard = game ? S.hard : S.cardsHard, was = chosen(hard);
+  const now = Object.keys(SETS).filter(x => x === k ? e.target.checked : was.includes(x));
+  S.sets = k === 'all' ? e.target.checked ? Object.keys(SETS) : null : same(now, USUAL[hard ? 1 : 0]) ? null : now;
+  save(); drawSets(); box.querySelector(`[value=${k}]`).focus();
+  if (game || !G.log.length || G.done) { newGame(G.hard); drawGuess(game ? 'slide' : 'still'); } // a game half played in the other tab can be finished first
+  if (T.id && deck(S.cardsHard).includes(byId[T.id])) { T.q = pile().filter(id => id !== T.id || T.said); drawLearn(); } else startLearn(); // keep the card in play if it still belongs
+});
+const menus = [...document.querySelectorAll('.menu')];
+document.addEventListener('click', e => menus.forEach(m => { if (m.open && !m.contains(e.target) && e.target.isConnected) m.open = false; }));
+menus.forEach(m => m.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus(); } }));
 
 /* ---------- all flags ---------- */
 const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+ ]/g, ' ').replace(/ +/g, ' ').trim();
@@ -362,7 +392,7 @@ function show() {
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
 addEventListener('keydown', e => {
-  if (box.open || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
+  if (box.open || menus.some(m => m.open) || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
   if (view === 'guess' && !G.shown && !G.done && /^[1-4]$/.test(e.key) && cur().opts[e.key - 1]) answer(cur().opts[e.key - 1]);
   if (view === 'cards' && !T.done && !T.said && /^[1-4]$/.test(e.key)) choose(T.opts[e.key - 1]);
 });
@@ -371,7 +401,7 @@ function boot(d) {
   if (!d || d.v !== 2) d = {}; // ignore a game left open in an older version
   if (d.G && d.G.qs && d.G.qs.every(q => byId[q.id])) G = d.G; else newGame(S.hard);
   drawSets();
-  if (d.T && d.T.q && d.T.opts && byId[d.T.id] && deck().includes(byId[d.T.id])) { T = d.T; drawLearn(); } else startLearn();
+  if (d.T && d.T.q && d.T.opts && byId[d.T.id] && deck(S.cardsHard).includes(byId[d.T.id])) { T = d.T; drawLearn(); } else startLearn();
   crowd(['#FF9AC6', '#FFE14A']);
   drawGuess('still'); show();
   fly(HOUSE);

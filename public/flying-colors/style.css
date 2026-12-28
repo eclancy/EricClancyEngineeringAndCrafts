@@ -109,8 +109,8 @@ input::placeholder{color:inherit;opacity:.7}
   background-size:62px 100%,62px 100%;background-position:0 0,100% 0;background-repeat:no-repeat;transition:translate .15s}
 .ticket:hover{translate:0 -3px}
 .ticket.c{background-color:#fff}
-/* the biggest type that fits: --w is the longest word, --l the whole name, on one, two or three lines */
-.ticket span{--tall:100cqh;display:block;font-size:max(11px,min(var(--big,clamp(25px,2vw,40px)),100cqi/var(--w),max(min(96cqi/var(--l),var(--tall)*.8),min(165cqi/var(--l),var(--tall)*.44),min(235cqi/var(--l),var(--tall)*.295))))}
+/* the biggest type that fits: --w is the longest word, --l1 to --l3 the widest line when the name takes one, two or three */
+.ticket span{--tall:100cqh;display:block;font-size:max(11px,min(var(--big,clamp(25px,2vw,40px)),100cqi/var(--w),max(min(96cqi/var(--l1),var(--tall)*.8),min(96cqi/var(--l2),var(--tall)*.44),min(96cqi/var(--l3),var(--tall)*.295))))}
 .ticket.c span{--tall:(100cqh - 24px)}
 .ticket small{position:absolute;left:0;top:10px;width:31px;font:700 14px/1 Figtree,sans-serif}
 .ticket em{display:block;text-wrap:balance;margin-top:5px;font:600 14px/1.25 Figtree,sans-serif}
@@ -155,8 +155,9 @@ img.f.cut{box-shadow:none;filter:drop-shadow(0 0 1px #2b0820a0)}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;margin-top:-5px}
 .menu[open] summary::after{rotate:225deg;margin-top:5px}
-.menu fieldset{position:absolute;z-index:3;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 32px));margin:0;border:0;border-radius:20px;padding:10px;background:light-dark(#fff,#6a1f51);box-shadow:0 14px 40px #1b041373}
+.menu fieldset{position:absolute;z-index:3;right:0;top:calc(100% + 8px);width:min(660px,calc(100vw - 32px));max-height:max(240px,100svh - 190px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin:0;border:0;border-radius:20px;padding:10px;background:light-dark(#fff,#6a1f51);box-shadow:0 14px 40px #1b041373}
 .menu label{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:12px;font-weight:600;line-height:1.25;cursor:pointer}
+.menu .every,.menu p{grid-column:1/-1}.menu .every{margin-bottom:6px;background:var(--soft);font-weight:800}.menu p{margin:6px 12px 4px;font-size:15px;line-height:1.35;opacity:.9}
 .menu label:hover{background:var(--soft)}
 .menu input{flex:none}
 input[type=checkbox]{color-scheme:light} /* white boxes stay easy to see on plum */
@@ -194,7 +195,7 @@ dialog p{margin-top:8px}dialog .row{margin-top:18px;gap:8px 20px}
 .dots span{display:inline-flex;align-items:center;gap:7px}
 .dots i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
 
-footer{color:#ffd3e6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;padding-block:44px 40px;font-size:15px;
+footer{color:#ffd3e6;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px;padding-block:44px 40px;font-size:15px;
   background:linear-gradient(#ff5a4e 2px,#ffe14a 0 4px,#2fc48d 0 6px,#38b6f0 0 8px,#f0468f 0 10px,#0000 0),light-dark(#2b0820,#1c0314)}
 footer b{color:#fff;display:block;font-size:17px;margin-bottom:4px}
 
@@ -246,9 +247,9 @@ footer b{color:#fff;display:block;font-size:17px;margin-bottom:4px}
   header{padding-block:8px 10px;gap:8px}.name{font-size:min(25px,6.3vw)}
   .games a{padding-inline:6px}.games span{font-size:13px}.ref a{padding:0 10px;gap:7px;font-size:15px}
   .bar{padding-block:10px}
-  #v-guess .bar,#v-cards .bar{flex-wrap:nowrap;gap:12px}#v-guess h1,#v-cards h1{font-size:clamp(18px,5.4vw,23px)}#v-guess .seg button{padding-inline:13px}
-  .menu{flex:none}.menu summary{padding-inline:16px;gap:9px}
-  .stage{--low:150px;--top:32px;--t:clamp(62px,10svh,84px);--used:337px}
+  #v-guess .bar,#v-cards .bar{gap:8px}#v-guess h1,#v-cards h1{font-size:clamp(18px,5.4vw,23px)}
+  .opts{justify-content:space-between}.opts .seg button{min-height:40px}.menu summary{min-height:48px;padding-inline:16px;gap:9px}.menu fieldset{grid-template-columns:minmax(0,1fr);max-height:max(240px,100svh - 242px)}
+  .stage{--low:150px;--top:32px;--t:clamp(62px,10svh,84px);--used:368px}
   .valance{height:26px;background:radial-gradient(circle at 50% 0,#f0468f 0 17px,#b32467 18px 20px,#0000 21px) 50% 0/36px 34px repeat-x,linear-gradient(#b32467,#b32467) 0 0/100% 7px no-repeat}
   .ticket{--h:9px;--big:20px;background-image:none;padding:3px 11px 9px}.ticket.c span{--tall:(100cqh - 32px)}.ticket em{margin-top:2px;font-size:13px;line-height:1.15}.ticket small{display:none}
   .verdict{display:flex;flex-direction:column;align-items:stretch;gap:16px}.rest{order:1}.rest button{flex:1;max-width:120px}
@@ -262,13 +263,14 @@ footer b{color:#fff;display:block;font-size:17px;margin-bottom:4px}
   .act{padding:12px 0 8px}.tickets{gap:10px}.under{margin-top:4px;padding-inline:4px;gap:0 8px;font-size:clamp(13px,3.9vw,15px)}
   .learn{padding:12px 14px 16px;gap:12px}.looks{gap:8px}.look{padding:6px 6px 8px}.look img{margin-bottom:5px}
   .picks{display:flex;flex-direction:column;gap:10px}.picks .go{position:sticky;bottom:10px;min-height:50px;box-shadow:var(--edge),0 0 0 10px var(--plum)}
-  .looks{width:clamp(min(272px,100%),150svh - 722px,100%);align-self:center} /* small enough to leave room for the button below */
+  .looks{width:clamp(min(272px,100%),150svh - 768px,100%);align-self:center} /* small enough to leave room for the button below */
 main .sheet{padding:20px 16px 26px}
   .wall{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 14px}
 }
-@media(width<640px) and (height<=600px){.games span{display:none}.stage{--low:120px}}
+@media(width>=640px) and (width<760px){#v-guess .bar,#v-cards .bar{flex-wrap:nowrap;gap:12px}#v-guess h1,#v-cards h1{font-size:19px}.opts{flex:none;gap:8px}.opts .seg button{padding-inline:13px}.menu summary{padding-inline:15px;gap:9px}}
+@media(width<640px) and (height<=600px){.games span{display:none}.stage{--low:120px}#v-guess h1,#v-cards h1{position:absolute;opacity:0;pointer-events:none}.menu fieldset{max-height:max(240px,100svh - 190px)}}
 @media(max-width:385px){.ref svg{display:none}}
-@media(max-width:350px){.name{font-size:20px}.sign{flex-wrap:wrap}.bulbs{order:3;width:100%;justify-content:space-between}.games a{white-space:normal}}
+@media(max-width:350px){.opts{flex-wrap:nowrap}.opts .seg button{padding-inline:12px}.menu summary{padding-inline:13px}.name{font-size:20px}.sign{flex-wrap:wrap}.bulbs{order:3;width:100%;justify-content:space-between}.games a{white-space:normal}}
 /* short screens: laptops with a busy browser, and phones on their side */
 @media(height<=720px) and (width>=640px){header{padding-block:6px}.bar{padding-block:10px}main .panel{margin-bottom:14px}.sign{padding-block:10px}.verdict.verdict{padding:16px 20px;gap:10px}.verdict.verdict .go{margin-top:14px;min-height:50px}.rest button{font-size:14px}.act .head{margin-bottom:12px}.act .strip{gap:7px 12px}.learn{padding:12px 24px 18px;row-gap:14px}}
 @media(height<=480px) and (width>=640px){.games{order:0;width:auto}.games span{display:none}.games a{padding:7px 14px}.name{font-size:24px}header{gap:8px 18px}.stage{--low:max(54svh,190px);--top:32px;grid-template-columns:minmax(0,1fr) 46%}.act .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket{padding-inline:32px}.ticket small{display:none}.seg button{min-height:40px}.bar{padding-block:6px}.ticket{padding-block:4px 8px}.ticket em{margin-top:1px;font-size:13px}.act{padding-top:10px}.tickets{gap:8px}}
