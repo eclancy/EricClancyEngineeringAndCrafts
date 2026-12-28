@@ -142,7 +142,7 @@ export const gameSeo: Record<string, GameSeo> = {
       height: 675,
       alt: 'Crosshex: a star wizard winks behind her monocle, between a storm wizard and a fire wizard.',
     },
-    imageVersion: 3,
+    imageVersion: 4,
     genre: ['Hero shooter', 'First-person shooter'],
     platforms: ['Windows'],
     players: { min: 1, max: 8 },

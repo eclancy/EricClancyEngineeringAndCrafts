@@ -6,7 +6,7 @@ export const ART = '/games/crosshex/'
 
 /** A picture or clip that has been drawn or filmed again under its old name. Browsers keep these for
     up to a month, so raise the number whenever one of them changes. */
-export const fresh = (file: string) => `${ART}${file}?v=2`
+export const fresh = (file: string) => `${ART}${file}?v=3`
 
 /** What kind of fighter somebody is, in a word that any player of shooters knows. */
 export type Role =
@@ -55,7 +55,7 @@ export const wizards: Wizard[] = [
     about:
       'Flies above the fight and drops exploding fireballs on it. Great against groups, and hard to reach.',
     looks:
-      'Brandt, a glaring man with a black beard, a red pointed hat and a flame in his open palm',
+      'Brandt, a grinning man with a black beard, a red pointed hat and a flame over his open palm',
     move: ['Hot Heels', 'Hold jump to fly.'],
     passive: ['Heat', 'Direct hits make your blasts bigger. Overheat, and you drop.'],
     spells: [
@@ -81,7 +81,7 @@ export const wizards: Wizard[] = [
     about:
       'Slow, and very hard to knock out. Blocks the way with walls, soaks up damage and crushes anyone close.',
     looks:
-      'Grumbold, a broad old man with a huge brown beard and mushrooms growing on his hat',
+      'Grumbold, a broad, frowning man with a huge brown beard, and moss and mushrooms growing on his hat',
     move: ['Landslide', 'Crouch in the air to drop like a rock.'],
     passive: ['Rubble', 'Your boulders stay where they land, ready to be kicked.'],
     spells: [
@@ -107,7 +107,7 @@ export const wizards: Wizard[] = [
     about:
       'Heals friends and hurts enemies with the same shots. Washes attackers away, and slips out of danger as mist.',
     looks:
-      'Merrow, a calm old man with a long white beard, a blue hat and a ball of water over his palm',
+      'Merrow, a smiling old man with a long white beard, a blue hat and a ball of water over his palm',
     move: ['Undertow', 'Slide almost twice as far.'],
     passive: ['The Tide', 'Every 8 seconds, swap between healing more and hurting more.'],
     spells: [
@@ -158,7 +158,8 @@ export const wizards: Wizard[] = [
     colour: '#9ee6ff',
     about:
       'Leads from the front. Protects the team with a wall of ice, then charges in and freezes the enemy.',
-    looks: 'Brynja, a stern woman with blonde braids, blue war paint and a crown of ice',
+    looks:
+      'Brynja, a stern woman with blonde braids, blue war paint and ice on her fur hat',
     move: ['Black Ice', 'The longer you run straight, the faster you go.'],
     passive: ['Stored Winter', 'Damage your shield stops powers up your next swing.'],
     spells: [
@@ -262,7 +263,7 @@ export const wizards: Wizard[] = [
     about:
       'Drains life from whoever is close to keep himself and his team going, and raises the dead to help.',
     looks:
-      'Ambrose, a gaunt grey man with long white hair, candles on his top hat and a coffin on his back',
+      'Ambrose, a gaunt grey man with long white hair, tipping a tall top hat with candles on its brim',
     move: ['Dead Weight', 'Hard to push, and hard to slow.'],
     passive: ['The Ledger', 'Every knock-out near you makes your spells stronger.'],
     spells: [
@@ -288,7 +289,7 @@ export const wizards: Wizard[] = [
     about:
       'Rewinds the damage friends have taken, speeds them up and slows the enemy down. Quick on her feet.',
     looks:
-      'Tamsin, a smiling young woman with swept-back teal hair, in front of a big brass clock wheel',
+      'Tamsin, a laughing young woman with teal hair and one white streak, in front of a big brass clock wheel',
     move: ['Spare Second', 'Jump again in the air to dash.'],
     passive: ['On Credit', 'Cast a spell early, and wait longer for the next.'],
     spells: [
@@ -314,7 +315,7 @@ export const wizards: Wizard[] = [
     about:
       'Throws potions that heal friends and burst on enemies. Makes her team hit harder. Easy to pick up.',
     looks:
-      'Juniper, a cheerful woman with auburn curls, round glasses and a leather apron hung with potion bottles',
+      'Juniper, a cheerful woman with auburn curls and round glasses, holding up a bubbling potion',
     move: ['Rubber Soles', 'Jump again as you land to go higher.'],
     passive: ['Mixing', 'Your Fizz sets off the potions you have left lying about.'],
     spells: [
