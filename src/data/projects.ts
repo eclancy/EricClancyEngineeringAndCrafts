@@ -14,17 +14,17 @@ import tohmEmberdeep from '../assets/projects/the-last-wizard-survivors/emberdee
 import tohmBossElderbark from '../assets/projects/the-last-wizard-survivors/boss-elderbark.jpg'
 import tohmFrozenWaste from '../assets/projects/the-last-wizard-survivors/frozen-waste.jpg'
 import tohmLevelUp from '../assets/projects/the-last-wizard-survivors/level-up.jpg'
-import wwTitleScreen from '../assets/projects/wizard-wars/title-screen.jpg'
+import wwCover from '../assets/projects/wizard-wars/cover.jpg'
 import wwVolcano from '../assets/projects/wizard-wars/volcano.jpg'
 import wwStormPlateau from '../assets/projects/wizard-wars/storm-plateau.jpg'
 import wwSwamp from '../assets/projects/wizard-wars/swamp.jpg'
 import wwCharacterSelect from '../assets/projects/wizard-wars/character-select.jpg'
-import tfwsTitleScreen from '../assets/projects/the-farther-we-stray/title-screen.jpg'
+import tfwsCover from '../assets/projects/the-farther-we-stray/cover.jpg'
 import tfwsLanternRow from '../assets/projects/the-farther-we-stray/lantern-row.jpg'
 import tfwsGildedGardens from '../assets/projects/the-farther-we-stray/gilded-gardens.jpg'
 import tfwsCountryMap from '../assets/projects/the-farther-we-stray/country-map.jpg'
 import tfwsHomeBase from '../assets/projects/the-farther-we-stray/home-base.jpg'
-import chTitleScreen from '../assets/projects/crosshex/title-screen.jpg'
+import chCover from '../assets/projects/crosshex/cover.jpg'
 import chUnderTheWell from '../assets/projects/crosshex/under-the-well.jpg'
 import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
 import chMaelstrom from '../assets/projects/crosshex/maelstrom.jpg'
@@ -57,6 +57,8 @@ export interface Project {
   liveLabel?: string
   /** Optional headline actions, rendered as standout buttons above the others. */
   callsToAction?: { href: string; label: string; emoji?: string }[]
+  /** Its card shows the first one until you flip through them: the game's art, without the
+   *  title screen's menu. */
   images?: ProjectImage[]
   /** Set for a game: it gets a page at /games/<id>, and copies already installed check
    *  /<id>/version.json for updates (see nginx.conf). Not downloadable from here until
@@ -101,7 +103,178 @@ export const platformsOf = (project: Project) =>
 
 // Curated from each project's README / design docs. Refresh via the
 // content-updater agent when a project's scope or stack changes.
+// The home page lists them in this order.
 export const projects: Project[] = [
+  {
+    id: 'the-last-wizard-survivors',
+    name: 'The Last Wizard: Survivors',
+    tagline: 'A roguelite auto-shooter in the Vampire Survivors mold.',
+    description:
+      'A dark wizard took every wizard who might rival him, and missed one. Build a run ' +
+      'from 45 spells, survive the horde, and free the others.',
+    tech: ['Godot 4.5', 'C#', '.NET 9'],
+    game: {
+      repo: 'TheLastWizardSurvivors',
+      players: '1 player',
+      platform: 'Windows, Linux and Android',
+      about: [
+        'You move; your spells fire themselves. Every run asks the same question: what did ' +
+          'you pick, and where did you stand?',
+        'Thirteen chapters lie between you and the dark wizard, each with its own creatures ' +
+          'and its own boss. The wizards he took are held along the way, out of history and ' +
+          'legend. Free one, and they join you with their own spell.',
+        'There are 45 spells, 21 wizards and 63 relics to build a run from. Spells change ' +
+          'shape at levels four and eight, and some combine into new ones.',
+        'Some of the art is drawn by code and some is painted with an image model. The ' +
+          "game's own scripts then fit all of it to one palette of pixel art. Every sound and " +
+          'every note of music is made by code, with no recorded audio.',
+      ],
+    },
+    callsToAction: [
+      {
+        href: '/games/the-last-wizard-survivors',
+        label: 'See The Last Wizard',
+        emoji: '🎮',
+      },
+    ],
+    images: [
+      {
+        src: tohmTitleScreen,
+        alt: 'The Last Wizard: Survivors title screen: a pixel-art wizard in blue robes stands in a glowing golden circle in a dark forest',
+      },
+      {
+        src: tohmEmberdeep,
+        alt: 'In the Emberdeep, scorching rays, fireballs and black tentacles tear into a packed crowd of stone monsters',
+      },
+      {
+        src: tohmBossElderbark,
+        alt: 'Boss fight with Elderbark, the Treant: a red-haired wizard fires scorching rays and fireballs in every direction',
+      },
+      {
+        src: tohmFrozenWaste,
+        alt: 'A wizard in red fights from the middle of a pack of frost monsters in the Frozen Waste',
+      },
+      {
+        src: tohmLevelUp,
+        alt: 'The level-up screen offering Aegis Ward, Obsidian Spike and Cone of Cold',
+      },
+    ],
+  },
+  {
+    id: 'crosshex',
+    name: 'Crosshex',
+    tagline: 'A first-person hero shooter where everybody is a wizard.',
+    description:
+      'Eleven wizards with spells of their own, a twelve-night story for up to four, and ' +
+      'seven more ways to duel.',
+    tech: ['Godot 4.5', 'C#', '.NET 9'],
+    game: {
+      repo: 'Crosshex',
+      players: '1–8 players, online, or 2 at one screen',
+      platform: 'Windows',
+      about: [
+        'Something under the well has the old archmages, and wants the rest. The Thirteenth ' +
+          'Night is a story of twelve nights, for one to four: with friends online, or two of ' +
+          'you at one screen, and the computer plays whoever is missing. Leave a hex on an ' +
+          'enemy, and a spell from somebody else sets it off.',
+        'Eleven wizards, and no two play alike. One flies and rains fire, one looks through ' +
+          'her staff to shoot across the map, one takes back what has just happened, and one ' +
+          'keeps a list of everybody who falls. Each has eight spells to choose from, ways to ' +
+          'bend them, and a skill tree for the story.',
+        'Seven other modes on eleven maps, from one-on-one duels to a four-against-four siege ' +
+          'with a stone golem, against the computer on Easy, Normal or Hard or with up to ' +
+          'eight online. It plays with keyboard and mouse or a controller.',
+      ],
+    },
+    callsToAction: [
+      {
+        href: '/games/crosshex',
+        label: 'See Crosshex',
+        emoji: '🎮',
+      },
+    ],
+    images: [
+      {
+        src: chCover,
+        alt: 'Crosshex: a star wizard winks through the crosshair of her staff, between a fire wizard and a lightning wizard',
+      },
+      {
+        src: chUnderTheWell,
+        alt: 'The last night of the story: two wizards cross their spells on an enemy at the bottom of the well',
+      },
+      {
+        src: chTwoAtOneScreen,
+        alt: 'Two players at one screen, one view above the other, fight their way through a village at dusk',
+      },
+      {
+        src: chGrandOrrery,
+        alt: "Looking through the golden rings of a star wizard's staff at a storm wizard across the Grand Orrery",
+      },
+      {
+        src: chMaelstrom,
+        alt: "A water wizard calls up a whirlpool in the undertakers' village, among skeletons and a frost wizard",
+      },
+      {
+        src: chChooseYourWizard,
+        alt: 'Choosing a wizard: Lyra, the star wizard, with her spells listed and the other ten below',
+      },
+    ],
+  },
+  {
+    id: 'the-farther-we-stray',
+    name: 'The Farther We Stray',
+    tagline: 'Catch strays, breed your beasts, and lead them into battle.',
+    description:
+      'Turn-based tactics on isometric maps, where every creature is generated: no two ' +
+      'beasts, and no two squads, are alike.',
+    tech: ['Godot 4.5', 'C#', '.NET 9'],
+    game: {
+      repo: 'TheFartherWeStray',
+      players: '1 player',
+      platform: 'Windows and Android',
+      about: [
+        'Catch strays, breed and train your beasts, and lead them in turn-based battles on ' +
+          'isometric maps, from your farmyard home out to a gilded city and the undercity ' +
+          'beneath it.',
+        'Every creature is built from a seed and drawn by code, from its body and parts to ' +
+          'its element and temper. Its parts are its gear, and its body decides which of 51 ' +
+          'jobs it can learn. Breed two beasts for a child that takes after both, or graft ' +
+          'on parts and machine augments at the lab.',
+        'Take contracts around the country, duel rival tamers and fight in the coliseum. ' +
+          'An early build: the story is still being written, and the game keeps itself up ' +
+          'to date as it grows. On Android it plays held sideways, with a game pad on screen.',
+      ],
+    },
+    callsToAction: [
+      {
+        href: '/games/the-farther-we-stray',
+        label: 'See The Farther We Stray',
+        emoji: '🎮',
+      },
+    ],
+    images: [
+      {
+        src: tfwsCover,
+        alt: 'The Farther We Stray: a tamer and three beasts look up at a golden city above a smoking undercity at dusk',
+      },
+      {
+        src: tfwsLanternRow,
+        alt: 'A battle on Lantern Row in the rain: two packs of beasts face off among barrels, crates and street lamps',
+      },
+      {
+        src: tfwsGildedGardens,
+        alt: 'A battle in the Gilded Gardens of the city above, among a fountain, statues, hedges and pools',
+      },
+      {
+        src: tfwsCountryMap,
+        alt: 'The country map: home on the coast, the Gardens in the golden city above, and Lantern Row at the edge of the undercity',
+      },
+      {
+        src: tfwsHomeBase,
+        alt: 'The home base: the tamer in the farmyard, with beasts by the fence and stations to walk to',
+      },
+    ],
+  },
   {
     id: 'drawfight',
     name: 'DrawFight',
@@ -232,61 +405,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'the-last-wizard-survivors',
-    name: 'The Last Wizard: Survivors',
-    tagline: 'A roguelite auto-shooter in the Vampire Survivors mold.',
-    description:
-      'A dark wizard took every wizard who might rival him, and missed one. Build a run ' +
-      'from 45 spells, survive the horde, and free the others.',
-    tech: ['Godot 4.5', 'C#', '.NET 9'],
-    game: {
-      repo: 'TheLastWizardSurvivors',
-      players: '1 player',
-      platform: 'Windows, Linux and Android',
-      about: [
-        'You move; your spells fire themselves. Every run asks the same question: what did ' +
-          'you pick, and where did you stand?',
-        'Thirteen chapters lie between you and the dark wizard, each with its own creatures ' +
-          'and its own boss. The wizards he took are held along the way, out of history and ' +
-          'legend. Free one, and they join you with their own spell.',
-        'There are 45 spells, 21 wizards and 63 relics to build a run from. Spells change ' +
-          'shape at levels four and eight, and some combine into new ones.',
-        'Some of the art is drawn by code and some is painted with an image model. The ' +
-          "game's own scripts then fit all of it to one palette of pixel art. Every sound and " +
-          'every note of music is made by code, with no recorded audio.',
-      ],
-    },
-    callsToAction: [
-      {
-        href: '/games/the-last-wizard-survivors',
-        label: 'See The Last Wizard',
-        emoji: '🎮',
-      },
-    ],
-    images: [
-      {
-        src: tohmTitleScreen,
-        alt: 'The Last Wizard: Survivors title screen: a pixel-art wizard in blue robes stands in a glowing golden circle in a dark forest',
-      },
-      {
-        src: tohmEmberdeep,
-        alt: 'In the Emberdeep, scorching rays, fireballs and black tentacles tear into a packed crowd of stone monsters',
-      },
-      {
-        src: tohmBossElderbark,
-        alt: 'Boss fight with Elderbark, the Treant: a red-haired wizard fires scorching rays and fireballs in every direction',
-      },
-      {
-        src: tohmFrozenWaste,
-        alt: 'A wizard in red fights from the middle of a pack of frost monsters in the Frozen Waste',
-      },
-      {
-        src: tohmLevelUp,
-        alt: 'The level-up screen offering Aegis Ward, Obsidian Spike and Cone of Cold',
-      },
-    ],
-  },
-  {
     id: 'wizard-wars',
     name: 'Wizard Wars',
     tagline: 'A wizard battle arena for up to four players.',
@@ -297,6 +415,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/eclancy/WizardWars',
     game: {
       repo: 'WizardWars',
+      downloadable: true,
       platform: 'Windows and Linux',
       players: '1–4 players, local',
       about: [
@@ -311,15 +430,15 @@ export const projects: Project[] = [
     },
     callsToAction: [
       {
-        href: '/games/wizard-wars',
-        label: 'See Wizard Wars',
+        href: '/wizard-wars/download',
+        label: 'Play Wizard Wars',
         emoji: '🎮',
       },
     ],
     images: [
       {
-        src: wwTitleScreen,
-        alt: 'Wizard Wars title screen: four cartoon wizards rise from an open spellbook',
+        src: wwCover,
+        alt: 'Wizard Wars: four cartoon wizards on a crystal ball, in front of an open spellbook',
       },
       {
         src: wwVolcano,
@@ -336,121 +455,6 @@ export const projects: Project[] = [
       {
         src: wwCharacterSelect,
         alt: 'Choose Your Wizard: seven wizards, from fire and frost to shadow and wind, with player one locked in',
-      },
-    ],
-  },
-  {
-    id: 'the-farther-we-stray',
-    name: 'The Farther We Stray',
-    tagline: 'Catch strays, breed your beasts, and lead them into battle.',
-    description:
-      'Turn-based tactics on isometric maps, where every creature is generated: no two ' +
-      'beasts, and no two squads, are alike.',
-    tech: ['Godot 4.5', 'C#', '.NET 9'],
-    game: {
-      repo: 'TheFartherWeStray',
-      players: '1 player',
-      platform: 'Windows and Android',
-      about: [
-        'Catch strays, breed and train your beasts, and lead them in turn-based battles on ' +
-          'isometric maps, from your farmyard home out to a gilded city and the undercity ' +
-          'beneath it.',
-        'Every creature is built from a seed and drawn by code, from its body and parts to ' +
-          'its element and temper. Its parts are its gear, and its body decides which of 51 ' +
-          'jobs it can learn. Breed two beasts for a child that takes after both, or graft ' +
-          'on parts and machine augments at the lab.',
-        'Take contracts around the country, duel rival tamers and fight in the coliseum. ' +
-          'An early build: the story is still being written, and the game keeps itself up ' +
-          'to date as it grows. On Android it plays held sideways, with a game pad on screen.',
-      ],
-    },
-    callsToAction: [
-      {
-        href: '/games/the-farther-we-stray',
-        label: 'See The Farther We Stray',
-        emoji: '🎮',
-      },
-    ],
-    images: [
-      {
-        src: tfwsTitleScreen,
-        alt: 'The Farther We Stray title screen: a tamer and three beasts look up at a golden city above a smoking undercity, beside the menu',
-      },
-      {
-        src: tfwsLanternRow,
-        alt: 'A battle on Lantern Row in the rain: two packs of beasts face off among barrels, crates and street lamps',
-      },
-      {
-        src: tfwsGildedGardens,
-        alt: 'A battle in the Gilded Gardens of the city above, among a fountain, statues, hedges and pools',
-      },
-      {
-        src: tfwsCountryMap,
-        alt: 'The country map: home on the coast, the Gardens in the golden city above, and Lantern Row at the edge of the undercity',
-      },
-      {
-        src: tfwsHomeBase,
-        alt: 'The home base: the tamer in the farmyard, with beasts by the fence and stations to walk to',
-      },
-    ],
-  },
-  {
-    id: 'crosshex',
-    name: 'Crosshex',
-    tagline: 'A first-person hero shooter where everybody is a wizard.',
-    description:
-      'Eleven wizards with spells of their own, a twelve-night story for up to four, and ' +
-      'seven more ways to duel.',
-    tech: ['Godot 4.5', 'C#', '.NET 9'],
-    game: {
-      repo: 'Crosshex',
-      players: '1–8 players, online, or 2 at one screen',
-      platform: 'Windows',
-      about: [
-        'Something under the well has the old archmages, and wants the rest. The Thirteenth ' +
-          'Night is a story of twelve nights, for one to four: with friends online, or two of ' +
-          'you at one screen, and the computer plays whoever is missing. Leave a hex on an ' +
-          'enemy, and a spell from somebody else sets it off.',
-        'Eleven wizards, and no two play alike. One flies and rains fire, one looks through ' +
-          'her staff to shoot across the map, one takes back what has just happened, and one ' +
-          'keeps a list of everybody who falls. Each has eight spells to choose from, ways to ' +
-          'bend them, and a skill tree for the story.',
-        'Seven other modes on eleven maps, from one-on-one duels to a four-against-four siege ' +
-          'with a stone golem, against the computer on Easy, Normal or Hard or with up to ' +
-          'eight online. It plays with keyboard and mouse or a controller.',
-      ],
-    },
-    callsToAction: [
-      {
-        href: '/games/crosshex',
-        label: 'See Crosshex',
-        emoji: '🎮',
-      },
-    ],
-    images: [
-      {
-        src: chTitleScreen,
-        alt: 'Crosshex title screen: eleven wizards stand on a chessboard courtyard under a purple evening sky',
-      },
-      {
-        src: chUnderTheWell,
-        alt: 'The last night of the story: two wizards cross their spells on an enemy at the bottom of the well',
-      },
-      {
-        src: chTwoAtOneScreen,
-        alt: 'Two players at one screen, one view above the other, fight their way through a village at dusk',
-      },
-      {
-        src: chGrandOrrery,
-        alt: "Looking through the golden rings of a star wizard's staff at a storm wizard across the Grand Orrery",
-      },
-      {
-        src: chMaelstrom,
-        alt: "A water wizard calls up a whirlpool in the undertakers' village, among skeletons and a frost wizard",
-      },
-      {
-        src: chChooseYourWizard,
-        alt: 'Choosing a wizard: Lyra, the star wizard, with her spells listed and the other ten below',
       },
     ],
   },

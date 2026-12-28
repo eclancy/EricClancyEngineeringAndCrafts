@@ -17,7 +17,7 @@ export const GAMES = {
     repo: 'TheLastWizardSurvivors-updates',
     comingSoon: true,
   },
-  'wizard-wars': { name: 'Wizard Wars', repo: 'WizardWars', comingSoon: true },
+  'wizard-wars': { name: 'Wizard Wars', repo: 'WizardWars' },
   'the-farther-we-stray': {
     name: 'The Farther We Stray',
     repo: 'TheFartherWeStray-updates',
