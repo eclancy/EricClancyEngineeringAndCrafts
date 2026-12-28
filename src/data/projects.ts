@@ -41,6 +41,7 @@ import cpPriceAnOrder from '../assets/projects/case-price/price-an-order.jpg'
 import fcTitleScreen from '../assets/projects/flying-colors/title-screen.jpg'
 import fcTrueColors from '../assets/projects/flying-colors/true-colors.jpg'
 import fcRightAnswer from '../assets/projects/flying-colors/right-answer.jpg'
+import fcCaptureTheFlag from '../assets/projects/flying-colors/capture-the-flag.jpg'
 import fcFlashcards from '../assets/projects/flying-colors/flashcards.jpg'
 import fcAllFlags from '../assets/projects/flying-colors/all-flags.jpg'
 import emLogo from '../assets/projects/erics-miniatures/logo.png'
@@ -541,8 +542,9 @@ export const projects: Project[] = [
     name: 'Flying Colors',
     tagline: 'Guess the flag from nothing but its colors.',
     description:
-      'A flag quiz on a theater stage, full of look-alikes. 405 flags, from countries and ' +
-      'pride to pirates and lost empires, with a flashcard mode too.',
+      'Two flag games on a theater stage: name a flag from its colors, or spot it among ' +
+      'look-alikes. 405 flags, from countries and pride to pirates and lost empires, plus ' +
+      'flashcards for learning them.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     sitePath: '/flying-colors',
     callsToAction: [
@@ -566,8 +568,12 @@ export const projects: Project[] = [
         alt: 'A right answer: the curtains open on the pansexual flag while the audience waves small ones',
       },
       {
+        src: fcCaptureTheFlag,
+        alt: 'The second game: Norway on a sign over the stage, and four Nordic flags to choose from',
+      },
+      {
         src: fcFlashcards,
-        alt: 'A flashcard question: Norway on a sign over the stage, and four Nordic flags to choose from',
+        alt: 'A flipped flashcard for South Africa, under a bar showing 24 of 72 flags learned',
       },
       {
         src: fcAllFlags,
