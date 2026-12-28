@@ -2,8 +2,8 @@ import { projects } from '../data/projects'
 import { AnimatedEmoji } from '../components/AnimatedEmoji'
 import { ProjectCard } from '../components/ProjectCard'
 
-// Projects that live on this site, at an address of their own: Flying Colors, for now. The id
-// isn't "projects" because the games have that one.
+// Everything that isn't one of the games above. The id isn't "projects" because the games have
+// that one.
 export function OtherProjects() {
   return (
     <section
@@ -16,7 +16,7 @@ export function OtherProjects() {
       </h2>
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects
-          .filter((project) => project.sitePath)
+          .filter((project) => !project.game)
           .map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

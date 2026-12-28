@@ -5,7 +5,6 @@ import { EcecLogo } from './EcecLogo'
 const links = [
   { href: '#projects', label: 'Games' },
   { href: '#other-projects', label: 'Projects' },
-  { href: '#crafts', label: 'Crafts' },
   { href: '#expertise', label: 'Experience' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
@@ -15,7 +14,7 @@ const linkClass =
   'rounded-full px-3 py-1.5 text-sm font-semibold text-slate-300 transition hover:bg-violet-500/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-300'
 
 // Sticks to the top of the home page. On a phone or a narrow tablet the links fold into a
-// menu button, since six of them beside the logo would not fit.
+// menu button, since five of them beside the logo would not fit.
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
 
