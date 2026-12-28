@@ -10,7 +10,9 @@
 // Each new confirmed sign-up is also emailed to Eric (MAIL_TO).
 //
 // Every few minutes it checks each game's newest GitHub Release. The first time it sees a game it
-// only remembers the tag, so a deploy never emails anyone about a release they already had.
+// only remembers the tag, so a deploy never emails anyone about a release they already had. It
+// does the same with a release that has been out for a week, which is no news any more: one it
+// comes across late, as when a game's releases move to another repo.
 //
 // A game that is coming soon has `comingSoon` on its line in games.js. When that comes off, the
 // game has launched, and everyone confirmed for it gets one email saying so.
@@ -38,6 +40,7 @@ const MAIL_TO = process.env.MAIL_TO || 'eric@ecec.dev'
 // forwarded), so without this a reply to an update email would be lost.
 const REPLY_TO = process.env.UPDATES_REPLY_TO || 'eric@ecec.dev'
 const POLL_MS = Number(process.env.POLL_MINUTES || 10) * 60_000
+const NEWS_MS = 7 * 24 * 3_600_000 // how long after it is published a release is still news
 
 // A game's id from before it was renamed, and the id it has now. Kept on purpose: The Last
 // Wizard: Survivors was called The One He Missed, and before that Wizard Survivors, and its
@@ -195,8 +198,9 @@ ${total} now.`,
 }
 
 function releaseEmail(sub, game, version, notes) {
-  const { name } = GAMES[game]
+  const { name, comingSoon } = GAMES[game]
   const unsubscribe = `${SITE}/api/updates/unsubscribe?t=${sub.token}`
+  if (comingSoon) return previewEmail(sub, game, version, notes, unsubscribe)
   const download = `${SITE}/${game}/download`
   return {
     from: MAIL_FROM,
@@ -215,6 +219,32 @@ function releaseEmail(sub, game, version, notes) {
         `Already have it? It updates itself the next time it starts.`,
       ],
       { href: download, label: `Play ${escape(name)}` },
+      `You get these because you signed up at ecec.dev/games/${game}. <a href="${unsubscribe}" style="color:#6b6780">Unsubscribe</a>.`,
+    ),
+  }
+}
+
+// A new version of a game that is still coming soon. Some people have it installed already, but
+// most who get this can't play it yet, so it doesn't say that it is out or offer a download.
+function previewEmail(sub, game, version, notes, unsubscribe) {
+  const { name } = GAMES[game]
+  const link = `${SITE}/games/${game}`
+  const have = 'Already have it? It updates itself the next time it starts.'
+  const wait = `Still waiting for it? ${name} is coming soon, and you'll get an email the day it's out.`
+  return {
+    from: MAIL_FROM,
+    to: [sub.email],
+    reply_to: REPLY_TO,
+    subject: `What's new in ${name} ${version}`,
+    headers: {
+      'List-Unsubscribe': `<${unsubscribe}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    },
+    text: `What's new in ${name} ${version}\n\n${notes}\n\n${wait}\n\n${have}\n\nSee the game: ${link}\n\nUnsubscribe: ${unsubscribe}`,
+    html: htmlEmail(
+      `What's new in ${escape(name)} ${escape(version)}`,
+      [escape(notes).replace(/\n/g, '<br>'), escape(wait), have],
+      { href: link, label: 'See the game' },
       `You get these because you signed up at ecec.dev/games/${game}. <a href="${unsubscribe}" style="color:#6b6780">Unsubscribe</a>.`,
     ),
   }
@@ -310,6 +340,10 @@ async function checkReleases() {
       entry.lastTag = release.tag_name
       await save() // remembered before sending: an email may be missed, but never sent twice
       if (first) continue
+      if (Date.now() - Date.parse(release.published_at) > NEWS_MS) {
+        console.log(`${game} ${release.tag_name}: out for over a week, no email`)
+        continue
+      }
 
       const notes = playerNotes(release.body)
       const confirmed = entry.subscribers.filter((s) => s.confirmed)

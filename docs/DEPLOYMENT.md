@@ -141,7 +141,12 @@ container (`updates/server.js`).
 - **When it emails:** it checks each game's newest GitHub Release every 10 minutes. A release
   with player-facing notes (`release.sh X.Y.Z "what changed"`) emails everyone confirmed for that
   game; a release without notes sends nothing. The first time it sees a game it only remembers
-  the current release, so a fresh deploy never emails anyone.
+  the current release, so a fresh deploy never emails anyone; nor does a release it comes across
+  more than a week late. For a game that is coming soon the email says what's new and that it is
+  not out yet, because most people who get it can't play it.
+- **Where the releases are:** `repo` on the game's line in `updates/games.js`, the same as in
+  `nginx.conf`'s `$game_repo`. When a game's releases move, change both; the build stops if only
+  one is changed.
 - **When a game launches:** a game that is coming soon has `comingSoon: true` on its line in
   `updates/games.js`. Taking that off is what announces the launch: once it is deployed, everyone
   confirmed for the game gets one "is out" email with a link to its page. Do it in the change that
