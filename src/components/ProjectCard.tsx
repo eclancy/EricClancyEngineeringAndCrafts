@@ -22,7 +22,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
       className="ecec-project-card flex scroll-mt-6 flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 shadow-lg shadow-black/20 transition hover:border-violet-500/60"
     >
       {project.images && (
-        <ImageCarousel images={project.images} name={project.name} className="mb-1" />
+        <div className="relative mb-1">
+          <ImageCarousel images={project.images} name={project.name} />
+          {/* No game is downloadable from here until launch, but for the free ones. A tab on the
+              picture, not a line of its own, so the buttons line up across a row of cards; on the
+              right, since title screens keep their logos on the left. */}
+          {project.game && !project.game.downloadable && (
+            <p className="pointer-events-none absolute right-0 top-0 rounded-bl-xl rounded-tr-xl bg-slate-950/85 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-fuchsia-200">
+              Coming soon
+            </p>
+          )}
+        </div>
       )}
       <h3 className="text-xl font-semibold text-slate-100">
         {pageUrl ? (
@@ -58,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {/* Takes up any spare height, so the buttons sit at the bottom of every card in a row. */}
       <div className="-mt-3 flex-1" aria-hidden="true" />
       {project.callsToAction && project.callsToAction.length > 0 && (
-        <div className="mt-2 grid gap-3">
+        <div className="mt-2 grid grid-cols-1 gap-3">
           {project.callsToAction.map((cta) => (
             <a
               key={cta.href}
@@ -68,7 +78,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 target: '_blank',
                 rel: 'noreferrer noopener',
               })}
-              className="ecec-cta group flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-3.5 text-base font-extrabold text-white transition hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-300"
+              // A long name wraps inside the same height, never pushing the button past the card.
+              className="ecec-cta group flex min-h-14 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-[0.9375rem] font-extrabold leading-tight text-white transition hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-300"
             >
               {cta.emoji && (
                 <span aria-hidden="true" className="ecec-cta-emoji text-xl">
@@ -85,12 +96,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </a>
           ))}
         </div>
-      )}
-      {/* No game is downloadable from here until launch, but for the free ones. */}
-      {project.game && !project.game.downloadable && (
-        <p className="mt-2 rounded-xl border border-dashed border-fuchsia-400/50 px-4 py-3 text-center text-sm font-semibold text-fuchsia-200">
-          <span aria-hidden="true">⏳</span> Coming soon
-        </p>
       )}
       {/* Games keep their source link on their own page; the card's title opens that page. */}
       {!project.game && (project.repoUrl || project.liveUrl) && (

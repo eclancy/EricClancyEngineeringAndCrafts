@@ -101,7 +101,7 @@ export const gameSeo: Record<string, GameSeo> = {
     description:
       'Fire, frost, earth or lightning: a wizard battle arena for up to four players. ' +
       'Coming soon.',
-    image: { width: 1200, height: 750, alt: 'The Wizard Wars title screen.' },
+    image: { width: 1200, height: 675, alt: 'The Wizard Wars title screen.' },
     genre: ['Party', 'Battle arena'],
     platforms: ['Windows', 'Linux'],
     players: { min: 1, max: 4 },
