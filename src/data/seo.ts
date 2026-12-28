@@ -97,14 +97,15 @@ export const gameSeo: Record<string, GameSeo> = {
   },
   'wizard-wars': {
     name: 'Wizard Wars',
-    title: 'Wizard Wars – 4-Player Wizard Battle Game',
+    title: 'Wizard Wars – Free 4-Player Wizard Battle Game',
     description:
       'Seven wizards, 35 spells and six arenas: a wizard battle game for up to four ' +
-      'players on one screen. Coming soon.',
+      'players on one screen. Free for Windows and Linux.',
     image: { width: 1200, height: 675, alt: 'The Wizard Wars title screen.' },
     genre: ['Party', 'Battle arena'],
     platforms: ['Windows', 'Linux'],
     players: { min: 1, max: 4 },
+    free: true,
   },
   'the-farther-we-stray': {
     name: 'The Farther We Stray',
