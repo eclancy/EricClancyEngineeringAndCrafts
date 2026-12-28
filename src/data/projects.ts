@@ -550,7 +550,7 @@ export const projects: Project[] = [
     tagline: 'Guess the flag from nothing but its colors.',
     description:
       'A flag quiz on a theater stage, full of look-alikes. 405 flags, from countries and ' +
-      'pride to pirates and lost empires, with flashcards to learn them.',
+      'pride to pirates and lost empires, with a flashcard mode too.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     sitePath: '/flying-colors',
     callsToAction: [
@@ -575,7 +575,7 @@ export const projects: Project[] = [
       },
       {
         src: fcFlashcards,
-        alt: 'A flashcard for Norway, with the flags of Iceland, Denmark, Norway and Finland to pick from',
+        alt: 'A flashcard question: Norway on a sign over the stage, and four Nordic flags to choose from',
       },
       {
         src: fcAllFlags,

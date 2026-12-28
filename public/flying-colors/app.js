@@ -11,12 +11,12 @@ const KINDS = { pride: 'Pride flags', country: 'Country flags', place: 'Territor
 
 /* ---------- saved between visits, in this browser only ---------- */
 const KEY = 'flag-game-v1';
-const S = { top: [0, 0], known: {}, names: false, hard: false, cardsHard: false, sets: null }; // sets: null means the usual flags for the level
+const S = { top: [0, 0], cards: false, names: false, hard: false, sets: null }; // sets: null means the usual flags for the level
 try {
-  const old = JSON.parse(localStorage.getItem('stripe-tease-v1')); // cards learned before the site was renamed
-  Object.assign(S, old && { known: old.known }, JSON.parse(localStorage.getItem(KEY)));
+  Object.assign(S, JSON.parse(localStorage.getItem(KEY)));
+  delete S.known; delete S.cardsHard; // from when Flashcards kept track of what you had learned
 } catch (e) {}
-/* ---------- which flags are in play: one choice for both games ---------- */
+/* ---------- which flags are in play ---------- */
 const famous = f => FAMOUS.includes(f.name);
 const SETS = { // every flag is in exactly one; the number is its share of a True Colors game
   countries: ['Famous countries', f => f.kind === 'country' && famous(f), 2],
@@ -30,7 +30,7 @@ const SETS = { // every flag is in exactly one; the number is its share of a Tru
   signals: ['Ship signal flags', f => f.region === 'Signal flags', .5],
   groups: ['Cultures and world groups', f => /^(Cultures and causes|World groups)$/.test(f.region), .5]
 };
-const USUAL = [['countries', 'pride'], ['countries2', 'pride2', 'places', 'history', 'race', 'pirates', 'groups']]; // easy, hard
+const USUAL = [['countries', 'pride'], ['countries', 'pride', 'countries2', 'pride2']]; // easy, hard: the other sets are extras to add
 const same = (a, b) => a.length === b.length && a.every(k => b.includes(k));
 const chosen = hard => S.sets || USUAL[hard ? 1 : 0];
 const deck = hard => FLAGS.filter(f => chosen(hard).some(k => SETS[k][1](f)));
@@ -98,7 +98,7 @@ function fly(cs) {
   flight = requestAnimationFrame(step);
 }
 
-/* ---------- true colors: which of four flags has these colors? ---------- */
+/* ---------- the game: from colors to a flag's name and, with Flashcards on, from a name to its flag ---------- */
 // colors in different groups look different to anyone, even when they are close on paper
 const GROUPS = ['black,charcoal', 'gray,light gray', 'white,cream,pale pink', 'red,dark red,maroon', 'orange,burnt orange,peach', 'yellow,gold,pale yellow', 'lime,light green,green,dark green,olive,mint', 'turquoise,teal', 'sky blue,bright blue,blue,navy', 'indigo,purple,violet,lavender,plum', 'magenta,hot pink,rose,orchid,pink', 'brown,tan'].map(g => g.split(','));
 const group = c => GROUPS.findIndex(g => g.includes(nameOf(c)));
@@ -110,7 +110,7 @@ const pal = f => PAL[f.id];
 const kin = f => f.kind === 'place' || f.region === 'History' ? 'country' : f.kind;
 const plays = f => cols(f).length > 1; // a curtain in one color wouldn't be much of a puzzle
 
-let G; // { hard, qs: [{ id, show: colors, opts: ids or 'none', extra: added color, right }], i, log: [{ ok, said }], shown, done, record }
+let G; // { hard, qs: [{ id, card: a name to find the flag for, show: colors, opts: ids or 'none', extra: added color, right }], i, log: [{ ok, said }], shown, done, record }
 
 // a color borrowed from look-alikes that the flag has no shade of, and that doesn't turn it into some other flag
 function fake(f, hard) {
@@ -145,38 +145,57 @@ function question(f, hard, trick, none) {
      order.splice(rnd(order.length + 1), 0, extra);
   return { id: f.id, show: hard ? shuffle(order) : order, opts, extra, right: trick ? 'none' : f.id }; // easy keeps the flag's own color order
 }
-function newGame(hard) {
-  const picked = [], pools = {}, count = {};
-  chosen(hard).forEach(k => { pools[k] = shuffle(FLAGS.filter(f => SETS[k][1](f) && plays(f))); count[k] = 0; });
+function lineup(f, hard) { // a name, and the four flags to find it among
+  const mine = deck(hard), all = LOOKS[f.id].split(' ').map(id => byId[id]); // look-alikes, closest first; never one with the same picture
+  const close = [...all.filter(g => mine.includes(g)), ...all.filter(g => !mine.includes(g))]; // from the chosen flags if they have enough
+  let picks = [f];
+  if (hard) picks.push(...shuffle(close.slice(0, 4)).slice(0, 3));
+  else { // one look-alike, and two with clearly different colors
+    const own = close.filter(g => mine.includes(g)), like = g => g.kind === f.kind && (f.kind !== 'other' || g.region === f.region);
+    picks.push(shuffle(own.length ? own : close)[0]);
+    for (const from of [mine, FLAGS]) for (const g of shuffle(from.filter(like))) if (picks.length < 4 && !picks.includes(g) && !picks.some(p => twin(p, g))) picks.push(g);
+    for (const g of close) if (picks.length < 4 && !picks.includes(g)) picks.push(g);
+  }
+  return { id: f.id, card: true, opts: shuffle(picks).map(g => g.id), right: f.id };
+}
+function newGame() {
+  const hard = S.hard, turns = shuffle(Array.from({ length: 10 }, (_, i) => S.cards && i % 2 > 0)), picked = [], // half of the flags are flashcards, if they are on
+    pools = {}, count = {};
+  chosen(hard).forEach(k => { pools[k] = shuffle(FLAGS.filter(f => SETS[k][1](f))); count[k] = 0; });
   for (const strict of [true, false]) while (picked.length < 10) { // no two with the same colors, unless that's all there is
-    const ok = f => !picked.includes(f) && !(strict && picked.some(p => twin(p, f))), open = Object.keys(pools).filter(k => pools[k].some(ok));
+    const card = turns[picked.length], ok = f => (card || plays(f)) && !picked.includes(f) && !(strict && picked.some(p => twin(p, f))), open = Object.keys(pools).filter(k => pools[k].some(ok));
     if (!open.length) break;
     const k = rank(open, k => (count[k] + 2 * Math.random()) / SETS[k][2])[0]; // whichever set is furthest behind its share, give or take
     picked.push(pools[k].find(ok)); count[k]++;
   }
   // flags with a tiny extra color of their own never get a None ticket: that would be unfair
-  const plainOnes = shuffle(picked.filter(f => pal(f).every(p => p[1] >= SMALL))), role = new Map();
-  let tricks = hard ? 2 + rnd(2) : 1 + rnd(2), none = hard ? 3 + rnd(2) : 2 + rnd(2);
+  const drapes = picked.filter((f, i) => !turns[i]), some = n => Math.max(1, Math.round(n * drapes.length / 10));
+  const plainOnes = shuffle(drapes.filter(f => pal(f).every(p => p[1] >= SMALL))), role = new Map();
+  let tricks = some(hard ? 2 + rnd(2) : 1 + rnd(2)), none = some(hard ? 3 + rnd(2) : 2 + rnd(2));
   const busy = plainOnes.filter(f => cols(f).length > 5)[0]; // a rainbow is the best place to hide a color
   if (busy && tricks && rnd(3)) { role.set(busy, 'extra'); tricks--; }
   for (const f of plainOnes) if (!role.has(f)) { if (tricks) { role.set(f, rnd(3) ? 'extra' : 'absent'); tricks--; } else if (none) { role.set(f, 'none'); none--; } }
-  G = { hard, qs: shuffle(picked).map(f => { const r = role.get(f); return question(f, hard, r === 'none' ? null : r, !!r); }), i: 0, log: [], shown: false, done: false };
-  S.hard = hard; save();
+  G = { hard, qs: picked.map((f, i) => { if (turns[i]) return lineup(f, hard); const r = role.get(f); return question(f, hard, r === 'none' ? null : r, !!r); }), i: 0, log: [], shown: false, done: false };
 }
 const cur = () => G.qs[G.i];
 const points = () => G.log.filter(l => l.ok).length;
 const dot = c => `<i class="dot" style="background:${c}" role="img" aria-label="${nameOf(c)}"></i>`;
 
-function hangDrapes(cs, slide) {
-  const n = cs.length, box = $('#drapes'), house = $('#house');
-  if (slide) house.classList.add('open');
-  box.innerHTML = cs.map((c, i) => `<div style="background-color:${c};--go:${i < n / 2 ? `calc(${-i}00% - 72%)` : `calc(${n - 1 - i}00% + 72%)`}">${S.names && !G.done ? `<span>${nameOf(c)}</span>` : ''}</div>`).join('');
-  if (slide) { box.offsetWidth; house.classList.remove('open'); }
+const PLUSH = Array(4).fill('#C4286F'); // the theater's own curtain, which gives nothing away
+function hangDrapes(slide) {
+  const q = cur(), cards = q.card, cs = G.done || cards ? PLUSH : q.show, n = cs.length, box = $('#drapes'), house = $('#house'), stage = $('.stage'), told = stage.classList.contains('told');
+  if (slide) { house.classList.add('open'); stage.classList.add('told'); }
+  box.innerHTML = cs.map((c, i) => `<div style="background-color:${c};--go:${i < n / 2 ? `calc(${-i}00% - 72%)` : `calc(${n - 1 - i}00% + 72%)`}">${S.names && !G.done && !cards ? `<span>${nameOf(c)}</span>` : ''}</div>`).join('');
+  const f = byId[q.id], sort = { pride: 'Pride flag', place: f.status, country: f.region, other: f.region }[f.kind];
+  $('#bill').innerHTML = cards && !G.done ? `<div><p class="ticket c"><span style="${fit(f.name)}">${esc(f.name)}</span><em>${esc(sort)}</em></p></div>` : '';
+  if (slide) { box.offsetWidth; house.classList.remove('open'); stage.classList.toggle('told', told); }
 }
 
 function drawGuess(fresh) {
-  const q = cur(), f = byId[q.id], house = $('#house'), last = G.shown && G.log[G.log.length - 1];
-  press('#g-mode', 'hard', G.hard ? 1 : 0);
+  const q = cur(), f = byId[q.id], house = $('#house'), stage = $('.stage'), last = G.shown && G.log[G.log.length - 1];
+  press('#g-mode', 'hard', S.hard ? 1 : 0);
+  $('#ask').textContent = q.card ? 'Which flag goes with this name?' : 'Which flag has these colors?';
+  stage.classList.toggle('mix', S.cards); stage.classList.toggle('cards', !!q.card); stage.classList.toggle('told', G.shown || G.done); stage.classList.toggle('named', S.names);
   $('#g-set').textContent = G.done ? 'Curtain call' : `Flag ${G.i + 1} of 10`;
   $('#g-score').textContent = `Score ${points()}`;
   $('#g-bulbs').innerHTML = G.qs.map((_, i) => `<i class="${G.log[i] ? (G.log[i].ok ? 'on' : 'off') : i === G.i && !G.done ? 'now' : ''}"></i>`).join('');
@@ -186,11 +205,11 @@ function drawGuess(fresh) {
   $('#total').innerHTML = '';
   if (G.done) {
     $('#hang').innerHTML = '';
-    hangDrapes(['#C4286F', '#C4286F', '#C4286F', '#C4286F'], true);
+    hangDrapes(fresh !== 'still'); house.classList.remove('open');
     $('#total').innerHTML = `<b>${points()}</b>out of 10`;
     return drawEnd(points());
   }
-  if (fresh) hangDrapes(q.show, fresh === 'slide');
+  if (fresh) hangDrapes(fresh === 'slide');
   if (G.shown) {
     $('#hang').innerHTML = `<div>${img(f, 'Flag: ' + f.name)}</div>`;
     crowd(cols(f)); house.classList.add('open');
@@ -205,27 +224,28 @@ const longest = t => Math.max(...t.split(/[\s-]+/).map(across));
 const inLines = (ws, n) => n < 2 || ws.length < 2 ? across(ws.join(' ')) : Math.min(...ws.slice(1).map((_, i) => Math.max(across(ws.slice(0, i + 1).join(' ')), inLines(ws.slice(i + 1), n - 1))));
 const fit = t => `--w:${longest(t)};` + [1, 2, 3].map(n => `--l${n}:${inLines(t.split(/[\s-]+/), n)}`).join(';');
 function drawAct() {
-  const q = cur(), f = byId[q.id], act = $('#act');
+  const q = cur(), f = byId[q.id], act = $('#act'), cards = q.card;
   if (G.shown) {
-    const { ok, said } = G.log[G.log.length - 1], none = q.right === 'none', tw = q.extra ? [] : twins(f);
-    const line = ok ? (none ? 'Right, none of these' : 'Right') : none ? `${said === f.id ? 'Close, but it’s' : 'No, it’s'} none of these` : said === 'none' ? 'It was on the tickets' : `Not ${esc(byId[said].name)}`;
+    const { ok, said } = G.log[G.log.length - 1], none = q.right === 'none', tw = q.extra || cards ? [] : twins(f);
+    const line = ok ? (none ? 'Right, none of these' : 'Right') : none ? `${said === f.id ? 'Close, but it’s' : 'No, it’s'} none of these` : said === 'none' ? 'It was on the tickets' : `${cards ? 'You picked' : 'Not'} ${esc(byId[said].name)}`;
     const rest = q.opts.filter(o => o !== 'none' && o !== f.id);
     act.innerHTML = `<div class="verdict ${ok ? 'yes' : ''}"><div><p><b>${line}</b></p>
       ${q.extra ? `<p class="big">One color was added</p><p>Take away ${dot(q.extra)} and you have the ${esc(f.name)} flag.</p>` : `<p class="big">${esc(f.name)}</p>${about(f)}`}
       ${tw.length ? `<p>Same colors: ${esc(list(tw.slice(0, 4).map(t => t.name)))}${tw.length > 4 ? `, plus ${tw.length - 4} more` : ''}.</p>` : ''}</div>
       <button class="go" id="g-next">${G.i === 9 ? 'See your score' : 'Next flag'}</button>
-      <div class="rest" role="group" aria-label="The other tickets">${rest.map(o => `<button data-info="${o}">${img(byId[o])}${esc(byId[o].name)}${o === said ? '<span>Your pick</span>' : ''}</button>`).join('')}</div></div>`;
-    $('#g-next').focus({ preventScroll: true });
+      <div class="rest" role="group" aria-label="The other ${cards ? 'flags' : 'tickets'}">${rest.map(o => `<button data-info="${o}">${img(byId[o])}${esc(byId[o].name)}${o === said ? '<span>Your pick</span>' : ''}</button>`).join('')}</div></div>`;
     return;
   }
-  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => { const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="${fit(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
+  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => {
+    if (cards) { const cs = esc(colNames(byId[o])); return `<button class="look${cs.length > 44 ? ' many' : ''}" data-say="${o}" aria-label="Flag ${i + 1}, in ${cs}">${img(byId[o])}<span><b>${i + 1}</b><em>${cs}</em></span></button>`; }
+    const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="${fit(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
     <div class="under">${namesBox}<span>Best: ${S.top[G.hard ? 1 : 0]} of 10</span></div>`;
   act.querySelector('.names').checked = S.names;
 }
 function answer(said) {
   const q = cur(), f = byId[q.id], ok = said === q.right;
   G.log.push({ ok, said }); G.shown = true;
-  drawGuess();
+  drawGuess(); $('#g-next').focus({ preventScroll: true });
   if (ok) fly(cols(f));
   $('#say').textContent = `${ok ? 'Right' : 'Wrong'}. ${q.extra ? `None of these. It was the ${f.name} flag with ${nameOf(q.extra)} added` : (q.right === 'none' ? 'None of these. It was ' : '') + f.name}.`;
 }
@@ -244,19 +264,22 @@ function drawEnd(p) {
     <div class="strip">${G.log.map((l, i) => { const q = G.qs[i], f = byId[q.id]; return `<button data-info="${f.id}">${img(f)}<b>${esc(f.name)}${q.extra ? ' plus ' + dot(q.extra) : ''}</b><span>${l.ok ? 'Right' : 'Missed'}</span></button>`; }).join('')}</div>`;
   $('#say').textContent = `${line}. ${p} out of 10.`;
 }
-$('#g-mode').onclick = e => { const b = e.target.closest('button'); if (b) { newGame(b.dataset.hard === '1'); drawSets(); drawGuess('slide'); } };
+function restart() { save(); newGame(); drawSets(); drawGuess('slide'); }
+$('#g-mode').onclick = e => { const b = e.target.closest('button'); if (b) { S.hard = b.dataset.hard === '1'; restart(); } };
+$('#g-cards').onchange = e => { S.cards = e.target.checked; restart(); };
 $('#act').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.say) answer(b.dataset.say);
   else if (b.id === 'g-next') nextFlag();
-  else if (b.id === 'g-again') { newGame(G.hard); drawGuess('slide'); scrollTo(0, 0); }
+  else if (b.id === 'g-again') { newGame(); drawGuess('slide'); scrollTo(0, 0); }
 };
 document.addEventListener('change', e => { // the same option sits under the stage and in the flag details
   if (!e.target.matches('.names')) return;
   S.names = e.target.checked; save();
   document.querySelectorAll('.names').forEach(b => b.checked = S.names);
   $('#info').classList.toggle('named', S.names);
-  if (!G.shown && !G.done) hangDrapes(cur().show);
+  $('.stage').classList.toggle('named', S.names);
+  if (!G.shown && !G.done) hangDrapes();
 });
 
 function crowd(cs) {
@@ -278,78 +301,20 @@ function crowd(cs) {
   $('#crowd').innerHTML = all.map(body).join('') + all.filter(i => i % 3 === 1).map(flag).join('');
 }
 
-/* ---------- flashcards ---------- */
-const NEED = 2; // right answers in a row before a card counts as learned
-let T; // { q: ids still to show, id, opts, said, done }
-const known = f => S.known[f.id] || 0;
-const pile = () => shuffle(deck(S.cardsHard).filter(f => known(f) < NEED)).map(f => f.id);
-function startLearn() { T = { q: pile() }; nextCard(); }
-function nextCard() {
-  T.id = T.q.shift() || null; T.said = null; T.done = !T.id;
-  if (T.id) {
-    const f = byId[T.id], near = LOOKS[T.id].split(' '); // flags with the same picture are never in each other's list
-    if (S.cardsHard) T.opts = shuffle([T.id, ...shuffle(near.slice(0, 4)).slice(0, 3)]); // three of the four closest
-    else { // one look-alike, and two with clearly different colors
-      const picks = [f, byId[shuffle(near)[0]]], like = g => g.kind === f.kind && (f.kind !== 'other' || g.region === f.region);
-      for (const from of [deck(false), FLAGS]) for (const g of shuffle(from.filter(like))) if (picks.length < 4 && !picks.includes(g) && !picks.some(p => twin(p, g))) picks.push(g);
-      for (const id of near) if (picks.length < 4 && !picks.includes(byId[id])) picks.push(byId[id]);
-      T.opts = shuffle(picks.map(g => g.id));
-    }
-  }
-  drawLearn();
-}
+/* ---------- the checklist ---------- */
 function drawSets() {
-  press('#l-mode', 'hard', S.cardsHard ? 1 : 0);
-  for (const box of document.querySelectorAll('.sets')) {
-    const game = box.id === 'g-sets', hard = game ? S.hard : S.cardsHard, on = chosen(hard), all = on.length === Object.keys(SETS).length;
-    const size = has => FLAGS.filter(f => has(f) && (!game || plays(f))).length; // the last one ticked stays ticked, so there is always something to play
-    box.innerHTML = `<legend class="sr">Flags to include</legend><label class="every"><input type="checkbox" value="all"${all ? ' checked' : ''}> All flags<small>${size(() => true)}</small></label>` +
-      Object.entries(SETS).map(([k, [name, has]]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}${on.includes(k) && on.length === 1 ? ' disabled' : ''}> ${name}<small>${size(has)}</small></label>`).join('') +
-      `<p>${all ? 'Uncheck All flags to go back to the defaults.' : S.sets ? 'Your own mix. For the defaults, check All flags, then uncheck it.' : `These are the defaults for ${hard ? 'Hard' : 'Easy'}.`} ${game ? 'A change here starts a new game.' : ''}</p>`;
-  }
+  $('#g-cards').checked = S.cards;
+  const on = chosen(S.hard), all = on.length === Object.keys(SETS).length;
+  const size = has => FLAGS.filter(f => has(f) && (S.cards || plays(f))).length; // the last one ticked stays ticked, so there is always something to play
+  $('#g-sets').innerHTML = `<legend class="sr">Flags to include</legend><label class="every"><input type="checkbox" value="all"${all ? ' checked' : ''}> All flags<small>${size(() => true)}</small></label>` +
+    Object.entries(SETS).map(([k, [name, has]]) => `<label><input type="checkbox" value="${k}"${on.includes(k) ? ' checked' : ''}${on.includes(k) && on.length === 1 ? ' disabled' : ''}> ${name}<small>${size(has)}</small></label>`).join('') +
+    `<p>${all ? 'Uncheck All flags to go back to the defaults.' : S.sets ? 'Your own mix. For the defaults, check All flags, then uncheck it.' : `These are the defaults for ${S.hard ? 'Hard. Check more to make it harder' : 'Easy'}.`} A change here starts a new game.</p>`;
 }
-function drawLearn() {
-  const d = deck(S.cardsHard), got = d.filter(f => known(f) >= NEED).length, half = d.filter(f => known(f) === 1).length, f = byId[T.id], said = T.said;
-  const meter = `<div class="meter"><div role="img" aria-label="${got} of ${d.length} learned"><i style="width:${got / d.length * 100}%"></i><i style="width:${half / d.length * 100}%"></i></div><span>${got} of ${d.length} learned</span></div>`;
-  if (T.done) {
-    $('#learn').innerHTML = meter + `<div class="done"><p class="big">You know all ${d.length} of these</p><p>Choose more flags above, or start these again from scratch.</p><p style="margin-top:16px"><button class="go" data-l="reset">Start again</button></p></div>`;
-    return;
-  }
-  const hint = { pride: f.note, country: f.region, place: f.status, other: f.about }[f.kind], right = said === f.id;
-  const front = `<div class="front"${said ? ' aria-hidden="true"' : ''}><p class="big" style="--w:${longest(f.name)}">${esc(f.name)}</p><p>${esc(hint)}</p></div>`;
-  const back = `<div class="back"${said ? '' : ' aria-hidden="true"'}>${img(f)}<p class="big">${esc(f.name)}</p>${about(f)}<p><b>${esc(f.region)}</b></p></div>`;
-  const looks = T.opts.map((id, i) => {
-    const g = byId[id], st = !said ? '' : id === f.id ? 'right' : id === said ? 'wrong' : '';
-    return `<button class="look ${st}" data-pick="${id}"${said ? ' disabled' : ` aria-label="Flag ${i + 1}, in ${esc(colNames(g))}"`}>${img(g)}<span>${said ? esc(g.name) : i + 1}${st ? `<b>${st === 'right' ? 'Correct' : 'Your pick'}</b>` : ''}</span></button>`; }).join('');
-  const note = !said ? 'Get a card right twice in a row and it counts as learned.' : !right ? 'Not that one. This card will come back soon.' : known(f) >= NEED ? 'Right. That one’s learned, so it’s out of the pile.' : 'Right. Once more and it counts as learned.';
-  $('#learn').innerHTML = meter + `<div class="card3${said ? ' over' : ''}" id="card"><div>${front}${back}</div></div>
-    <div class="picks"><div class="looks">${looks}</div>${said ? '<button class="go" data-l="next">Next card</button>' : ''}<p class="note">${note}</p>${said ? `<div class="facts">${about(f).replace(`<p>${esc(hint)}</p>`, '')}</div>` : ''}</div>`;
-}
-function choose(id) {
-  if (T.said || T.done) return;
-  const ok = id === T.id, n = S.known[T.id] = ok ? Math.min(NEED, (S.known[T.id] || 0) + 1) : 0; save();
-  if (n < NEED) T.q.splice(Math.min(T.q.length, ok ? 7 : 3), 0, T.id);
-  T.said = id; drawLearn();
-  const c = $('#card'); c.classList.remove('over'); c.offsetWidth; c.classList.add('over'); // turn the card over
-  $('[data-l=next]').focus({ preventScroll: true });
-  $('.looks').scrollIntoView({ block: 'nearest' }); // on a small screen, the flags stay clear of the button
-  $('#say').textContent = ok ? `Right, ${byId[id].name}.` : `No, that’s ${byId[id].name}.`;
-}
-$('#learn').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.pick) choose(b.dataset.pick);
-  else if (b.dataset.l === 'next') nextCard();
-  else if (b.dataset.l === 'reset') { deck(S.cardsHard).forEach(f => delete S.known[f.id]); save(); startLearn(); }
-});
-$('#l-mode').onclick = e => { const b = e.target.closest('button'); if (b) { S.cardsHard = b.dataset.hard === '1'; save(); drawSets(); startLearn(); } };
-document.querySelectorAll('.sets').forEach(box => box.onchange = e => {
-  const k = e.target.value, game = box.id === 'g-sets', hard = game ? S.hard : S.cardsHard, was = chosen(hard);
-  const now = Object.keys(SETS).filter(x => x === k ? e.target.checked : was.includes(x));
-  S.sets = k === 'all' ? e.target.checked ? Object.keys(SETS) : null : same(now, USUAL[hard ? 1 : 0]) ? null : now;
-  save(); drawSets(); box.querySelector(`[value=${k}]`).focus();
-  if (game || !G.log.length || G.done) { newGame(G.hard); drawGuess(game ? 'slide' : 'still'); } // a game half played in the other tab can be finished first
-  if (T.id && deck(S.cardsHard).includes(byId[T.id])) { T.q = pile().filter(id => id !== T.id || T.said); drawLearn(); } else startLearn(); // keep the card in play if it still belongs
-});
+$('#g-sets').onchange = e => {
+  const k = e.target.value, was = chosen(S.hard), now = Object.keys(SETS).filter(x => x === k ? e.target.checked : was.includes(x));
+  S.sets = k === 'all' ? e.target.checked ? Object.keys(SETS) : null : same(now, USUAL[S.hard ? 1 : 0]) ? null : now;
+  restart(); $(`#g-sets [value=${k}]`).focus();
+};
 const menus = [...document.querySelectorAll('.menu')];
 document.addEventListener('click', e => menus.forEach(m => { if (m.open && !m.contains(e.target) && e.target.isConnected) m.open = false; }));
 menus.forEach(m => m.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus(); } }));
@@ -382,31 +347,26 @@ box.onclick = e => { if (e.target === box || e.target.closest('[data-close]')) b
 document.addEventListener('click', e => { const b = e.target.closest('[data-info]'); if (b) info(b.dataset.info); });
 
 /* ---------- pages and keys ---------- */
-const VIEWS = ['guess', 'cards', 'flags'];
 let view;
 function show() {
-  const h = location.hash.slice(1); view = VIEWS.includes(h) ? h : h === 'learn' || h === 'name' ? 'cards' : 'guess'; // older links
-  VIEWS.forEach(v => $('#v-' + v).hidden = v !== view);
-  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const h = location.hash.slice(1), old = /^(cards|learn|name)$/.test(h); view = h === 'flags' ? h : 'guess';
+  if (old) { S.cards = true; history.replaceState(null, '', '#guess'); if (G) restart(); } // links from when Flashcards had its own page
+  $('#v-game').hidden = view === 'flags'; $('#v-flags').hidden = $('#to-game').hidden = view !== 'flags'; $('#to-flags').hidden = view === 'flags';
   if (view === 'flags' && !$('#wall').children.length) drawWall();
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
 addEventListener('keydown', e => {
   if (box.open || menus.some(m => m.open) || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
-  if (view === 'guess' && !G.shown && !G.done && /^[1-4]$/.test(e.key) && cur().opts[e.key - 1]) answer(cur().opts[e.key - 1]);
-  if (view === 'cards' && !T.done && !T.said && /^[1-4]$/.test(e.key)) choose(T.opts[e.key - 1]);
+  if (view !== 'flags' && !G.shown && !G.done && /^[1-4]$/.test(e.key) && cur().opts[e.key - 1]) answer(cur().opts[e.key - 1]);
 });
 
 function boot(d) {
-  if (!d || d.v !== 2) d = {}; // ignore a game left open in an older version
-  if (d.G && d.G.qs && d.G.qs.every(q => byId[q.id])) G = d.G; else newGame(S.hard);
-  drawSets();
-  if (d.T && d.T.q && d.T.opts && byId[d.T.id] && deck(S.cardsHard).includes(byId[d.T.id])) { T = d.T; drawLearn(); } else startLearn();
-  crowd(['#FF9AC6', '#FFE14A']);
-  drawGuess('still'); show();
+  show(); // first, because an old link can turn Flashcards on
+  if (d && d.v === 4 && d.G.qs.every(q => byId[q.id])) G = d.G; else newGame(); // not from an older version
+  crowd(['#FF9AC6', '#FFE14A']); drawSets(); drawGuess('still');
   fly(HOUSE);
 }
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({ v: 2, G, T }));
+if (hot && hot.snapshot) hot.snapshot(() => ({ v: 4, G }));
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
