@@ -3,7 +3,6 @@ import { Expertise } from './sections/Expertise'
 import { CareerHighlights } from './sections/CareerHighlights'
 import { Projects } from './sections/Projects'
 import { OtherProjects } from './sections/OtherProjects'
-import { Crafts } from './sections/Crafts'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Footer } from './components/Footer'
@@ -25,7 +24,6 @@ function App() {
         <Hero />
         <Projects />
         <OtherProjects />
-        <Crafts />
         <Expertise />
         <CareerHighlights />
         <About />

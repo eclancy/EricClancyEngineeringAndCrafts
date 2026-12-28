@@ -30,6 +30,15 @@ import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
 import chMaelstrom from '../assets/projects/crosshex/maelstrom.jpg'
 import chTwoAtOneScreen from '../assets/projects/crosshex/two-at-one-screen.jpg'
 import chChooseYourWizard from '../assets/projects/crosshex/choose-your-wizard.jpg'
+import hpHome from '../assets/projects/heating-prices-by-town/home.jpg'
+import hpFillYourTank from '../assets/projects/heating-prices-by-town/fill-your-tank.jpg'
+import hpWholeWinter from '../assets/projects/heating-prices-by-town/whole-winter.jpg'
+import gcHome from '../assets/projects/grid-capacity-by-utility/home.jpg'
+import gcMapsByState from '../assets/projects/grid-capacity-by-utility/maps-by-state.jpg'
+import gcGuide from '../assets/projects/grid-capacity-by-utility/guide.jpg'
+import cpHome from '../assets/projects/case-price/home.jpg'
+import cpEggs from '../assets/projects/case-price/eggs.jpg'
+import cpPriceAnOrder from '../assets/projects/case-price/price-an-order.jpg'
 import fcTitleScreen from '../assets/projects/flying-colors/title-screen.jpg'
 import fcTrueColors from '../assets/projects/flying-colors/true-colors.jpg'
 import fcRightAnswer from '../assets/projects/flying-colors/right-answer.jpg'
@@ -64,8 +73,8 @@ export interface Project {
    *  /<id>/version.json for updates (see nginx.conf). Not downloadable from here until
    *  launch, so its page says "Coming soon" instead - unless it is `downloadable`. */
   game?: GameInfo
-  /** Set for a project that lives on this site, at this address: it is listed under Projects,
-   *  and its card's title links straight there. Instead of `game`. */
+  /** Set for a project that lives on this site, at this address: its card's title links
+   *  straight there. Instead of `game`. */
   sitePath?: string
 }
 
@@ -455,6 +464,83 @@ export const projects: Project[] = [
       {
         src: wwCharacterSelect,
         alt: 'Choose Your Wizard: seven wizards, from fire and frost to shadow and wind, with player one locked in',
+      },
+    ],
+  },
+  // The three public Patchwork Connect sites. Their pictures leave out any named fuel dealer:
+  // a dealer's prices come off that site if they object, and a picture here would outlive that.
+  {
+    id: 'heating-prices-by-town',
+    name: 'Heating Prices by Town',
+    tagline: 'Heating oil and propane prices across the Northeast.',
+    description:
+      "What local dealers charge, next to each state's average, with tools to work out a " +
+      'fill-up or a whole winter. Free, with no ads. Part of Patchwork Connect.',
+    tech: ['Python', 'JavaScript', 'GitHub Actions'],
+    liveUrl: 'https://heatingpricesbytown.com',
+    liveLabel: 'Visit site',
+    images: [
+      {
+        src: hpHome,
+        alt: 'Heating Prices by Town: a map of the Northeast with the average heating oil price in each state',
+      },
+      {
+        src: hpFillYourTank,
+        alt: 'A drawn oil tank and a gauge slider that work out how many gallons fill it, and the cost',
+      },
+      {
+        src: hpWholeWinter,
+        alt: 'What a winter of heating oil costs in Maine, this winter beside last winter',
+      },
+    ],
+  },
+  {
+    id: 'grid-capacity-by-utility',
+    name: 'Grid Capacity by Utility',
+    tagline: 'See where the power grid has room.',
+    description:
+      "Utilities' own maps of where there's room for new solar, batteries and chargers, " +
+      'in one place. Search by town, ZIP code or substation. Part of Patchwork Connect.',
+    tech: ['Python', 'JavaScript', 'GitHub Actions'],
+    liveUrl: 'https://gridcapacitybyutility.com',
+    liveLabel: 'Visit site',
+    images: [
+      {
+        src: gcHome,
+        alt: 'Grid Capacity by Utility: a map of Los Angeles in squares, brighter where the grid has more room',
+      },
+      {
+        src: gcMapsByState,
+        alt: 'A tile map of the United States showing which states have utility maps',
+      },
+      {
+        src: gcGuide,
+        alt: 'The guide to reading a map, with small drawings of power lines, plugs and calendars',
+      },
+    ],
+  },
+  {
+    id: 'case-price',
+    name: 'Case Price',
+    tagline: 'What public kitchens pay for food.',
+    description:
+      'Prices from public contracts for the food that schools, state agencies and the military ' +
+      'buy. Look up a food, or price a whole order. Part of Patchwork Connect.',
+    tech: ['Python', 'JavaScript', 'GitHub Actions'],
+    liveUrl: 'https://caseprice.org',
+    liveLabel: 'Visit site',
+    images: [
+      {
+        src: cpHome,
+        alt: 'Case Price: a shelf of drawn foods, from eggs to celery, each with a price tag',
+      },
+      {
+        src: cpEggs,
+        alt: 'The page for large eggs, with the price of a dozen now and a chart since 2020',
+      },
+      {
+        src: cpPriceAnOrder,
+        alt: 'A food order priced line by line, beside a chart of what it would have cost before',
       },
     ],
   },
