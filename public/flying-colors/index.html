@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Shrikhand&family=Syne:wght@800&display=swap">
-<link rel="stylesheet" href="/flying-colors/style.css?v=a8286881">
+<link rel="stylesheet" href="/flying-colors/style.css?v=419c2004">
 <script async src="/analytics.js"></script>
 <style>footer .more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}footer .more a{color:inherit;font-weight:700;line-height:44px}</style>
 </head>
@@ -34,9 +34,11 @@
 <div class="page">
 <header>
   <a class="name" href="#guess" aria-label="Flying Colors"><span aria-hidden="true">fly<span class="i">ı<svg id="flag" viewBox="0 0 66 40"></svg></span>ng colors</span></a>
-  <nav class="ref" aria-label="Pages">
-    <a href="#flags" id="to-flags"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M0 0h5v4H0zM7.500 0h5v4h-5zM15 0h5v4h-5zM0 6h5v4H0zM7.500 6h5v4h-5zM15 6h5v4h-5zM0 12h5v4H0zM7.500 12h5v4h-5zM15 12h5v4h-5z"/></svg>All flags</a>
-    <a href="#guess" id="to-game" hidden><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 0l13 8-13 8z"/></svg>Play</a>
+  <nav class="games" aria-label="Games">
+    <a href="#guess"><b>True Colors</b><span>Guess it from its colors</span></a><a href="#find"><b>Capture the Flag</b><span>Find it by its name</span></a>
+  </nav>
+  <nav class="ref" aria-label="Reference">
+    <a href="#flags"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M0 0h5v4H0zM7.500 0h5v4h-5zM15 0h5v4h-5zM0 6h5v4H0zM7.500 6h5v4h-5zM15 6h5v4h-5zM0 12h5v4H0zM7.500 12h5v4h-5zM15 12h5v4h-5z"/></svg>All flags</a>
   </nav>
 </header>
 
@@ -47,8 +49,7 @@
     <h1 id="ask">Which flag has these colors?</h1>
     <div class="row opts">
       <div class="seg" role="group" aria-label="Difficulty" id="g-mode"><button data-hard="0">Easy</button><button data-hard="1">Hard</button></div>
-      <label class="tick" title="Mix in names to find the flag for"><input type="checkbox" id="g-cards">Flashcards</label>
-      <details class="menu"><summary><span>Choose flags</span><span class="short">Flags</span></summary><fieldset class="sets" id="g-sets"></fieldset></details>
+      <details class="menu"><summary>Choose flags</summary><fieldset class="sets" id="g-sets"></fieldset></details>
     </div>
   </div>
   <div class="panel stage">
@@ -64,6 +65,16 @@
     </div>
     <div class="act" id="act"></div>
   </div>
+</section>
+
+<section id="v-cards" hidden>
+  <div class="bar">
+    <h1>Do you know this flag?</h1>
+    <div class="row opts">
+      <details class="menu"><summary>Choose flags</summary><fieldset class="sets" id="c-sets"></fieldset></details>
+    </div>
+  </div>
+  <div class="panel study" id="study"></div>
 </section>
 
 <section id="v-flags" hidden>
@@ -82,16 +93,16 @@
 <dialog id="info" aria-labelledby="info-name"></dialog>
 
 <footer>
+  <div class="learn" id="learn"><div><h2>Actually trying to learn them?</h2><p>Flashcards go at your own pace, with no score. See a flag, think of its name, then flip the card. Each one keeps coming back until you’ve known it twice in a row.</p></div><a class="go" href="#cards">Study with flashcards</a></div>
   <p><b>Countries and territories</b>197 countries: every UN member, plus Kosovo, Palestine, Taiwan and Vatican City. The 42 territories and regions are a selection. Nearly all are drawn in the same 3:2 shape, with detailed emblems simplified.</p>
   <p><b>The pride flags</b>Many have more than one version, and people use these words in their own ways. The meanings here are short, common ones.</p>
   <p><b>History and pirates</b>Some old flags are modern guesses, because no real one survived. Most famous pirate flags have no proof behind them, and the notes say so. Nazi, Confederate and other hate flags are left out on purpose.</p>
-  <p><b>Easy and hard</b>Easy uses famous flags. Hard mixes in lesser-known countries and pride flags, and picks closer look-alikes. It also shuffles the colors on the curtain, and on both levels a color is sometimes added, so the answer is None of these. For an even harder game, add history, pirates and more under Choose flags.</p>
-  <p><b>Flashcards</b>Check the box and half of each round works in reverse: you get a name, and find its flag among four.</p>
+  <p><b>Easy and hard</b>Easy uses famous flags. Hard mixes in lesser-known countries and pride flags, and picks closer look-alikes. In True Colors, Hard also shuffles the colors, and on both levels a color is sometimes added, so the answer is None of these. For an even harder game, add history, pirates and more under Choose flags.</p>
   <p class="more"><a href="/">More from ecec.dev</a><a href="/privacy">Privacy and cookies</a></p>
 </footer>
 
 <script src="/flying-colors/flags.js?v=e923ace9"></script>
 <script src="/flying-colors/palettes.js?v=8a23bbb2"></script>
-<script src="/flying-colors/app.js?v=bf38618a"></script>
+<script src="/flying-colors/app.js?v=54614537"></script>
 </body>
 </html>
