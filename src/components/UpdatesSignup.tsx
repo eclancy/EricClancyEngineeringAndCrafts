@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from 'react'
 import './updates-signup.css'
 
 interface UpdatesSignupProps {
-  /** The game's id, as in src/data/projects.ts and updates/server.js. */
+  /** The game's id, as in src/data/projects.ts and updates/games.js. */
   game: string
   name: string
   /** A class on the form, for the page to style it (see updates-signup.css for the knobs). */
@@ -17,7 +17,7 @@ type Status =
 
 // "Email me when <game> updates." Grown-ups only - these pages are visited by kids - so it asks
 // for 13 or older, and the server sends a confirm link before anything else. The server
-// (updates/server.js) only emails for releases that come with notes.
+// (updates/server.js) only emails when the game launches and for releases that come with notes.
 export function UpdatesSignup({ game, name, className = '' }: UpdatesSignupProps) {
   const id = useId()
   const [status, setStatus] = useState<Status>({ state: 'idle' })

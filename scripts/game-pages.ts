@@ -7,6 +7,7 @@ import {
   homeStructuredData,
   type PageSeo,
 } from '../src/data/seo.ts'
+import { GAMES } from '../updates/games.js'
 
 // Fills index.html's share block (between the share:start and share:end comments) with the
 // home page's title, description, preview tags and structured data, and writes
@@ -62,6 +63,22 @@ function shareBlock(page: Share): string {
   return ['<!-- share:start -->', ...tags, '<!-- share:end -->'].join('\n    ')
 }
 
+// updates/games.js says which games are coming soon, and emails everyone waiting for one when it
+// no longer is. This stops the build if it disagrees with the site, so that no game is launched
+// here without its launch email, or announced there while its page still says "Coming soon".
+function launchTrouble(): string | null {
+  const signUps: Record<string, { name: string; comingSoon?: boolean }> = GAMES
+  for (const [id, { free }] of Object.entries(gameSeo)) {
+    if (!signUps[id])
+      return `${id} has no line in updates/games.js, so nobody can sign up for its emails.`
+    if (free && signUps[id].comingSoon)
+      return `${id} is out (free in src/data/seo.ts), but updates/games.js still has it as comingSoon. Take that off to email everyone who was waiting.`
+    if (!free && !signUps[id].comingSoon)
+      return `${id} is not out (no free in src/data/seo.ts), but updates/games.js doesn't have it as comingSoon. Deploying this would email everyone that it has launched.`
+  }
+  return null
+}
+
 const home: Share = {
   ...homeSeo,
   url: `${ORIGIN}/`,
@@ -81,6 +98,8 @@ export function gamePages(): Plugin {
     // After Vite's own HTML plugin has put the built index.html in the bundle.
     enforce: 'post',
     generateBundle(_options, bundle) {
+      const trouble = launchTrouble()
+      if (trouble) this.error(trouble)
       const index = bundle['index.html']
       if (!index || index.type !== 'asset') this.error('no index.html in the build')
       const html = String(index.source)
