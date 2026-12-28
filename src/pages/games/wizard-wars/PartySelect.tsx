@@ -9,7 +9,7 @@ interface Seat {
 
 // A paper model of the game's Character Select: press Start to join a seat, flip through the
 // wizards nobody else has taken (one player per wizard, as in the game), and switch between
-// Free-for-All and Teams. Seats alternate Green and Pink, as Teams.DefaultForSlot does.
+// Free-for-All and Teams. Seats alternate Gold and Pink, as Teams.DefaultForSlot does.
 export function PartySelect() {
   const [seats, setSeats] = useState<Seat[]>([
     { wizard: 0 },
@@ -43,7 +43,7 @@ export function PartySelect() {
       : joined === 1
         ? 'Just you? A computer wizard steps in, on Easy, Normal or Hard.'
         : teams
-          ? `${joined} players, Green vs Pink. Friendly fire is off: nothing hurts a teammate.`
+          ? `${joined} players, Gold vs Pink. Friendly fire is off: nothing hurts a teammate.`
           : `${joined} players, Free-for-All: last wizard standing wins the round.`
 
   return (
@@ -70,7 +70,7 @@ export function PartySelect() {
       <ul className="ww-seats">
         {seats.map((seat, i) => {
           const w = seat.wizard === null ? null : wizards[seat.wizard]
-          const team = i % 2 === 0 ? 'green' : 'pink'
+          const team = i % 2 === 0 ? 'gold' : 'pink'
           return (
             <li
               key={i}
@@ -107,7 +107,7 @@ export function PartySelect() {
                   </p>
                   {teams && (
                     <p className="ww-seat-team">
-                      {team === 'green' ? 'Green' : 'Pink'} team
+                      {team === 'gold' ? 'Gold' : 'Pink'} team
                     </p>
                   )}
                   <div className="ww-seat-actions">

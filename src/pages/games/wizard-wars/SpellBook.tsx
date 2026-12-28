@@ -31,7 +31,15 @@ const HIT_DELAY: Partial<Record<Effect, number>> = {
   tremor: 0.35,
   rod: 0.3,
   chain: 0.2,
+  smoke: 0.3,
+  erupt: 0.35,
+  brambles: 0.35,
+  dash: 0.45,
+  cyclone: 0.35,
 }
+
+// The effects that move the caster too (see .ww-caster[data-move] in wizard-wars.css).
+const CASTER_MOVES = new Set<Effect>(['speed', 'blink', 'updraft', 'dash'])
 
 // How long each effect stays on the practice floor before it is cleared away.
 const EFFECT_MS = 1900
@@ -208,7 +216,7 @@ export function SpellBook() {
                 src={wizard.art}
                 alt=""
                 className="ww-caster"
-                data-speed={casts.some((c) => c.effect === 'speed') || undefined}
+                data-move={casts.findLast((c) => CASTER_MOVES.has(c.effect))?.effect}
               />
               {[0, 1, 2].map((d) => {
                 const struck = hit.count > 0 && (d === 0 || hit.all)
@@ -413,6 +421,47 @@ function FxView({ cast }: { cast: Cast }) {
       {effect === 'chain' && (
         <svg className="ww-chain" viewBox="0 0 100 56.25" preserveAspectRatio="none">
           <polyline points="22,30 32,34 40,29 50,35 60,31 70,36 78,33 73,28 70,22 65,20 62,16 69,12 75,17 82,12 88,14" />
+        </svg>
+      )}
+      {effect === 'smoke' && many(6, 'ww-smoke')}
+      {effect === 'blink' && many(6, 'ww-smoke ww-smoke--small')}
+      {effect === 'erupt' && (
+        <>
+          <span className="ww-patch ww-patch--erupt" />
+          <svg className="ww-vines" viewBox="0 0 100 70" preserveAspectRatio="none">
+            <path d="M18 66C10 48 20 34 14 20q-2-6 4-8" />
+            <path d="M34 68C30 46 42 36 36 14q-1-6 5-6" />
+            <path d="M52 68C56 48 46 34 54 10q3-6 8-2" />
+            <path d="M68 68C64 50 76 38 70 18q0-6 6-6" />
+            <path d="M84 66C90 50 80 40 86 24q2-5 7-2" />
+          </svg>
+        </>
+      )}
+      {effect === 'brambles' && (
+        <svg className="ww-brambles" viewBox="0 0 100 40" preserveAspectRatio="none">
+          <path d="M50 20C40 8 24 10 8 14M50 20C38 24 22 32 10 28M50 20C54 32 66 36 82 33M50 20C62 14 76 4 94 12M50 20C48 10 52 4 58 3M50 20C46 30 42 36 38 38" />
+          <path
+            className="ww-brambles-thorns"
+            d="M30 10l-2-6M20 11l-3 6M28 28l-4 6M18 30l2-6M64 34l2-7M74 34l3 5M70 10l-1-7M82 8l3 6"
+          />
+        </svg>
+      )}
+      {effect === 'regrow' && (
+        <>
+          <span className="ww-aura" />
+          {many(6, 'ww-leaf')}
+        </>
+      )}
+      {effect === 'updraft' && (
+        <>
+          <span className="ww-aura" />
+          {many(5, 'ww-rise-line')}
+        </>
+      )}
+      {effect === 'dash' && many(5, 'ww-streak')}
+      {effect === 'cyclone' && (
+        <svg className="ww-cyclone" viewBox="0 0 60 70">
+          <path d="M6 10q24-12 48 0q-24 12-48 0M12 25q18-9 36 0q-18 9-36 0M18 39q12-7 24 0q-12 7-24 0M23 52q7-5 14 0q-7 5-14 0M27 63q3-3 6 0" />
         </svg>
       )}
       <span className={`ww-pop ww-pop--${at}`}>{pop}</span>

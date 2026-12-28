@@ -84,8 +84,8 @@ export const gameSeo: Record<string, GameSeo> = {
     name: 'The Last Wizard: Survivors',
     title: 'The Last Wizard: Survivors – Roguelite Spell Shooter',
     description:
-      'A roguelite auto-shooter: move, survive, and let your spells do the rest. Coming ' +
-      'soon; play a 30-second demo in your browser now.',
+      'A dark wizard took every rival and missed one: you. A roguelite auto-shooter with ' +
+      '45 spells. Coming soon; play a 30-second demo now.',
     image: {
       width: 1200,
       height: 675,
@@ -99,8 +99,8 @@ export const gameSeo: Record<string, GameSeo> = {
     name: 'Wizard Wars',
     title: 'Wizard Wars – 4-Player Wizard Battle Game',
     description:
-      'Fire, frost, earth or lightning: a wizard battle arena for up to four players. ' +
-      'Coming soon.',
+      'Seven wizards, 35 spells and six arenas: a wizard battle game for up to four ' +
+      'players on one screen. Coming soon.',
     image: { width: 1200, height: 675, alt: 'The Wizard Wars title screen.' },
     genre: ['Party', 'Battle arena'],
     platforms: ['Windows', 'Linux'],

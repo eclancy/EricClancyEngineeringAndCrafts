@@ -1,0 +1,17 @@
+{
+ "generator": "tools/art/title_eyes.py, via tools/art/anim.py - do not edit by hand",
+ "art": [360, 840],
+ "cell": [11, 4],
+ "pitch": [12, 5],
+ "frames": ["open", "half", "slit"],
+ "rows": ["far", "near"],
+ "pairs": [
+  {"x": 156, "y": 385, "depth": "near"},
+  {"x": 312, "y": 386, "depth": "near"},
+  {"x": 260, "y": 410, "depth": "near"},
+  {"x": 232, "y": 433, "depth": "near"},
+  {"x": 313, "y": 449, "depth": "near"},
+  {"x": 259, "y": 469, "depth": "near"},
+  {"x": 63, "y": 479, "depth": "near"}
+ ]
+}
