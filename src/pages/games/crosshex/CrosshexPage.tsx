@@ -10,10 +10,10 @@ import { Roster } from './Roster'
 import { Film } from './Film'
 import { Nights } from './Nights'
 import { Places } from './Places'
-import { ART, wizards } from './wizards'
+import { ART, fresh, wizards } from './wizards'
 import './crosshex.css'
 
-const clip = (file: string) => `${ART}clips/${file}`
+const clip = (file: string) => fresh(`clips/${file}`)
 
 // One clip for each mode, and each seen through somebody else's eyes: what the mode is, and what
 // that wizard is good for in it.
@@ -135,9 +135,9 @@ export default function CrosshexPage({ project }: GamePageProps) {
         {/* ---------- The painting ---------- */}
         <section className="ch-hero" aria-labelledby="ch-title">
           <picture className="ch-hero__art">
-            <source media="(max-width: 700px)" srcSet={`${ART}art/hero-narrow.jpg`} />
+            <source media="(max-width: 700px)" srcSet={fresh('art/hero-narrow.jpg')} />
             <img
-              src={`${ART}art/hero.jpg`}
+              src={fresh('art/hero.jpg')}
               alt="Lyra, the star wizard, winks behind her monocle while Tesk’s lightning and Brandt’s fire collide behind her"
               width={2200}
               height={710}
@@ -231,7 +231,7 @@ export default function CrosshexPage({ project }: GamePageProps) {
                       style={{ '--who': wizard.colour } as CSSProperties}
                     >
                       <img
-                        src={`${ART}wizards/${wizard.id}-face.jpg`}
+                        src={fresh(`wizards/${wizard.id}-face.jpg`)}
                         alt=""
                         width={240}
                         height={240}
@@ -339,7 +339,7 @@ export default function CrosshexPage({ project }: GamePageProps) {
             {wizards.map((w) => (
               <span key={w.id}>
                 <img
-                  src={`${ART}wizards/${w.id}-face.jpg`}
+                  src={fresh(`wizards/${w.id}-face.jpg`)}
                   alt=""
                   width={200}
                   height={200}

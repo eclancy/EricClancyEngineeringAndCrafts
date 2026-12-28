@@ -1,6 +1,6 @@
 import { useCallback, useState, type CSSProperties } from 'react'
 import { LoopVideo } from '../../../components/LoopVideo'
-import { ART, wizards } from './wizards'
+import { fresh, wizards } from './wizards'
 
 // Whose eyes the film looks through, and when it changes to them, in seconds.
 const cuts: [string, number][] = [
@@ -28,8 +28,8 @@ export function Film() {
   return (
     <figure className="ch-film" style={{ '--who': wizard.colour } as CSSProperties}>
       <LoopVideo
-        src={`${ART}clips/gameplay.mp4`}
-        poster={`${ART}clips/gameplay.jpg`}
+        src={fresh('clips/gameplay.mp4')}
+        poster={fresh('clips/gameplay.jpg')}
         label="Gameplay in first person: each of the eleven wizards casts their spells at other wizards, one after another"
         width={1280}
         height={720}
@@ -37,7 +37,7 @@ export function Film() {
       />
       <figcaption>
         <img
-          src={`${ART}wizards/${wizard.id}-face.jpg`}
+          src={fresh(`wizards/${wizard.id}-face.jpg`)}
           alt=""
           width={240}
           height={240}

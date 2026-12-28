@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ART, OTHER_COLUMNS, SPELL_COLUMNS, wizards } from './wizards'
+import { fresh, OTHER_COLUMNS, SPELL_COLUMNS, wizards } from './wizards'
 import { Sign } from './Sign'
 
 const KEYS = ['LMB', 'RMB', 'Shift', 'E', 'Q']
@@ -30,7 +30,7 @@ export function Roster() {
       <div className="ch-stand">
         <img
           key={wizard.id}
-          src={`${ART}wizards/${wizard.id}.jpg`}
+          src={fresh(`wizards/${wizard.id}.jpg`)}
           alt={wizard.looks}
           width={880}
           height={1100}
@@ -120,7 +120,7 @@ export function Roster() {
             />
             <span className="ch-card__face">
               <img
-                src={`${ART}wizards/${w.id}-face.jpg`}
+                src={fresh(`wizards/${w.id}-face.jpg`)}
                 alt=""
                 width={240}
                 height={240}
