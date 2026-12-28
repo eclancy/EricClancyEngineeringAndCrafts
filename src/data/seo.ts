@@ -17,8 +17,11 @@ export interface PageSeo {
 export interface GameSeo extends PageSeo {
   name: string
   /** The preview image, public/<id>/download/title-screen.jpg. Most download pages are gone,
-   *  but their pictures stay where they were: shared links already point at them. */
+   *  but their pictures stay where they were: shared links already point at them. The game's
+   *  art, without the title screen's menu. */
   image: { width: number; height: number; alt: string }
+  /** Goes up when that picture changes: browsers and chat apps keep one for a month or more. */
+  imageVersion?: number
   genre: string[]
   platforms: string[]
   players: { min: number; max: number }
@@ -101,7 +104,12 @@ export const gameSeo: Record<string, GameSeo> = {
     description:
       'Seven wizards, 35 spells and six arenas: a wizard battle game for up to four ' +
       'players on one screen. Free for Windows and Linux.',
-    image: { width: 1200, height: 675, alt: 'The Wizard Wars title screen.' },
+    image: {
+      width: 1200,
+      height: 675,
+      alt: 'Wizard Wars: four cartoon wizards on a crystal ball, in front of a spellbook.',
+    },
+    imageVersion: 2,
     genre: ['Party', 'Battle arena'],
     platforms: ['Windows', 'Linux'],
     players: { min: 1, max: 4 },
@@ -113,7 +121,12 @@ export const gameSeo: Record<string, GameSeo> = {
     description:
       'Catch strays, breed and train your beasts, and lead them in turn-based tactics ' +
       'battles. Coming soon.',
-    image: { width: 1200, height: 675, alt: 'The title screen of The Farther We Stray.' },
+    image: {
+      width: 1200,
+      height: 675,
+      alt: 'The Farther We Stray: a tamer and three beasts look up at a golden city at dusk.',
+    },
+    imageVersion: 2,
     genre: ['Tactics', 'Creature collector'],
     platforms: ['Windows', 'Android'],
     players: { min: 1, max: 1 },
@@ -124,12 +137,21 @@ export const gameSeo: Record<string, GameSeo> = {
     description:
       'Eleven wizards, a twelve-night co-op story and seven more modes, online or two at ' +
       'one screen. Coming soon.',
-    image: { width: 1200, height: 675, alt: 'The Crosshex title screen.' },
+    image: {
+      width: 1200,
+      height: 675,
+      alt: 'Crosshex: a star wizard winks through the crosshair of her staff, between two others.',
+    },
+    imageVersion: 2,
     genre: ['Hero shooter', 'First-person shooter'],
     platforms: ['Windows'],
     players: { min: 1, max: 8 },
   },
 }
+
+/** The address of a game's preview image. */
+export const gameImage = (id: string, { imageVersion }: GameSeo) =>
+  `${ORIGIN}/${id}/download/title-screen.jpg${imageVersion ? `?v=${imageVersion}` : ''}`
 
 /** A game page's schema.org VideoGame, for Google to read what the game is. */
 export function gameStructuredData(id: string, game: GameSeo) {
@@ -139,7 +161,7 @@ export function gameStructuredData(id: string, game: GameSeo) {
     name: game.name,
     description: game.description,
     url: `${ORIGIN}/games/${id}`,
-    image: `${ORIGIN}/${id}/download/title-screen.jpg`,
+    image: gameImage(id, game),
     author: person,
     genre: game.genre,
     gamePlatform: game.platforms,

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import {
   ORIGIN,
+  gameImage,
   gameSeo,
   gameStructuredData,
   homeSeo,
@@ -124,7 +125,7 @@ export function gamePages(): Plugin {
           description: game.description,
           url: `${ORIGIN}/games/${id}`,
           ogTitle: game.name,
-          image: { url: `${ORIGIN}/${id}/download/title-screen.jpg`, ...game.image },
+          image: { url: gameImage(id, game), ...game.image },
           structuredData: [gameStructuredData(id, game)],
         }
         this.emitFile({
