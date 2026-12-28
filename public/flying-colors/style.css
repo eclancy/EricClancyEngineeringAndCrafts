@@ -27,8 +27,8 @@ button{cursor:pointer}
 main,#v-guess,#v-cards{flex:1}
 header,.bar,footer{padding-inline:max(16px,50% - var(--half))}
 main .panel{width:min(2*var(--half),100% - 32px);margin-inline:auto}
-header{background:var(--head);display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;padding-block:10px}
-.name{font:800 30px/44px Syne,Figtree,sans-serif;letter-spacing:-.05em;color:inherit;text-decoration:none;white-space:nowrap}
+header{background:var(--head);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:10px}
+.name{margin-right:auto;font:800 30px/44px Syne,Figtree,sans-serif;letter-spacing:-.05em;color:inherit;text-decoration:none;white-space:nowrap}
 .i{position:relative}
 .i svg{position:absolute;left:.1em;bottom:.92em;width:.76em;height:.46em;overflow:visible}
 nav a{color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
@@ -39,7 +39,6 @@ nav a{color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
 .games span{font-size:14px;font-weight:600;opacity:.85}
 .games a:hover{background:light-dark(#ffe6f1,#521c44)}
 .games a[aria-current]{background:light-dark(#2b0820,#ffe14a);color:light-dark(#fff,#2b0820)}
-.ref{margin-left:auto}
 .ref a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid light-dark(#2b082059,#ffe6f159)}
 .ref svg{width:20px;height:16px;fill:currentColor}
 .ref a:hover{border-color:currentColor}
