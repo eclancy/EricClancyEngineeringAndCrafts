@@ -170,8 +170,9 @@ function drawGuess(fresh) {
   drawAct();
 }
 
-// about how wide the longest word is, in ems of the ticket lettering, so it can shrink to fit
-const longest = t => Math.max(...t.split(/[\s-]+/).map(w => [...w].reduce((n, c) => n + (/[mw]/i.test(c) ? 1.05 : /[A-Z]/.test(c) ? .8 : /[ijltf’()]/.test(c) ? .43 : /[rsce]/.test(c) ? .6 : .7), 0))).toFixed(1);
+// about how wide some ticket lettering is, in ems, so it can shrink to fit
+const across = t => +[...t].reduce((n, c) => n + (/[mw]/i.test(c) ? 1.05 : /[A-Z]/.test(c) ? .8 : /[ijltf’()]/.test(c) ? .43 : /[rsce ]/.test(c) ? .6 : .7), 0).toFixed(1);
+const longest = t => Math.max(...t.split(/[\s-]+/).map(across));
 function drawAct() {
   const q = cur(), f = byId[q.id], act = $('#act');
   if (G.shown) {
@@ -186,8 +187,8 @@ function drawAct() {
     $('#g-next').focus({ preventScroll: true });
     return;
   }
-  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => { const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="--w:${longest(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
-    <div class="under">${namesBox}<span>Best ${G.hard ? 'hard' : 'easy'} score: ${S.top[G.hard ? 1 : 0]} out of 10</span></div>`;
+  act.innerHTML = `<div class="tickets">${q.opts.map((o, i) => { const t = o === 'none' ? 'None of these' : byId[o].name; return `<button class="ticket${o === 'none' ? ' c' : ''}" data-say="${o}"><small aria-hidden="true">${i + 1}</small><span style="--w:${longest(t)};--l:${across(t)}">${esc(t)}</span>${o === 'none' ? '<em>Extra color, or flag not here</em>' : ''}</button>`; }).join('')}</div>
+    <div class="under">${namesBox}<span>Best: ${S.top[G.hard ? 1 : 0]} of 10</span></div>`;
   act.querySelector('.names').checked = S.names;
 }
 function answer(said) {
@@ -204,11 +205,12 @@ function nextFlag() {
     return drawGuess();
   }
   G.i++; G.shown = false; drawGuess('slide');
+  const h = $('.stage'); if (h.getBoundingClientRect().top < 0) h.scrollIntoView();
 }
 function drawEnd(p) {
   const line = p === 10 ? 'You passed with flying colors' : p > 7 ? 'Standing ovation' : p > 4 ? 'Warm applause' : 'Tough crowd tonight';
   $('#act').innerHTML = `<div class="head"><div><p class="big">${line}</p><p>${G.record ? 'That’s your new best score.' : `Your best ${G.hard ? 'hard' : 'easy'} score is ${S.top[G.hard ? 1 : 0]} out of 10.`}</p></div><button class="go" id="g-again">Play again</button></div>
-    <div class="strip">${G.log.map((l, i) => { const q = G.qs[i], f = byId[q.id]; return `<button data-info="${f.id}">${img(f)}${esc(f.name)}${q.extra ? ' plus ' + dot(q.extra) : ''}<span>${l.ok ? 'Right' : 'Missed'}</span></button>`; }).join('')}</div>`;
+    <div class="strip">${G.log.map((l, i) => { const q = G.qs[i], f = byId[q.id]; return `<button data-info="${f.id}">${img(f)}<b>${esc(f.name)}${q.extra ? ' plus ' + dot(q.extra) : ''}</b><span>${l.ok ? 'Right' : 'Missed'}</span></button>`; }).join('')}</div>`;
   $('#say').textContent = `${line}. ${p} out of 10.`;
 }
 $('#g-mode').onclick = e => { const b = e.target.closest('button'); if (b) { newGame(b.dataset.hard === '1'); drawGuess('slide'); } };
@@ -304,6 +306,7 @@ function choose(id) {
   T.said = id; drawLearn();
   const c = $('#card'); c.classList.remove('over'); c.offsetWidth; c.classList.add('over'); // turn the card over
   $('[data-l=next]').focus({ preventScroll: true });
+  $('.looks').scrollIntoView({ block: 'nearest' }); // on a small screen, the flags stay clear of the button
   $('#say').textContent = ok ? `Right, ${byId[id].name}.` : `No, that’s ${byId[id].name}.`;
 }
 $('#learn').addEventListener('click', e => {
