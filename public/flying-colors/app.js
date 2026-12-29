@@ -11,11 +11,11 @@ const KINDS = { pride: 'Pride flags', country: 'Country flags', place: 'Territor
 
 /* ---------- saved between visits, in this browser only ---------- */
 const KEY = 'flag-game-v1';
-// top and topFind: best scores, easy and hard. sets and study: the flags chosen for the games and the flashcards, or null for the usual ones. known: how many times in a row you knew each card
-const S = { top: [0, 0], topFind: [0, 0], names: false, hard: false, sets: null, study: null, known: {} };
+// top and topFind: best scores, easy and hard. sets and study: the flags chosen for the games and the flashcards, or null for the usual ones. known: how many times in a row you got each card right. tally: times right and times asked, for each card
+const S = { top: [0, 0], topFind: [0, 0], names: false, hard: false, sets: null, study: null, known: {}, tally: {} };
 try {
   Object.assign(S, JSON.parse(localStorage.getItem(KEY)));
-  delete S.cards; delete S.cardsHard; S.known = S.known || {}; // left by older versions
+  delete S.cards; delete S.cardsHard; S.known = S.known || {}; S.tally = S.tally || {}; // left by older versions
 } catch (e) {}
 /* ---------- which flags are in play ---------- */
 const famous = f => FAMOUS.includes(f.name);
@@ -320,47 +320,76 @@ function crowd(cs) {
   $('#crowd').innerHTML = all.map(body).join('') + all.filter(i => i % 3 === 1).map(flag).join('');
 }
 
-/* ---------- flashcards: for learning, with no score ---------- */
-const NEED = 2; // times in a row you have to know a card before it's learned
-let T; // { q: ids still to come, id, over: showing its back }
+/* ---------- flashcards: for learning, at your own pace ---------- */
+const NEED = 2; // right answers in a row before a card is learned
+let T; // { q: ids still to come, id, opts: the four names, over: answered, said: the answer, or null for "I don't know" }
 const known = f => S.known[f.id] || 0, learned = f => known(f) >= NEED;
+const tried = f => S.tally[f.id] || [0, 0]; // times right, times asked
 const cards = () => inSets(S.study || USUAL[0]);
+function choices(f) { // the right name and three of the same kind: one look-alike at first, only look-alikes once you have had it right
+  const kin = g => g !== f && g.kind === f.kind && (f.kind !== 'other' || g.region === f.region), mine = cards();
+  const all = LOOKS[f.id].split(' ').map(id => byId[id]).filter(kin), alike = [...all.filter(g => mine.includes(g)), ...all.filter(g => !mine.includes(g))];
+  const picks = [f, ...shuffle(alike.slice(0, 4)).slice(0, known(f) ? 3 : 1)];
+  for (const from of [mine.filter(kin), FLAGS.filter(kin), FLAGS]) for (const g of shuffle(from)) if (picks.length < 4 && !picks.includes(g) && !twin(f, g)) picks.push(g);
+  return shuffle(picks).map(g => g.id);
+}
 function dealCards() { // famous flags come up about half the time while there are any left, so a big pile starts gently
   const left = shuffle(cards().filter(f => !learned(f))), a = left.filter(famous), b = left.filter(f => !famous(f)), out = [];
   while (a.length && b.length) out.push((rnd(2) ? a : b).pop());
   T = { q: [...out, ...a, ...b].map(f => f.id) }; nextCard();
 }
-function nextCard() { T.id = T.q.shift() || null; T.over = false; drawCard(); }
+function nextCard() {
+  T.id = T.q.shift() || null; T.opts = T.id ? choices(byId[T.id]) : []; T.over = false; T.said = null; drawCard();
+}
 function drawCard() {
-  const all = cards(), got = all.filter(learned).length, half = all.filter(f => known(f) === 1).length, f = byId[T.id];
-  const meter = `<div class="meter"><div role="img" aria-label="${got} of ${all.length} learned, ${half} halfway"><i style="width:${got / all.length * 100}%"></i><i style="width:${half / all.length / NEED * 100}%"></i></div><span>${got} of ${all.length} learned</span></div>`;
-  $('#study').innerHTML = !f ? meter + `<div class="all"><p class="big">You know all ${all.length} of these</p><p>Choose more flags above, or go through these again.</p></div><div class="deal"><button class="go" data-c="again">Start over</button></div>`
-    : meter + `<div class="flip${T.over ? ' over' : ''}" data-c="flip"><div><div class="front">${img(f, 'A flag in ' + colNames(f))}</div>
-      <div class="back">${img(f)}<div><p class="big" style="${fit(f.name)}">${esc(f.name)}</p>${about(f)}<p><b>${esc(f.kind === 'pride' ? 'Pride flag' : f.region)}</b></p></div></div></div></div><div class="deal"></div><p class="note" id="c-note"></p>`;
-  if (f) { drawDeal(); pack($('.back')); }
+  const f = byId[T.id];
+  $('#study').innerHTML = '<div class="meter"><div role="img" id="c-bar"><i></i><i></i></div><p id="c-got"></p><p id="c-score"></p></div>' + (f
+    ? `<div class="flip"><div><div class="front">${img(f, 'A flag in ' + colNames(f))}</div><div class="back"></div></div></div><div class="picks" id="c-picks" role="group" aria-label="Names" tabindex="-1"></div><div class="deal"></div>`
+    : drawLearned());
+  drawMeter(); if (f) drawPicks();
 }
-function drawDeal() {
+function drawMeter() {
+  const all = cards(), got = all.filter(learned).length, half = all.filter(f => known(f) === 1).length, [bar, more] = $('#c-bar').children;
+  const right = all.reduce((n, f) => n + tried(f)[0], 0), asked = all.reduce((n, f) => n + tried(f)[1], 0);
+  bar.style.width = `${got / all.length * 100}%`; more.style.width = `${half / all.length / NEED * 100}%`;
+  $('#c-bar').setAttribute('aria-label', `${got} of ${all.length} learned, ${half} halfway`);
+  $('#c-got').textContent = `${got} of ${all.length} learned`;
+  $('#c-score').textContent = asked ? `${right} right, ${asked - right} missed` : '';
+}
+function drawPicks() { // the four names, and after a guess the back of the card
+  const f = byId[T.id], ok = T.said === f.id, [right, asked] = tried(f), card = $('.flip');
+  $('#study').classList.toggle('told', T.over); card.classList.toggle('over', T.over); card.classList.toggle('miss', !ok);
   $('.front').setAttribute('aria-hidden', T.over); $('.back').setAttribute('aria-hidden', !T.over);
-  $('#c-note').textContent = !T.over ? 'Think of its name, then flip the card.' : known(byId[T.id]) ? 'Know it again and it’s learned.' : 'Know it twice in a row and it’s learned.';
-  $('.deal').innerHTML = T.over ? '<button class="go no" data-c="no">Not yet</button><button class="go" data-c="yes">Got it</button>' : '<button class="go" data-c="flip">Flip card</button>';
+  $('.back').innerHTML = !T.over ? '' : `${img(f)}<div><p><b>${ok ? 'Right' : T.said ? 'Not ' + esc(byId[T.said].name) : 'Here it is'}</b></p><p class="big" style="${fit(f.name)}">${esc(f.name)}</p>${about(f)}<p><b>${esc(f.kind === 'pride' ? 'Pride flag' : f.region)}</b></p></div>`;
+  $('#c-picks').innerHTML = T.opts.map((o, i) => {
+    const what = !T.over ? '' : o === f.id ? ' right' : o === T.said ? ' wrong' : '', tag = what === ' right' ? (ok ? 'You got it' : 'Answer') : what ? 'Your pick' : '';
+    return `<button class="pick${what}" ${T.over ? 'data-info' : 'data-pick'}="${o}">${T.over ? img(byId[o]) : `<small aria-hidden="true">${i + 1}</small>`}<b>${esc(byId[o].name)}</b>${tag && `<span>${tag}</span>`}</button>`;
+  }).join('');
+  const note = !T.over ? (asked ? `Right ${right} of ${asked} ${asked > 1 ? 'times' : 'time'} so far.` : 'First time for this one.') : learned(f) ? 'That’s twice in a row. Learned.' : ok ? 'One more and it’s learned.' : 'It will come back soon.';
+  $('.deal').innerHTML = `${T.over ? '<button class="go" data-c="next">Next card</button>' : '<button class="go no" data-c="pass">I don’t know</button>'}<p class="note">${note}</p>`;
+  pack($('.back'));
 }
-function flip() {
-  T.over = !T.over; $('.flip').classList.toggle('over', T.over); drawDeal();
-  $(T.over ? '[data-c=yes]' : '.deal [data-c=flip]').focus({ preventScroll: true });
-  const f = byId[T.id]; if (T.over) $('#say').textContent = `${f.name}. ${$('.back').innerText}`;
+function guess(said) { // a miss starts the card's count over and brings it back soon; one right answer brings it back later
+  const f = byId[T.id], ok = said === f.id, [right, asked] = tried(f);
+  S.known[f.id] = ok ? known(f) + 1 : 0; S.tally[f.id] = [right + (ok ? 1 : 0), asked + 1];
+  if (!learned(f)) T.q.splice(Math.min(T.q.length, ok ? 7 : 3), 0, f.id);
+  T.over = true; T.said = said; save(); drawMeter(); drawPicks();
+  $('.deal .go').focus({ preventScroll: true });
+  if (ok) fly(cols(f));
+  $('#say').textContent = `${ok ? 'Right' : said ? 'Wrong' : 'Missed'}. ${f.name}.`;
 }
-function grade(ok) { // a miss starts the card's count over and comes back soon; a card known once comes back later
-  const n = S.known[T.id] = ok ? known(byId[T.id]) + 1 : 0;
-  if (n < NEED) T.q.splice(Math.min(T.q.length, ok ? 7 : 3), 0, T.id);
-  save(); nextCard();
-  $('.deal button').focus({ preventScroll: true });
+function drawLearned() { // the end of the pile, with the flags that took the most tries
+  const all = cards(), missed = f => tried(f)[1] - tried(f)[0], worst = all.filter(missed).sort((a, b) => missed(b) - missed(a)).slice(0, 5);
+  $('#study').classList.remove('told');
+  return `<div class="all"><p class="big">You know all ${all.length} of these</p><p>Choose more flags above, or go through these again.</p>${worst.length ? `<h2>The ones you missed most</h2><div class="worst">${worst.map(f => `<button data-info="${f.id}">${img(f)}<b>${esc(f.name)}</b><span>Missed ${missed(f) > 1 ? missed(f) + ' times' : 'once'}</span></button>`).join('')}</div>` : ''}</div><div class="deal"><button class="go" data-c="again">Start over</button></div>`;
 }
 $('#study').onclick = e => {
-  const b = e.target.closest('[data-c]'); if (!b) return;
-  const c = b.dataset.c;
-  if (c === 'flip') flip();
-  else if (c === 'again') { cards().forEach(f => delete S.known[f.id]); save(); dealCards(); }
-  else grade(c === 'yes');
+  const b = e.target.closest('[data-pick],[data-c]'); if (!b) return;
+  if (b.dataset.pick) return guess(b.dataset.pick);
+  if (b.dataset.c === 'pass') return guess(null);
+  if (b.dataset.c === 'next') nextCard();
+  else { cards().forEach(f => { delete S.known[f.id]; delete S.tally[f.id]; }); save(); dealCards(); }
+  const to = $('#c-picks') || $('.deal .go'); to.focus({ preventScroll: true });
 };
 
 /* ---------- the checklist ---------- */
@@ -424,18 +453,17 @@ addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
 addEventListener('keydown', e => {
   if (box.open || menus.some(m => m.open) || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
   if (view === 'cards') {
-    if (T.id && e.key === ' ' && !e.target.closest('button,a,summary,label')) { e.preventDefault(); flip(); }
-    else if (T.id && T.over && /^[12]$/.test(e.key)) grade(e.key === '2');
+    if (T.id && !T.over && /^[1-4]$/.test(e.key)) guess(T.opts[e.key - 1]);
   } else if (view !== 'flags' && !G.shown && !G.done && /^[1-4]$/.test(e.key) && cur().opts[e.key - 1]) answer(cur().opts[e.key - 1]);
 });
 
 function boot(d) {
-  if (d && d.v === 5 && Object.values(d.games).every(g => g.qs.every(q => byId[q.id]))) { Object.assign(games, d.games); T = d.T; } // not from an older version
+  if (d && d.v === 6 && Object.values(d.games).every(g => g.qs.every(q => byId[q.id]))) { Object.assign(games, d.games); T = d.T; } // not from an older version
   crowd(['#FF9AC6', '#FFE14A']); show();
   if (view === 'cards') drawCard();
   fly(HOUSE);
 }
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => ({ v: 5, games, T }));
+if (hot && hot.snapshot) hot.snapshot(() => ({ v: 6, games, T }));
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
