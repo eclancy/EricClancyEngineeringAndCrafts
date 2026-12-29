@@ -218,7 +218,7 @@ export function StrayPen() {
             )}
           </dl>
           <p className="tfws-card__jobs-title">Takes to</p>
-          <ul className="tfws-chips" aria-label="Jobs it takes to">
+          <ul className="tfws-chips" aria-label="Classes it takes to">
             {stray.favoured.map((job) => (
               <Chip key={job.name} glyph={job.glyph} hint={job.blurb} colour="#f2c14e">
                 {job.name}

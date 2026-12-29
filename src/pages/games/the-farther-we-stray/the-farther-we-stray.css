@@ -258,7 +258,7 @@
       rgba(11, 9, 20, 0.86) 45%,
       rgba(11, 9, 20, 0.45) 100%
     ),
-    var(--hero) center 40% / cover no-repeat;
+    var(--hero) 0% 40% / cover no-repeat;
   image-rendering: auto;
 }
 .tfws-hero__inner {
@@ -301,28 +301,16 @@
   }
 }
 
+/* The game's own logo: its letters are the title's words, so the heading's text is the picture's. */
 .tfws-title {
+  max-width: 620px;
   margin: 0;
-  font-family: var(--deco);
-  font-size: clamp(3rem, 8vw, 5.6rem);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  background: linear-gradient(
-    180deg,
-    #fff3c8 0%,
-    var(--gold-hi) 30%,
-    var(--gold) 58%,
-    var(--gold-lo) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 0 #2a1a00) drop-shadow(0 0 22px rgba(242, 193, 78, 0.25));
 }
-.tfws-title span {
+.tfws-title img {
   display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 18px rgba(11, 9, 20, 0.9));
 }
 
 .tfws-tag {
@@ -359,29 +347,6 @@
   margin-top: 8px;
   font-family: var(--pixel);
   font-size: 0.9rem;
-}
-
-.tfws-hero__beasts {
-  --s: 3;
-  --floor: 236px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-.tfws-hero__beast {
-  position: relative;
-  flex: none;
-  width: calc(var(--slot) * var(--s) * 1px);
-  height: calc(var(--floor) + 40px);
-}
-.tfws-hero__beast:nth-child(2) {
-  transform: translateY(-30px);
-}
-.tfws-hero__sprite {
-  position: absolute;
-  left: calc(50% - var(--ax) * var(--s) * 1px);
-  top: calc(var(--floor) - var(--ay) * var(--s) * 1px);
-  filter: drop-shadow(0 0 14px rgba(11, 9, 20, 0.8));
 }
 
 /* --- Sections -------------------------------------------------------------------------------- */
@@ -869,58 +834,19 @@
   object-fit: cover;
 }
 
-/* --- Controls and what's new ----------------------------------------------------------------- */
+/* --- Get updates ------------------------------------------------------------------------------ */
 
-.tfws-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+.tfws-news {
+  max-width: 44em;
+  margin: 0 auto;
 }
-.tfws-split h2 {
+.tfws-news h2 {
   margin: 0 0 10px;
   color: var(--gold);
   font-family: var(--deco);
   font-size: 1.8rem;
   font-weight: 400;
 }
-.tfws-controls h3 {
-  margin: 18px 0 6px;
-  color: var(--cyan);
-  font-family: var(--pixel);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.tfws-controls dl {
-  margin: 0;
-}
-.tfws-controls dl div {
-  display: grid;
-  grid-template-columns: minmax(0, 13em) 1fr;
-  gap: 12px;
-  align-items: center;
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-}
-.tfws-controls dd {
-  margin: 0;
-  font-size: 0.95rem;
-}
-.tfws-kbd {
-  display: inline-block;
-  margin: 2px 2px 2px 0;
-  padding: 0 2px;
-  border: 8px solid transparent;
-  border-image: url('/games/the-farther-we-stray/frames/small.png') 12 fill / 8px stretch;
-  image-rendering: pixelated;
-  color: var(--ink);
-  font-family: var(--pixel);
-  font-size: 0.9rem;
-  line-height: 1.2;
-}
-
 .tfws-muted {
   color: var(--faint);
 }
@@ -1023,12 +949,8 @@
 @media (max-width: 960px) {
   .tfws-hero__inner,
   .tfws-pen__main,
-  .tfws-about,
-  .tfws-split {
+  .tfws-about {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tfws-hero__beasts {
-    justify-content: flex-start;
   }
   .tfws-tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1055,14 +977,6 @@
   }
   .tfws-section {
     padding: 44px 0;
-  }
-  .tfws-hero__beasts {
-    --s: 2;
-    --floor: 158px;
-    justify-content: center;
-  }
-  .tfws-hero__beast:nth-child(2) {
-    transform: translateY(-20px);
   }
   .tfws-stage {
     --s: 3;
@@ -1094,10 +1008,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tfws-card__notes div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-  .tfws-controls dl div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
