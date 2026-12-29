@@ -544,7 +544,7 @@ export const projects: Project[] = [
     description:
       'Two flag games on a theater stage: name a flag from its colors, or spot it among ' +
       'look-alikes. 405 flags, from countries and pride to pirates and lost empires, plus ' +
-      'flashcards for learning them.',
+      'flashcards that keep track of what you know.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     sitePath: '/flying-colors',
     callsToAction: [
@@ -573,7 +573,7 @@ export const projects: Project[] = [
       },
       {
         src: fcFlashcards,
-        alt: 'A flipped flashcard for South Africa, under a bar showing 24 of 72 flags learned',
+        alt: 'A flashcard guessed right: South Africa, picked from four names, with 24 of 72 flags learned',
       },
       {
         src: fcAllFlags,
