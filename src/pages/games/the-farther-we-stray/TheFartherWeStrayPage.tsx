@@ -6,9 +6,8 @@ import { Lightbox } from '../../../components/Lightbox'
 import { UpdatesSignup } from '../../../components/UpdatesSignup'
 import { UpdatesLink } from '../../../components/UpdatesLink'
 import { gameSeo } from '../../../data/seo'
-import { ART, Glyph, Sprite } from './Pixels'
+import { ART, Glyph } from './Pixels'
 import { StrayPen } from './StrayPen'
-import { strays } from './strays'
 import './the-farther-we-stray.css'
 
 const CLIPS = `${ART}clips/`
@@ -17,30 +16,30 @@ const clips = [
   {
     name: 'lantern',
     title: 'The undercity',
-    text: 'Lantern Row: neon overhead, roofs to climb, and a pack of strays in the street.',
+    text: 'Lantern Row in the rain: neon, pipes and barrels, a big pack of strays, and four rounds to last.',
     label:
-      'Gameplay: on an undercity street of brick and neon signs, a squad of beasts fights a pack of strays, one perched on a rooftop.',
+      'Gameplay: on a rainy undercity street of barrels, pipes and neon, a squad of five beasts holds together against a pack of strays.',
   },
   {
     name: 'gardens',
     title: 'The city above',
-    text: 'The Gilded Gardens: fountains, hedges and tiled roofs, and a fight in the middle of them.',
+    text: 'The Gilded Gardens: fountains, statues and clipped hedges, and a fight in the middle of them.',
     label:
-      'Gameplay: beasts battle among the fountains, hedges and pastel houses of the city above.',
+      'Gameplay: beasts fight round a fountain, among the hedges, statues and pools of the city above.',
   },
   {
-    name: 'skills',
-    title: 'Fifty-one jobs',
-    text: 'Every job brings its own skills: embers, frost, venom, chem and more, each with its own burst.',
+    name: 'frost',
+    title: 'Outside the city',
+    text: 'Frostfang Pass, up in the snow. Every place on the map has strays of its own.',
     label:
-      'Gameplay: beasts on an undercity board fire a run of skills, each a different coloured burst.',
+      'Gameplay: on a snowy mountain pass, a squad of beasts meets a herd of frost stags beside a frozen pool.',
   },
   {
-    name: 'summons',
-    title: 'Signature classes',
-    text: "Seven jobs opened by their own trials. A Conjurer calls up a great beast's ghost.",
+    name: 'home',
+    title: 'Home',
+    text: 'The farm you come back to: beasts loose in the yard, and machines that work while you are away.',
     label:
-      'Gameplay: the ghost of a great beast rises over the board and strikes a pack of strays.',
+      'Gameplay: the tamer stands in a farmyard of machines while beasts wander round them.',
   },
 ]
 
@@ -63,42 +62,38 @@ const tiers = [
     name: 'Infused',
     glyph: 'flask',
     hex: '#4ff0a0',
-    text: 'Its stats tuned with infusions at the lab, or new blood brewed in.',
+    text: 'Its stats, its size or its bloodline changed with draughts at the lab.',
   },
   {
     name: 'Chimera',
     glyph: 'helix',
     hex: '#c08cff',
-    text: 'Bred across bloods or spliced: the abilities of other species.',
+    text: 'Bred across bloodlines, spliced or grafted: the abilities of other species.',
   },
   {
     name: 'Rigged',
     glyph: 'gear',
     hex: '#4fe3ff',
-    text: 'Augments bolted on: abilities no natural creature has, for upkeep.',
+    text: 'Augments bolted on: abilities no natural creature has, for upkeep and a little risk.',
   },
   {
     name: 'Abomination',
     glyph: 'skull',
     hex: '#ff5a6a',
-    text: 'All three at once. Huge stats, and never quite stable between missions.',
+    text: 'All three at once. Huge stats, never quite stable, and it can go berserk when hurt.',
   },
 ]
 
 const facts: [string, string][] = [
   ['30', 'forms'],
-  ['51', 'jobs'],
-  ['12', 'maps'],
-  ['5', 'rival tamers'],
-  ['6', 'tiers'],
-  ['40', 'sounds'],
-  ['6', 'songs'],
+  ['70', 'classes'],
+  ['300', 'skills'],
+  ['38', 'battlefields'],
+  ['15', 'cups to win'],
+  ['6', 'rival tamers'],
+  ['85', 'pieces of gear'],
+  ['67', 'songs'],
 ]
-
-// Three strays to stand in the hero: a raptor, a stag and a sentinel.
-const heroes = ['s05', 's01', 's06']
-  .map((id) => strays.find((s) => s.id === id))
-  .filter((s) => s !== undefined)
 
 export default function TheFartherWeStrayPage({ project }: GamePageProps) {
   const game = project.game
@@ -133,21 +128,21 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
 
       <header
         className="tfws-hero"
-        style={{ '--hero': `url(${CLIPS}lantern.jpg)` } as CSSProperties}
+        style={{ '--hero': `url(${ART}hero.jpg)` } as CSSProperties}
       >
         <div className="tfws-hero__inner">
           <div className="tfws-hero__text">
             <p className="tfws-eyebrow">A creature tactics game</p>
             <h1 className="tfws-title">
-              <span>The Farther</span> <span>We Stray</span>
+              <img src={`${ART}logo.png`} alt={project.name} width={900} height={449} />
             </h1>
             <p className="tfws-tag">
               Catch strays. Breed your beasts. <em>Lead them into battle.</em>
             </p>
             <p className="tfws-sub">
               Turn-based tactics on isometric maps, from your farmyard home out to a
-              gilded city and the undercity beneath it. Every creature is made by code,
-              and no two are alike.
+              gilded city and the undercity beneath it. Every stray is rolled fresh, from
+              its horns to its temper, and no two are alike.
             </p>
             <div className="tfws-actions">
               <p className="tfws-btn tfws-btn--gold tfws-btn--big tfws-soon">
@@ -162,18 +157,6 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
             </p>
             <UpdatesLink className="tfws-updates-link" />
           </div>
-          <div className="tfws-hero__beasts" aria-hidden="true">
-            {heroes.map((s) => (
-              <span
-                key={s.id}
-                className="tfws-hero__beast"
-                style={{ '--slot': Math.max(s.frame.w, 48) } as CSSProperties}
-              >
-                <span className="tfws-tile" />
-                <Sprite stray={s} className="tfws-hero__sprite" />
-              </span>
-            ))}
-          </div>
         </div>
       </header>
 
@@ -187,8 +170,8 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
             <p className="tfws-eyebrow">Try it here</p>
             <h2 id="tfws-strays-title">Meet the strays</h2>
             <p className="tfws-lede">
-              One stray of each of the game&rsquo;s thirty forms, drawn by the game
-              itself. Poke one to see its temper, and catch three for a squad.
+              One stray of each of the game&rsquo;s thirty forms, just as they look in
+              battle. Poke one to see its temper, and catch three for a squad.
             </p>
           </div>
           <StrayPen />
@@ -223,7 +206,7 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
 
         <section className="tfws-section" aria-labelledby="tfws-tiers-title">
           <div className="tfws-heading">
-            <p className="tfws-eyebrow">The lab and the vats</p>
+            <p className="tfws-eyebrow">The lab and the breeding pen</p>
             <h2 id="tfws-tiers-title">How far will you take them?</h2>
             <p className="tfws-lede">
               A beast goes by the furthest thing done to it. The city above prizes pure
@@ -259,7 +242,7 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
                 </li>
               ))}
               <li className="tfws-facts__note">
-                every creature, sound and song made by code
+                no two beasts alike, and every song made by code
               </li>
             </ul>
           </div>
@@ -291,75 +274,7 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
           </section>
         )}
 
-        <section className="tfws-section tfws-split" aria-label="Controls and what's new">
-          <div className="tfws-panel tfws-controls">
-            <h2>Controls</h2>
-            <h3>Mouse and keyboard</h3>
-            <dl>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">Click</span>{' '}
-                  <span className="tfws-kbd">WASD</span>
-                </dt>
-                <dd>Walk round your base</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">E</span>
-                </dt>
-                <dd>Use a station: the pens, the yard, the gate</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">Click</span>{' '}
-                  <span className="tfws-kbd">←↑↓→</span>{' '}
-                  <span className="tfws-kbd">Enter</span>
-                </dt>
-                <dd>In battle: pick a tile, move, act</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">WASD</span>{' '}
-                  <span className="tfws-kbd">Wheel</span>
-                </dt>
-                <dd>Pan and zoom the battle</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">Esc</span>
-                </dt>
-                <dd>Back, or the menu</dd>
-              </div>
-            </dl>
-            <h3>On a phone, held sideways</h3>
-            <dl>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">D-pad</span>
-                </dt>
-                <dd>Walk, pick, move the cursor</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">A</span> <span className="tfws-kbd">B</span>
-                </dt>
-                <dd>Select, and back</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">Start</span>
-                </dt>
-                <dd>The menu</dd>
-              </div>
-              <div>
-                <dt>
-                  <span className="tfws-kbd">Tap</span>
-                </dt>
-                <dd>Tap a tile, tap again to act, drag to look around</dd>
-              </div>
-            </dl>
-          </div>
-
+        <section className="tfws-section" aria-label="Get updates">
           <div className="tfws-panel tfws-news">
             <h2>Coming soon</h2>
             <p className="tfws-muted">
@@ -375,7 +290,7 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
 
         <section className="tfws-section tfws-final" aria-labelledby="tfws-final-title">
           <h2 id="tfws-final-title">The strays are waiting</h2>
-          <p>Coming soon. The story is still being written.</p>
+          <p>Coming soon.</p>
           <a className="tfws-btn tfws-btn--gold tfws-btn--big" href="#get-updates">
             Hear when it launches
           </a>
@@ -390,7 +305,7 @@ export default function TheFartherWeStrayPage({ project }: GamePageProps) {
           <a href="/privacy">Privacy</a>
         </p>
         <p className="tfws-footer__small">
-          Made by Eric Clancy. Every creature, sound and song in the game is made by code.
+          Made by Eric Clancy. Every sound and song in the game is made by code.
         </p>
       </footer>
     </div>

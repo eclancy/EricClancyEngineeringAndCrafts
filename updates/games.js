@@ -19,7 +19,7 @@ export const GAMES = {
   },
   'wizard-wars': { name: 'Wizard Wars', repo: 'WizardWars' },
   'the-farther-we-stray': {
-    name: 'The Farther We Stray',
+    name: 'The Farther We Stray: Tactics',
     repo: 'TheFartherWeStray-updates',
     comingSoon: true,
   },

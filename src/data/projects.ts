@@ -20,10 +20,14 @@ import wwStormPlateau from '../assets/projects/wizard-wars/storm-plateau.jpg'
 import wwSwamp from '../assets/projects/wizard-wars/swamp.jpg'
 import wwCharacterSelect from '../assets/projects/wizard-wars/character-select.jpg'
 import tfwsCover from '../assets/projects/the-farther-we-stray/cover.jpg'
-import tfwsLanternRow from '../assets/projects/the-farther-we-stray/lantern-row.jpg'
-import tfwsGildedGardens from '../assets/projects/the-farther-we-stray/gilded-gardens.jpg'
+import tfwsFoundry from '../assets/projects/the-farther-we-stray/foundry.jpg'
+import tfwsGlowmire from '../assets/projects/the-farther-we-stray/glowmire.jpg'
+import tfwsCinderRift from '../assets/projects/the-farther-we-stray/cinder-rift.jpg'
+import tfwsBrassBridges from '../assets/projects/the-farther-we-stray/brass-bridges.jpg'
 import tfwsCountryMap from '../assets/projects/the-farther-we-stray/country-map.jpg'
-import tfwsHomeBase from '../assets/projects/the-farther-we-stray/home-base.jpg'
+import tfwsHome from '../assets/projects/the-farther-we-stray/home.jpg'
+import tfwsLab from '../assets/projects/the-farther-we-stray/lab.jpg'
+import tfwsTavern from '../assets/projects/the-farther-we-stray/tavern.jpg'
 import chCover from '../assets/projects/crosshex/cover.jpg'
 import chUnderTheWell from '../assets/projects/crosshex/under-the-well.jpg'
 import chGrandOrrery from '../assets/projects/crosshex/grand-orrery.jpg'
@@ -224,7 +228,7 @@ export const projects: Project[] = [
   },
   {
     id: 'the-farther-we-stray',
-    name: 'The Farther We Stray',
+    name: 'The Farther We Stray: Tactics',
     tagline: 'Catch strays, breed your beasts, and lead them into battle.',
     description:
       'Turn-based tactics on isometric maps, where every creature is generated: no two ' +
@@ -238,13 +242,15 @@ export const projects: Project[] = [
         'Catch strays, breed and train your beasts, and lead them in turn-based battles on ' +
           'isometric maps, from your farmyard home out to a gilded city and the undercity ' +
           'beneath it.',
-        'Every creature is built from a seed and drawn by code, from its body and parts to ' +
-          'its element and temper. Its parts are its gear, and its body decides which of 51 ' +
-          'jobs it can learn. Breed two beasts for a child that takes after both, or graft ' +
-          'on parts and machine augments at the lab.',
-        'Take contracts around the country, duel rival tamers and fight in the coliseum. ' +
-          'An early build: the story is still being written, and the game keeps itself up ' +
-          'to date as it grows. On Android it plays held sideways, with a game pad on screen.',
+        'Every creature is rolled from a seed: its body and parts, its element, its size and ' +
+          'its temper. Its claws, horns and shell are its weapon and armour, and its body ' +
+          'decides which of 70 classes it can learn. Breed two beasts for a child that takes ' +
+          'after both, or infuse, splice and graft at the lab, as far as you dare.',
+        'Take contracts in the city and the country round it, duel rival tamers, win ' +
+          'the coliseum’s cups, and build up a farm that works while you are out. The city ' +
+          'above is as crooked as the undercity below, and there are good people in both: who ' +
+          'you help decides where the story goes. On Android it plays held sideways, with a ' +
+          'game pad on screen.',
       ],
     },
     callsToAction: [
@@ -257,23 +263,39 @@ export const projects: Project[] = [
     images: [
       {
         src: tfwsCover,
-        alt: 'The Farther We Stray: a tamer and three beasts look up at a golden city above a smoking undercity at dusk',
+        alt: 'The Farther We Stray: Tactics: a hooded tamer with a lantern, an ember-maned hound, a horned beast with a boiler on its back and a great owl, before a golden city above a smoking undercity at dusk',
       },
       {
-        src: tfwsLanternRow,
-        alt: 'A battle on Lantern Row in the rain: two packs of beasts face off among barrels, crates and street lamps',
+        src: tfwsFoundry,
+        alt: 'A battle in the Undercity Foundry: lightning strikes a fox beside a row of machines the squad has to hold',
       },
       {
-        src: tfwsGildedGardens,
-        alt: 'A battle in the Gilded Gardens of the city above, among a fountain, statues, hedges and pools',
+        src: tfwsGlowmire,
+        alt: 'A battle in Glowmire: beasts fight along boardwalks between pools of glowing green chemicals',
+      },
+      {
+        src: tfwsCinderRift,
+        alt: 'A battle in the Cinder Rift: a squad faces a pack of strays over a channel of lava',
+      },
+      {
+        src: tfwsBrassBridges,
+        alt: 'A battle on the Brass Bridges: a squad crosses a canal by a wooden bridge to reach a pack of strays',
       },
       {
         src: tfwsCountryMap,
-        alt: 'The country map: home on the coast, the Gardens in the golden city above, and Lantern Row at the edge of the undercity',
+        alt: 'The country map: the golden city on its cliff, the smoking undercity below, home by the coast, and roads between them',
       },
       {
-        src: tfwsHomeBase,
-        alt: 'The home base: the tamer in the farmyard, with beasts by the fence and stations to walk to',
+        src: tfwsHome,
+        alt: 'The farm at home: the tamer in a yard of machines, with six beasts wandering loose',
+      },
+      {
+        src: tfwsLab,
+        alt: 'The lab: a tall tank of glowing green in an old barn, and a menu to infuse, splice or graft a beast',
+      },
+      {
+        src: tfwsTavern,
+        alt: 'A tavern in the undercity: a barkeep behind the counter, regulars at the tables and jobs pinned to a board',
       },
     ],
   },

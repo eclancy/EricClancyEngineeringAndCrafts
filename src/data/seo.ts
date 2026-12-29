@@ -116,17 +116,17 @@ export const gameSeo: Record<string, GameSeo> = {
     free: true,
   },
   'the-farther-we-stray': {
-    name: 'The Farther We Stray',
-    title: 'The Farther We Stray – Creature Tactics Game',
+    name: 'The Farther We Stray: Tactics',
+    title: 'The Farther We Stray: Tactics – Creature Battle Game',
     description:
       'Catch strays, breed and train your beasts, and lead them in turn-based tactics ' +
       'battles. Coming soon.',
     image: {
       width: 1200,
       height: 675,
-      alt: 'The Farther We Stray: a tamer and three beasts look up at a golden city at dusk.',
+      alt: 'The Farther We Stray: Tactics: a hooded tamer and three beasts before a golden city at dusk.',
     },
-    imageVersion: 2,
+    imageVersion: 3,
     genre: ['Tactics', 'Creature collector'],
     platforms: ['Windows', 'Android'],
     players: { min: 1, max: 1 },
