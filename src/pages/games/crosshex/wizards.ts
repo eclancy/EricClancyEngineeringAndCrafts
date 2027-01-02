@@ -52,8 +52,7 @@ export const wizards: Wizard[] = [
     role: 'Bomber',
     difficulty: 1,
     colour: '#ff5c1f',
-    about:
-      'Flies above the fight and drops exploding fireballs on it. Great against groups, and hard to reach.',
+    about: 'Flies above the fight and drops fireballs on it.',
     looks:
       'Brandt, a grinning man with a black beard, a red pointed hat and a flame over his open palm',
     move: ['Hot Heels', 'Hold jump to fly.'],
@@ -78,8 +77,7 @@ export const wizards: Wizard[] = [
     role: 'Tank',
     difficulty: 1,
     colour: '#8cc740',
-    about:
-      'Slow, and very hard to knock out. Blocks the way with walls, soaks up damage and crushes anyone close.',
+    about: 'Blocks the way with walls, and crushes anyone close.',
     looks:
       'Grumbold, a broad, frowning man with a huge brown beard, and moss and mushrooms growing on his hat',
     move: ['Landslide', 'Crouch in the air to drop like a rock.'],
@@ -104,8 +102,7 @@ export const wizards: Wizard[] = [
     role: 'Healer',
     difficulty: 2,
     colour: '#33a8ff',
-    about:
-      'Heals friends and hurts enemies with the same shots. Washes attackers away, and slips out of danger as mist.',
+    about: 'Heals friends and hurts enemies with the same shots.',
     looks:
       'Merrow, a smiling old man with a long white beard, a blue hat and a ball of water over his palm',
     move: ['Undertow', 'Slide almost twice as far.'],
@@ -130,8 +127,7 @@ export const wizards: Wizard[] = [
     role: 'Duelist',
     difficulty: 3,
     colour: '#cc8cff',
-    about:
-      'Fast and fragile. Dashes in, locks on with lightning and wins if he can hold on long enough.',
+    about: 'Dashes in, locks on with lightning, and gets out.',
     looks:
       'Tesk, a grinning man with a yellow beard shaped like a lightning bolt, a crooked purple hat and copper coils on both shoulders',
     move: ['Twice', 'Jump again in the air.'],
@@ -156,8 +152,7 @@ export const wizards: Wizard[] = [
     role: 'Tank',
     difficulty: 1,
     colour: '#9ee6ff',
-    about:
-      'Leads from the front. Protects the team with a wall of ice, then charges in and freezes the enemy.',
+    about: 'Protects the team with a wall of ice, then charges in.',
     looks:
       'Brynja, a stern woman with blonde braids, blue war paint and ice on her fur hat',
     move: ['Black Ice', 'The longer you run straight, the faster you go.'],
@@ -182,8 +177,7 @@ export const wizards: Wizard[] = [
     role: 'Summoner',
     difficulty: 2,
     colour: '#40f2b8',
-    about:
-      'Never fights alone. Her spirit hound chases down enemies and guards friends while she stays back.',
+    about: 'Fights beside a spirit hound that chases enemies down.',
     looks:
       'Wren, a woman with wide green eyes and brown braids, in a deer hood with antlers',
     move: ['Fawn’s Leap', 'Jump half as high again.'],
@@ -208,8 +202,7 @@ export const wizards: Wizard[] = [
     role: 'Assassin',
     difficulty: 3,
     colour: '#ff47a8',
-    about:
-      'Turns invisible, gets behind you and strikes. Deadly from the back, and weaker in a fair fight.',
+    about: 'Turns invisible, gets behind you and strikes.',
     looks:
       'Sable, a white-haired woman in a black hood, half her face behind a crescent moon mask',
     move: ['Wall-walker', 'Hold jump to run up walls.'],
@@ -234,8 +227,7 @@ export const wizards: Wizard[] = [
     role: 'Sniper',
     difficulty: 3,
     colour: '#ffd66b',
-    about:
-      'Takes enemies out from across the map with one aimed shot. Keep your distance: up close she is in trouble.',
+    about: 'Takes enemies out from across the map.',
     looks:
       'Lyra, a woman with white hair, a gold monocle, a tall blue hat with planets round it and a star over her hand',
     move: ['Featherfall', 'Hold jump to fall slowly.'],
@@ -260,8 +252,7 @@ export const wizards: Wizard[] = [
     role: 'Bruiser',
     difficulty: 2,
     colour: '#c2f5d1',
-    about:
-      'Drains life from whoever is close to keep himself and his team going, and raises the dead to help.',
+    about: 'Drains life up close, and raises the dead to help.',
     looks:
       'Ambrose, a gaunt grey man with long white hair, tipping a tall top hat with candles on its brim',
     move: ['Dead Weight', 'Hard to push, and hard to slow.'],
@@ -286,8 +277,7 @@ export const wizards: Wizard[] = [
     role: 'Support',
     difficulty: 3,
     colour: '#24e6eb',
-    about:
-      'Rewinds the damage friends have taken, speeds them up and slows the enemy down. Quick on her feet.',
+    about: 'Rewinds damage, speeds friends up and slows enemies down.',
     looks:
       'Tamsin, a laughing young woman with teal hair and one white streak, in front of a big brass clock wheel',
     move: ['Spare Second', 'Jump again in the air to dash.'],
@@ -312,8 +302,7 @@ export const wizards: Wizard[] = [
     role: 'Healer',
     difficulty: 1,
     colour: '#e0f524',
-    about:
-      'Throws potions that heal friends and burst on enemies. Makes her team hit harder. Easy to pick up.',
+    about: 'Throws potions that heal friends and burst on enemies.',
     looks:
       'Juniper, a cheerful woman with auburn curls and round glasses, holding up a bubbling potion',
     move: ['Rubber Soles', 'Jump again as you land to go higher.'],
