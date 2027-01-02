@@ -6,7 +6,7 @@ export const ART = '/games/crosshex/'
 
 /** A picture or clip that has been drawn or filmed again under its old name. Browsers keep these for
     up to a month, so raise the number whenever one of them changes. */
-export const fresh = (file: string) => `${ART}${file}?v=3`
+export const fresh = (file: string) => `${ART}${file}?v=4`
 
 /** What kind of fighter somebody is, in a word that any player of shooters knows. */
 export type Role =

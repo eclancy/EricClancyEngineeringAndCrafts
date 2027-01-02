@@ -10,7 +10,7 @@ import { Roster } from './Roster'
 import { Film } from './Film'
 import { Nights } from './Nights'
 import { Places } from './Places'
-import { ART, fresh, wizards } from './wizards'
+import { fresh, wizards } from './wizards'
 import './crosshex.css'
 
 const clip = (file: string) => fresh(`clips/${file}`)
@@ -138,14 +138,14 @@ export default function CrosshexPage({ project }: GamePageProps) {
             <source media="(max-width: 700px)" srcSet={fresh('art/hero-narrow.jpg')} />
             <img
               src={fresh('art/hero.jpg')}
-              alt="Lyra, the star wizard, winks behind her monocle while Tesk’s lightning and Brandt’s fire collide behind her"
+              alt="Tesk, the storm wizard, in purple, and Brandt, the fire wizard, in red, grin at each other over their crossed staffs, on a magic circle under a crescent moon"
               width={2200}
               height={710}
               fetchPriority="high"
             />
           </picture>
           <h1 id="ch-title" className="ch-hero__logo">
-            <img src={`${ART}art/logo.png`} alt="Crosshex" width={1000} height={274} />
+            <img src={fresh('art/logo.png')} alt="Crosshex" width={1000} height={259} />
           </h1>
           <div className="ch-hero__foot">
             <div>

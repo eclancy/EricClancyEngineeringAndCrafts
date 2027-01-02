@@ -206,7 +206,7 @@ export const projects: Project[] = [
     images: [
       {
         src: chCover,
-        alt: 'Crosshex: a star wizard winks behind her monocle, between a storm wizard and a fire wizard',
+        alt: 'Crosshex: a storm wizard in purple and a fire wizard in red cross their staffs under a crescent moon',
       },
       {
         src: chUnderTheWell,

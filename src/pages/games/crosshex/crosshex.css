@@ -257,14 +257,13 @@ p.ch-btn:active {
 
 .ch-hero__logo {
   position: absolute;
-  left: clamp(16px, 2.2vw, 60px);
-  top: 16.5vw;
-  width: 27vw;
+  left: 2vw;
+  top: 22.2vw;
+  width: 34.5vw;
 }
 
 .ch-hero__logo img {
   width: 100%;
-  filter: drop-shadow(0 6px 0 rgb(8 3 24 / 0.7));
 }
 
 .ch-hero__foot {
